@@ -498,7 +498,7 @@
         var SELF_USED = 362.250;             // المستهلك من سقف المدخر عن نفسه خلال السنة
 
         function fmt3(v) {
-            return v.toLocaleString('en-US', { minimumFractionDigits: 3, maximumFractionDigits: 3 });
+            return spf.truncate3(v).toLocaleString('en-US', { minimumFractionDigits: 3, maximumFractionDigits: 3 });
         }
 
         /* المستهلك من سقف جهة العمل لكل عامل - مطابق لما تعرضه لوحة جهة العمل */
@@ -518,7 +518,7 @@
                 for (i = 0; i < cid.length; i++) { s += cid.charCodeAt(i) * (i + 1); }
                 used = s % 30000;
             }
-            return Math.round((ANNUAL_CAP - used) * 1000) / 1000;
+            return spf.truncate3(ANNUAL_CAP - used);
         }
 
         function checkSelfCap() {

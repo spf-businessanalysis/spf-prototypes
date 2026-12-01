@@ -32,9 +32,14 @@
             <i class="fas fa-circle-info"></i>
             <div>
                 يجب تحديد الإجراء المتخذ بشأن مكافأة نهاية الخدمة عن <strong>مدة الخدمة السابقة</strong> لكل عامل غير عماني،
-                باختيار واحد من خيارين: <strong>تمت التسوية مع العامل ودياً</strong> أو <strong>تم ترحيلها إلى نظام الادخار</strong>.
-                ولا يمكن تعديل الاختيار بعد حفظه.
+                باختيار إجراء واحد من الإجراءات الثلاثة المعتمدة لكل عامل على حدة، وذلك خلال شهر يوليو 2027.
+                ويُشعَر العامل بالقرار لتأكيد صحته أو الإفادة بأنه غير صحيح، ويُحفظ رد الطرفين في النظام.
             </div>
+        </div>
+
+        <div class="alert-spf alert-danger mb-4">
+            <i class="fas fa-ban"></i>
+            <div><strong>الموعد النهائي: 31 يوليو 2027.</strong> إذا لم يتخذ صاحب العمل إجراءً معتمداً لكل عامل غير عماني لديه خلال المهلة، يُحظر صاحب العمل بشكل كامل.</div>
         </div>
 
         <div class="row g-3 mb-4">
@@ -55,15 +60,22 @@
             <div class="col">
                 <div class="insight-card">
                     <div class="insight-icon green"><i class="fas fa-handshake"></i></div>
-                    <div class="insight-value">10</div>
-                    <div class="insight-label">تمت التسوية ودياً</div>
+                    <div class="insight-value">6</div>
+                    <div class="insight-label">تحويل بنكي للعامل</div>
+                </div>
+            </div>
+            <div class="col">
+                <div class="insight-card">
+                    <div class="insight-icon blue"><i class="fas fa-clock"></i></div>
+                    <div class="insight-value">4</div>
+                    <div class="insight-label">مؤجل إلى انتهاء العقد</div>
                 </div>
             </div>
             <div class="col">
                 <div class="insight-card">
                     <div class="insight-icon gold"><i class="fas fa-vault"></i></div>
                     <div class="insight-value">5</div>
-                    <div class="insight-label">مُرحَّلة إلى الادخار</div>
+                    <div class="insight-label">مودعة في نظام الادخار</div>
                 </div>
             </div>
         </div>
@@ -76,7 +88,7 @@
                         <i class="fas fa-calculator me-1"></i> استعلام لجميع العمال
                     </button>
                     <button class="btn btn-sm btn-spf-gold" onclick="openFile()">
-                        <i class="fas fa-file-arrow-up me-1"></i> ترحيل عبر ملف
+                        <i class="fas fa-file-arrow-up me-1"></i> رفع القرارات عبر ملف
                     </button>
                 </div>
             </div>
@@ -123,7 +135,7 @@
                                 <td>7 سنوات و7 أشهر</td>
                                 <td>410.000 <img src="omr_icon.svg" class="currency-icon" alt="ر.ع"></td>
                                 <td class="fw-800 text-spf">2,588.333 <img src="omr_icon.svg" class="currency-icon" alt="ر.ع"></td>
-                                <td><span class="badge-status success">تمت التسوية ودياً</span><div class="small text-muted">أقر بها العامل</div></td>
+                                <td><span class="badge-status success">تم التحويل إلى حساب العامل البنكي</span><div class="small text-muted">أكد العامل صحة القرار</div></td>
                                 <td><span class="small text-muted">—</span></td>
                             </tr>
                             <tr>
@@ -133,7 +145,7 @@
                                 <td>3 سنوات و11 شهراً</td>
                                 <td>250.000 <img src="omr_icon.svg" class="currency-icon" alt="ر.ع"></td>
                                 <td class="fw-800 text-spf">819.444 <img src="omr_icon.svg" class="currency-icon" alt="ر.ع"></td>
-                                <td><span class="badge-status info">مُرحَّلة إلى الادخار</span><div class="small text-muted">تم تخصيص المبلغ</div></td>
+                                <td><span class="badge-status info">تم الإيداع في نظام الادخار</span><div class="small text-muted">رصيد افتتاحي في الحساب المالي الثاني</div></td>
                                 <td><span class="small text-muted">—</span></td>
                             </tr>
                             <tr>
@@ -143,7 +155,7 @@
                                 <td>3 سنوات و6 أشهر</td>
                                 <td>300.000 <img src="omr_icon.svg" class="currency-icon" alt="ر.ع"></td>
                                 <td class="fw-800 text-spf">875.000 <img src="omr_icon.svg" class="currency-icon" alt="ر.ع"></td>
-                                <td><span class="badge-status danger">غير مقبول من العامل</span><div class="small text-muted">أُحيل إلى الصندوق</div></td>
+                                <td><span class="badge-status danger">أفاد العامل بأن القرار غير صحيح</span><div class="small text-muted">أُحيل إلى الصندوق</div></td>
                                 <td><span class="small text-muted">—</span></td>
                             </tr>
                         </tbody>
@@ -197,21 +209,29 @@
                     <div class="form-check mb-3 p-3 border rounded">
                         <input class="form-check-input" type="radio" name="eosChoice" id="ch1" checked onchange="toggleAmount()">
                         <label class="form-check-label ms-2" for="ch1">
-                            <span class="fw-700">تمت التسوية مع العامل ودياً</span>
-                            <div class="small text-muted">لا تُنشأ فاتورة، ويُوثَّق القرار ويُشعَر العامل للإقرار عليه.</div>
+                            <span class="fw-700">تم تحويل المبلغ إلى الحساب البنكي للعامل</span>
+                            <div class="small text-muted">لا تُنشأ فاتورة في نظام الادخار، ويُوثَّق القرار ويُشعَر العامل لتأكيد صحته.</div>
                         </label>
                     </div>
 
                     <div class="form-check mb-3 p-3 border rounded">
                         <input class="form-check-input" type="radio" name="eosChoice" id="ch2" onchange="toggleAmount()">
                         <label class="form-check-label ms-2" for="ch2">
-                            <span class="fw-700">تم ترحيلها إلى نظام الادخار</span>
-                            <div class="small text-muted">تُنشأ فاتورة عليك بالمبلغ، ويُخصص للعامل بعد السداد.</div>
+                            <span class="fw-700">تم تأجيل الصرف إلى حين انتهاء عقد العمل مع العامل</span>
+                            <div class="small text-muted">لا تُنشأ فاتورة حالياً، ويظل القرار موثقاً حتى انتهاء عقد العمل.</div>
+                        </label>
+                    </div>
+
+                    <div class="form-check mb-3 p-3 border rounded">
+                        <input class="form-check-input" type="radio" name="eosChoice" id="ch3" onchange="toggleAmount()">
+                        <label class="form-check-label ms-2" for="ch3">
+                            <span class="fw-700">تم إيداع المبلغ في حساب العامل في نظام الادخار</span>
+                            <div class="small text-muted">تُنشأ فاتورة بالمبلغ، وبعد السداد يُقيد المبلغ رصيداً افتتاحياً للعامل ضمن الحساب المالي الثاني الخاص بالاشتراكات الإلزامية.</div>
                         </label>
                     </div>
 
                     <div class="mb-3 d-none" id="amountBox">
-                        <label class="form-label fw-700">المبلغ المعتمد للترحيل</label>
+                        <label class="form-label fw-700">المبلغ المعتمد للإيداع</label>
                         <div class="input-group">
                             <input type="text" class="form-control" id="approvedAmount">
                             <span class="input-group-text">ر.ع</span>
@@ -220,7 +240,7 @@
 
                     <div class="alert-spf alert-warning">
                         <i class="fas fa-triangle-exclamation"></i>
-                        <div>لا يمكن تعديل الاختيار بعد الحفظ. سيصل العامل إشعار به لإقراره أو تسجيل عدم موافقته.</div>
+                        <div>يُسجل القرار لكل عامل على حدة، ويصل إلى العامل ليؤكد صحته أو يفيد بأنه غير صحيح. ويُحفظ قرار جهة العمل ورد العامل في النظام.</div>
                     </div>
                 </div>
                 <div class="modal-footer">
@@ -231,18 +251,18 @@
         </div>
     </div>
 
-    <!-- ترحيل عبر ملف -->
+    <!-- رفع القرارات عبر ملف -->
     <div class="modal fade" id="fileModal" tabindex="-1">
         <div class="modal-dialog modal-dialog-centered">
             <div class="modal-content">
                 <div class="modal-header">
-                    <h5 class="modal-title">ترحيل مبالغ التسوية عبر ملف</h5>
+                    <h5 class="modal-title">رفع قرارات تسوية مكافأة نهاية الخدمة عبر ملف</h5>
                     <button type="button" class="btn-close ms-0 me-auto" data-bs-dismiss="modal"></button>
                 </div>
                 <div class="modal-body">
                     <p class="small text-muted">
-                        يتضمن الملف عمودين: <strong>الرقم المدني</strong> و<strong>المبلغ المعتمد</strong> لكل عامل.
-                        يعرض النظام معاينة ونتيجة التحقق قبل الاعتماد.
+                        يتضمن الملف: <strong>الرقم المدني</strong> و<strong>رمز أحد القرارات الثلاثة</strong> و<strong>المبلغ المعتمد عند اختيار الإيداع في نظام الادخار</strong>.
+                        يعرض النظام معاينة ونتيجة التحقق قبل الاعتماد، ولا تُنشأ فاتورة إلا للسجلات التي اختير لها الإيداع في نظام الادخار.
                     </p>
                     <input type="file" class="form-control mb-3">
                     <div class="p-3 border rounded small">
@@ -253,7 +273,7 @@
                 </div>
                 <div class="modal-footer">
                     <button class="btn btn-spf-outline px-4" data-bs-dismiss="modal">إلغاء</button>
-                    <button class="btn btn-spf px-4" onclick="saveFile()">اعتماد وإنشاء الفاتورة</button>
+                    <button class="btn btn-spf px-4" onclick="saveFile()">اعتماد القرارات ومعالجة الفاتورة</button>
                 </div>
             </div>
         </div>
@@ -279,15 +299,19 @@
         }
 
         function toggleAmount() {
-            document.getElementById('amountBox').classList.toggle('d-none', !document.getElementById('ch2').checked);
+            document.getElementById('amountBox').classList.toggle('d-none', !document.getElementById('ch3').checked);
         }
 
         function saveAction() {
-            const toSaving = document.getElementById('ch2').checked;
+            const toSaving = document.getElementById('ch3').checked;
+            const deferred = document.getElementById('ch2').checked;
             bootstrap.Modal.getInstance(document.getElementById('actionModal')).hide();
-            spf.showSuccess(toSaving
-                ? 'تم حفظ الاختيار (تم ترحيلها إلى نظام الادخار) وإنشاء فاتورة بالمبلغ. سيُخصص المبلغ في حساب العامل بعد تأكيد السداد، وتم إشعار العامل.'
-                : 'تم حفظ الاختيار (تمت التسوية مع العامل ودياً) وتوثيقه. لم تُنشأ فاتورة، وتم إشعار العامل لإقراره على الاختيار.');
+            const message = toSaving
+                ? 'تم حفظ قرار إيداع المبلغ في حساب العامل في نظام الادخار وإنشاء فاتورة بالمبلغ. بعد تأكيد السداد سيُقيد المبلغ رصيداً افتتاحياً ضمن الحساب المالي الثاني، وتم إشعار العامل لتأكيد صحة القرار.'
+                : deferred
+                    ? 'تم حفظ قرار تأجيل الصرف إلى حين انتهاء عقد العمل. لم تُنشأ فاتورة حالياً، وتم إشعار العامل لتأكيد صحة القرار.'
+                    : 'تم حفظ قرار تحويل المبلغ إلى الحساب البنكي للعامل. لم تُنشأ فاتورة في نظام الادخار، وتم إشعار العامل لتأكيد صحة القرار.';
+            spf.showSuccess(message);
         }
 
         function openFile() {
@@ -296,7 +320,7 @@
 
         function saveFile() {
             bootstrap.Modal.getInstance(document.getElementById('fileModal')).hide();
-            spf.showSuccess('تم اعتماد السجلات الصحيحة وإنشاء فاتورة التسوية. السجل الذي به خطأ لم يُدرج ويمكن تصحيحه وإعادة رفعه.');
+            spf.showSuccess('تم اعتماد السجلات الصحيحة، وإشعار كل عامل بالقرار المسجل له. أُنشئت الفاتورة فقط للسجلات المختار لها الإيداع في نظام الادخار، ويمكن تصحيح السجل الذي به خطأ وإعادة رفعه.');
         }
 
         function queryAll() {

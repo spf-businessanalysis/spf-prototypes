@@ -44,9 +44,9 @@
                         <option>الكل</option>
                         <option>قيد الاختيار من جهة العمل</option>
                         <option>تم إشعار العامل</option>
-                        <option>قيد إقرار العامل</option>
-                        <option>مقبول من العامل</option>
-                        <option>غير مقبول من العامل</option>
+                        <option>بانتظار رد العامل</option>
+                        <option>أكد العامل صحة القرار</option>
+                        <option>أفاد العامل بأن القرار غير صحيح</option>
                         <option>فاتورة تسوية صادرة</option>
                         <option>بانتظار السداد</option>
                         <option>تم تخصيص المبلغ</option>
@@ -57,8 +57,9 @@
                     <label class="form-label">الإجراء المتخذ</label>
                     <select class="form-select">
                         <option>الكل</option>
-                        <option>تسوية ودية</option>
-                        <option>ترحيل إلى الادخار</option>
+                        <option>تحويل إلى الحساب البنكي للعامل</option>
+                        <option>تأجيل الصرف حتى انتهاء عقد العمل</option>
+                        <option>إيداع في حساب العامل في نظام الادخار</option>
                     </select>
                 </div>
                 <div class="col-md-1">
@@ -70,8 +71,15 @@
         <div class="alert-spf alert-warning mb-4">
             <i class="fas fa-triangle-exclamation"></i>
             <div>
-                <strong>3 حالات</strong> سجّل فيها العمال <strong>عدم موافقتهم</strong> على الإجراء المتخذ من جهة العمل وتحتاج مراجعة.
+                <strong>3 حالات</strong> أفاد فيها العمال بأن <strong>قرار جهة العمل غير صحيح</strong> وتحتاج إلى المراجعة. الموعد النهائي لاتخاذ القرار هو <strong>31 يوليو 2027</strong>، وبعده يُحظر صاحب العمل بشكل كامل إذا بقيت لديه حالات دون قرار.
             </div>
+        </div>
+
+        <div class="row g-3 mb-4">
+            <div class="col-md-3"><div class="insight-card"><div class="insight-value">24</div><div class="insight-label">إجمالي العمال</div></div></div>
+            <div class="col-md-3"><div class="insight-card"><div class="insight-value">18</div><div class="insight-label">اتُخذ القرار</div></div></div>
+            <div class="col-md-3"><div class="insight-card"><div class="insight-value">6</div><div class="insight-label">دون قرار</div></div></div>
+            <div class="col-md-3"><div class="insight-card"><div class="insight-value">3</div><div class="insight-label">قرار غير صحيح بحسب العامل</div></div></div>
         </div>
 
         <div class="spf-card">
@@ -86,6 +94,7 @@
                                 <th>الإجراء المتخذ</th>
                                 <th>المبلغ</th>
                                 <th>الفاتورة</th>
+                                <th>رد العامل</th>
                                 <th>الحالة</th>
                                 <th>إجراء</th>
                             </tr>
@@ -94,27 +103,30 @@
                             <tr>
                                 <td class="fw-700">أحمد عبدالرحمن<div class="small text-muted">99887766</div></td>
                                 <td>شركة أوكيو</td>
-                                <td>تسوية ودية</td>
+                                <td>تحويل إلى الحساب البنكي للعامل</td>
                                 <td>875.000 <img src="omr_icon.svg" class="currency-icon" alt="ر.ع"></td>
                                 <td class="small text-muted">—</td>
-                                <td><span class="badge-status danger">غير مقبول من العامل</span></td>
+                                <td><span class="badge-status danger">القرار غير صحيح</span></td>
+                                <td><span class="badge-status danger">تحتاج مراجعة</span></td>
                                 <td><button class="btn btn-sm btn-spf py-1" onclick="review('أحمد عبدالرحمن', true)">مراجعة</button></td>
                             </tr>
                             <tr>
                                 <td class="fw-700">راجيش كومار شارما<div class="small text-muted">44556677</div></td>
                                 <td>شركة أوكيو</td>
-                                <td>ترحيل إلى الادخار</td>
+                                <td>إيداع في حساب العامل في نظام الادخار</td>
                                 <td>1,706.667 <img src="omr_icon.svg" class="currency-icon" alt="ر.ع"></td>
                                 <td class="small">#INV-138-2026-0071</td>
+                                <td><span class="badge-status success">أكد صحة القرار</span></td>
                                 <td><span class="badge-status success">تم تخصيص المبلغ</span></td>
                                 <td><button class="btn btn-sm btn-spf-outline py-1" onclick="review('راجيش كومار شارما', false)">عرض</button></td>
                             </tr>
                             <tr>
                                 <td class="fw-700">سونيل بابو<div class="small text-muted">11223344</div></td>
                                 <td>مؤسسة الخليج</td>
-                                <td>ترحيل إلى الادخار</td>
+                                <td>إيداع في حساب العامل في نظام الادخار</td>
                                 <td>819.444 <img src="omr_icon.svg" class="currency-icon" alt="ر.ع"></td>
                                 <td class="small">#INV-138-2026-0068</td>
+                                <td><span class="badge-status pending">بانتظار رد العامل</span></td>
                                 <td><span class="badge-status pending">بانتظار السداد</span></td>
                                 <td><button class="btn btn-sm btn-spf-outline py-1" onclick="review('سونيل بابو', false)">عرض</button></td>
                             </tr>
@@ -122,6 +134,7 @@
                                 <td class="fw-700">محمد أنور حسين<div class="small text-muted">33445566</div></td>
                                 <td>شركة أوكيو</td>
                                 <td class="small text-muted">لم يُحدَّد بعد</td>
+                                <td class="small text-muted">—</td>
                                 <td class="small text-muted">—</td>
                                 <td class="small text-muted">—</td>
                                 <td><span class="badge-status pending">قيد الاختيار من جهة العمل</span></td>
@@ -152,16 +165,16 @@
                             <div class="d-flex justify-content-between border-top pt-2"><span>مبلغ التسوية:</span> <strong class="text-spf-dark">875.000 ر.ع</strong></div>
                         </div>
                         <div class="col-md-6">
-                            <h6 class="fw-800 text-spf mb-3">قرار جهة العمل وإقرار العامل</h6>
-                            <div class="mb-2"><span>الإجراء:</span> <strong>تمت التسوية مع العامل ودياً</strong></div>
+                            <h6 class="fw-800 text-spf mb-3">قرار جهة العمل ورد العامل</h6>
+                            <div class="mb-2"><span>قرار جهة العمل:</span> <strong>تم تحويل المبلغ إلى الحساب البنكي للعامل</strong></div>
                             <div class="mb-2"><span>تاريخ الاختيار:</span> <strong>28/08/2026</strong></div>
                             <div class="mb-2"><span>منفذ الاختيار:</span> <strong>سالم الحارثي — مفوّض جهة العمل</strong></div>
-                            <div class="mb-2"><span>إقرار العامل:</span> <span class="badge-status danger">غير موافق</span></div>
+                            <div class="mb-2"><span>رد العامل:</span> <span class="badge-status danger">أفاد بأن القرار غير صحيح</span></div>
                         </div>
                     </div>
 
                     <div class="d-none" id="disputeBox">
-                        <h6 class="fw-800 text-spf mb-2">سبب عدم موافقة العامل</h6>
+                        <h6 class="fw-800 text-spf mb-2">سبب إفادة العامل بأن القرار غير صحيح</h6>
                         <div class="p-3 border rounded mb-4 small">
                             لم أستلم أي مبلغ من جهة العمل، والتسوية لم تتم فعلياً.
                         </div>
@@ -175,7 +188,7 @@
                     <h6 class="fw-800 text-spf mb-2">السجل التدقيقي</h6>
                     <div class="notes-panel">
                         <div class="note-item">
-                            <div>تسجيل عدم موافقة العامل</div>
+                            <div>تسجيل إفادة العامل بأن قرار جهة العمل غير صحيح</div>
                             <div class="note-meta">01/09/2026 - 10:05</div>
                         </div>
                         <div class="note-item">

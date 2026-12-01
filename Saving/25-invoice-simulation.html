@@ -175,6 +175,13 @@
             <div>الحفظ الدائم غير متاح في هذا المتصفح، وستعمل المحاكاة مؤقتاً في الذاكرة فقط دون استمرار عبر الأشهر.</div>
         </div>
 
+        <div class="alert-spf alert-info mb-4">
+            <i class="fas fa-file-invoice-dollar"></i>
+            <div>
+                تُصدر لجهة العمل <strong>فاتورة شهرية واحدة</strong> تشمل جميع بنود الاشتراكات. وعند التسوية يُسدَّد بند الادخار أولاً قبل بقية البنود. تُحتفظ بالدقة الكاملة أثناء الاحتساب، وعند تنفيذ أي تسوية مالية تُقطع القيمة بعد المنزلة العشرية الثالثة دون تقريب لأعلى.
+            </div>
+        </div>
+
         <!-- ===== معطيات إصدار الفاتورة (مجمّعة) ===== -->
         <div class="spf-card mb-4">
             <div class="card-header-custom">
@@ -439,9 +446,11 @@
             { id: 'savings',   name: 'الادخار الإلزامي',                short: 'الادخار',         rate: 9,   pen: 8,   applies: 'nonOmani', est: false }
         ]};
 
-        const money  = n => (Math.round(n * 100) / 100).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' ر.ع';
-        const round2 = n => Math.round(n * 100) / 100;
-        const num    = n => (Math.round(n * 100) / 100).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+        const truncate3 = n => Math.trunc(Number(n) * 1000) / 1000;
+        const money  = n => truncate3(n).toLocaleString('en-US', { minimumFractionDigits: 3, maximumFractionDigits: 3 }) + ' ر.ع';
+        // اسم الدالة أبقي كما هو لتفادي تغيير بنية المحاكاة؛ سلوكها المعتمد هو القطع إلى 3 منازل دون تقريب.
+        const round2 = truncate3;
+        const num    = n => truncate3(n).toLocaleString("en-US", { minimumFractionDigits: 3, maximumFractionDigits: 3 });
         const arNum  = n => String(n).replace(/\d/g, d => '٠١٢٣٤٥٦٧٨٩'[d]);
 
         /* ================= تلميحات شرح الاحتساب ================= */
@@ -565,7 +574,7 @@
 
         /* ================= بناء العمال ================= */
         function itemsFor(nat) { return CFG.items.filter(it => it.applies === 'both' || it.applies === nat); }
-        function computeCells(w) { const c = {}; itemsFor(w.nat).forEach(it => c[it.id] = round2(w.wage * it.rate / 100)); w.cells = c; }
+        function computeCells(w) { const c = {}; itemsFor(w.nat).forEach(it => c[it.id] = w.wage * it.rate / 100); w.cells = c; }
         function mkWorker(nat, name, r, lo, hi) {
             const wage = Math.round((lo + r() * (hi - lo)) / 10) * 10;
             const y = 2019 + Math.floor(r() * 6), m = 1 + Math.floor(r() * 12);
@@ -791,14 +800,17 @@
         function cssId(s) { return s.replace(/\s/g, '_'); }
 
         function buildQueue() {
-            const q = [];
-            STATE.prev.forEach((p, i) => q.push({ kind: 'prev', idx: i, pref: p, due: round2(p.principal + p.penalty), pen: p.pen, type: p.type }));
+            const entries = [];
+            STATE.prev.forEach((p, i) => entries.push({ kind: 'prev', idx: i, pref: p, due: round2(p.principal + p.penalty), pen: p.pen, type: p.type }));
             const ws = [...STATE.workers].sort((a, b) => a.join < b.join ? -1 : 1);
-            ws.forEach(w => itemsFor(w.nat).forEach(it => q.push({
+            ws.forEach(w => itemsFor(w.nat).forEach(it => entries.push({
                 kind: 'cell', wName: w.name, itemId: it.id, due: w.cells[it.id],
                 pen: it.pen, type: it.id === 'savings' ? 'savings' : 'general',
                 domId: `c-${cssId(w.name)}-${it.id}`
             })));
+            // قاعدة التسوية: يُخصص المبلغ لبند الادخار أولاً، ثم لبقية بنود الفاتورة.
+            const q = entries.filter(item => item.type === 'savings')
+                .concat(entries.filter(item => item.type !== 'savings'));
             return { q, ws };
         }
 

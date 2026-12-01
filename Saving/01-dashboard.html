@@ -503,10 +503,10 @@
 
         var YEAR = 2026;
 
-        /* الفصل المحاسبي بين المسارين — الأموال في محفظة واحدة والفصل في الدفاتر */
+        /* الحسابان الماليان على مستوى الصندوق، مع بقاء الحساب الشخصي للمدخر موحدًا */
         var TRACKS = [
-            { name: 'الادخار الإلزامي',  bal: 612400000, gain: 18372000, rate: 3.0, reserve: 24500000 },
-            { name: 'الادخار الاختياري', bal: 237600000, gain:  7128000, rate: 3.0, reserve:  9500000 }
+            { name: 'الحساب المالي الأول',  detail: 'الادخار الاختياري والإيداعات المتنوعة', bal: 237600000, gain: 7128000, rate: 3.0, reserve: 9500000 },
+            { name: 'الحساب المالي الثاني', detail: 'الاشتراكات الإلزامية والأرصدة الافتتاحية', bal: 612400000, gain: 18372000, rate: 3.0, reserve: 24500000 }
         ];
 
         /* المتوقَّع مقابل المحصَّل — أساس احتساب العائد هو المتوقَّع (BR-INV-06) */
@@ -543,7 +543,7 @@
         var SAVER_TRACKS = [
             { name: 'الادخار الإلزامي',   bal: 980.500, gain: 29.415, src: 'خصم شهري من الأجر' },
             { name: 'الادخار الاختياري',  bal: 362.250, gain: 10.868, src: 'إيداع ذاتي' },
-            { name: 'فائض الاشتراكات',    bal: 107.250, gain:  4.967, src: 'إيداع من الصندوق' }
+            { name: 'فائض الاشتراكات',    bal: 107.250, gain:  4.967, src: 'تحويل شهري من نظام الاشتراكات' }
         ];
 
         /* بيانات جهة العمل */
@@ -568,7 +568,7 @@
         /* ================= أدوات ================= */
         function omr(n, d) {
             d = (d === undefined) ? 3 : d;
-            return (Math.round(n * 1000) / 1000).toLocaleString('en-US',
+            return (window.spf ? spf.truncate3(n) : Math.trunc(n * 1000) / 1000).toLocaleString('en-US',
                 { minimumFractionDigits: d, maximumFractionDigits: d });
         }
         function big(n) {
@@ -599,12 +599,12 @@
             var host = document.getElementById('staffExtra');
             if (!host) return;
 
-            /* 1) الفصل المحاسبي */
+            /* 1) الحسابان الماليان واحتياطاتهما */
             var tBal = 0, tGain = 0, tRes = 0;
             TRACKS.forEach(function (t) { tBal += t.bal; tGain += t.gain; tRes += t.reserve; });
             var trackRows = TRACKS.map(function (t) {
                 return '<tr>'
-                    + '<td class="fw-700">' + t.name + '</td>'
+                    + '<td class="fw-700">' + t.name + '<div class="small text-muted">' + t.detail + '</div></td>'
                     + '<td>' + big(t.bal) + '</td>'
                     + '<td>' + pct(t.bal, tBal) + '٪</td>'
                     + '<td>' + t.rate + '٪</td>'
@@ -617,9 +617,8 @@
                 + '<td class="fw-800">' + big(tGain) + '</td>'
                 + '<td class="fw-800">' + big(tRes) + '</td></tr>';
 
-            var sepNote = '<p class="dash-note">الأموال مستثمرة في محفظة واحدة، والفصل بين المسارين '
-                + '<strong>في الدفاتر لا في الأموال</strong>: لكل مسار رصيده وعائده واحتياطيه، '
-                + 'ويجوز اعتماد نسبة عائد لكل مسار على حدة.</p>';
+            var sepNote = '<p class="dash-note"><strong>الحسابان ماليان على مستوى الصندوق ولا يمثلان حسابين شخصيين للمدخر.</strong> '
+                + 'الحساب الأول له احتياطيه الخاص، واحتياطي الحساب الثاني يغطي عجز الاشتراكات الشهرية وضمان الحد الأدنى للعائد 2٪.</p>';
 
             /* 2) المحصَّل مقابل المتوقَّع */
             var eSum = 0, cSum = 0;
@@ -673,7 +672,7 @@
 
             host.innerHTML =
                 '<div class="row g-4"><div class="col-lg-6">'
-                  + card('الفصل المحاسبي بين مسارَي الادخار',
+                  + card('الحسابان الماليان واحتياطاتهما',
                         tbl(['المسار', 'الرصيد', 'الحصة', 'نسبة العائد', 'العائد الموزع', 'الاحتياطي'], trackRows, trackFoot) + sepNote)
                 + '</div><div class="col-lg-6">'
                   + card('المحصَّل مقابل المتوقَّع — أساس احتساب العائد',

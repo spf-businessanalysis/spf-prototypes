@@ -273,6 +273,20 @@ function highlightActiveLink() {
 
 // Global UI Helpers
 window.spf = {
+    truncate3: function (value) {
+        const number = Number(value);
+        if (!Number.isFinite(number)) return 0;
+        return Math.trunc(number * 1000) / 1000;
+    },
+
+    formatOMR: function (value, withCurrency) {
+        const formatted = this.truncate3(value).toLocaleString('en-US', {
+            minimumFractionDigits: 3,
+            maximumFractionDigits: 3
+        });
+        return withCurrency === false ? formatted : formatted + ' ر.ع';
+    },
+
     showSuccess: function (message) {
         const modalId = 'successModal' + Date.now();
         const modalHTML = `

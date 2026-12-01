@@ -272,7 +272,7 @@
                                 </div>
                                 <div class="alert-spf alert-info mt-3 d-none" id="surplusNote">
                                     <i class="fas fa-circle-info"></i>
-                                    <div>صرف فائض الاشتراكات حالة خاصة منصوص عليها في اللائحة: تُتاح <strong>في نهاية كل عام</strong> عن فائض ذلك العام فقط، و<strong>دون احتساب عائد استثمار عليه</strong>. ويبقى باقي رصيدك في حسابك حتى تحقق أحد شروط الاستحقاق. وإن لم تطلب صرف فائض عام في حينه، بقي ضمن رصيدك ولا يُصرف إلا مع كامل الرصيد.</div>
+                                    <div>يتاح طلب صرف فائض اشتراكات السنة السابقة من <strong>1 يناير حتى 28/29 فبراير</strong> فقط، ودون احتساب عوائد عليه. وإذا بقي المبلغ في الحساب بعد نهاية فبراير، فتُطبق عليه ضوابط الصرف الواردة في المادة (143).</div>
                                 </div>
                             </div>
 
@@ -302,7 +302,7 @@
                                 <div class="col-md-6 d-none" id="installmentCount">
                                     <label class="form-label fw-700">عدد الأقساط</label>
                                     <input type="number" class="form-control" placeholder="مثال: 12 شهر">
-                                    <div class="form-text">يُقسَّم كامل المبلغ بالتساوي، والتقسيط ليس صرفاً جزئياً.</div>
+                                    <div class="form-text">يُقسَّم كامل المبلغ بالتساوي، والتقسيط ليس صرفاً جزئياً. ويستمر احتساب العوائد على المبالغ التي تبقى في الحساب إلى حين صرفها.</div>
                                 </div>
                             </div>
 
@@ -523,12 +523,13 @@
             applyNationality();
         });
 
+        const SURPLUS_YEAR = new Date().getFullYear() - 1;
         const REASONS_BY_NATIONALITY = {
             omani: [
                 ['3', 'انتهاء الخدمة واستحقاق معاش (عدا معاش العجز المهني الجزئي الدائم) أو مكافأة فقد معاش'],
                 ['4', 'سداد اشتراكات أو إيداعات شهرية لمدة لا تقل عن 180 شهراً'],
                 ['6', 'العجز الدائم'],
-                ['7', 'صرف فائض اشتراكات العام المنصرم 2025 (بقيمة الفائض فقط ودون عائد استثمار)']
+                ['7', `صرف فائض اشتراكات عام ${SURPLUS_YEAR} (متاح خلال يناير وفبراير فقط ودون عوائد)`]
             ],
             'non-omani': [
                 ['1', 'انتهاء علاقة العمل ومغادرة سلطنة عُمان'],
@@ -551,6 +552,10 @@
                 const option = document.createElement('option');
                 option.value = reason[0];
                 option.textContent = reason[1];
+                if (reason[0] === '7' && !isSurplusWindowOpen()) {
+                    option.disabled = true;
+                    option.textContent += ' — فترة التقديم مغلقة حالياً';
+                }
                 reasonSelect.appendChild(option);
             });
             document.getElementById("path1Block").classList.add("d-none");
@@ -569,6 +574,11 @@
         const FULL_BALANCE = '1,450.000';
         const SURPLUS_AMOUNT = '210.000';
 
+        function isSurplusWindowOpen() {
+            const month = new Date().getMonth();
+            return month === 0 || month === 1;
+        }
+
         function updateBankBlocks() {
             const reason = document.getElementById('disbursementReason').value;
             const isIntl = (reason === "1");
@@ -584,7 +594,7 @@
             const isSurplus = (reason === '7');
             document.getElementById('amountValue').value = isSurplus ? SURPLUS_AMOUNT : FULL_BALANCE;
             document.getElementById('amountLabel').innerText = isSurplus
-                ? "ر.ع — فائض اشتراكات 2025"
+                ? `ر.ع — فائض اشتراكات ${SURPLUS_YEAR}`
                 : 'ر.ع — كامل الرصيد المستحق';
             document.getElementById('amountHint').innerHTML = isSurplus
                 ? "<i class=\"fas fa-lock me-1\"></i> المبلغ محتسب آلياً بقيمة فائض العام المنصرم فقط، ولا يشمل بقية رصيدك الذي يبقى في حسابك."
@@ -666,6 +676,10 @@
                 spf.showError('يرجى اختيار سبب طلب الصرف للمتابعة.');
                 return;
             }
+            if (reason === '7' && !isSurplusWindowOpen()) {
+                spf.showError('يُتاح طلب صرف فائض اشتراكات السنة السابقة خلال شهري يناير وفبراير فقط.');
+                return;
+            }
             const isIntl = (reason === "1");
             if (isIntl && !document.getElementById("ackFx").checked) {
                 spf.showError("لا يمكن تقديم الطلب دون الإقرار بأن معامل تحويل العملة خاضع للقيمة وقت الصرف الفعلي.");
@@ -673,7 +687,7 @@
             }
             let msg = "تم استلام طلب صرف المدخرات بنجاح. سيتم مراجعة الطلب من قبل الموظف المختص وإشعارك بالنتيجة.";
             if (reason === "7") {
-                msg = "تم استلام طلب صرف فائض اشتراكات عام 2025 بقيمة " + SURPLUS_AMOUNT + " ر.ع. يبقى باقي رصيدك في حسابك ولا يُصرف إلا عند تحقق أحد شروط الاستحقاق، ويمكنك تقديم طلب مماثل في نهاية كل عام عن فائض ذلك العام.";
+                msg = "تم استلام طلب صرف فائض اشتراكات عام " + SURPLUS_YEAR + " بقيمة " + SURPLUS_AMOUNT + " ر.ع دون عوائد. يبقى باقي رصيدك في حسابك، وبعد نهاية فبراير تطبق على الفائض المتبقي ضوابط الصرف الواردة في المادة (143).";
             } else if (reason === "2") {
                 msg = "تم استلام طلب صرف المدخرات. لن ينتقل الطلب إلى (بانتظار معالجة الطلب) إلا بعد استيفاء ضوابط المسار: الإلغاء لدى وزارة العمل، ومضي أكثر من 3 أشهر عليه، ونوع التأشيرة، وعدم الارتباط بعقد عمل آخر.";
             } else if (isIntl) {

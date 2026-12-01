@@ -30,6 +30,7 @@
 
         <!-- 1. Category Selection -->
         <div id="categorySelection" class="fade-in">
+            <div class="alert alert-info mb-4"><i class="fas fa-circle-info me-2"></i>التسجيل في نظام الادخار الاختياري متاح لمن بلغ عمره 15 سنة فأكثر، مع ضرورة استيفاء بقية شروط الفئة المشمولة.</div>
             <h5 class="fw-800 mb-4 text-center">فضلاً اختر الفئة المناسبة للتسجيل</h5>
             <div class="row g-4">
                 <div class="col-md-4">
@@ -103,7 +104,7 @@
                             </div>
                             <div class="col-md-6">
                                 <label class="form-label">تاريخ الميلاد</label>
-                                <input type="text" class="form-control" value="15/05/1990" readonly>
+                                <input type="text" class="form-control" id="birthDate" value="15/05/1990" readonly>
                             </div>
                              <div class="col-md-6 field-non-insured d-none">
                                 <label class="form-label">رقم الهاتف (ROP)</label>
@@ -528,6 +529,11 @@
 
         function processPayment() {
             const currentView = document.getElementById('employerSelection').classList.contains('d-none') ? 'saver' : 'employer';
+
+            if (currentView === 'saver' && !isOptionalSavingAgeEligible()) {
+                spf.showError('لا يمكن استكمال التسجيل في نظام الادخار الاختياري لأن عمر مقدم الطلب أقل من 15 سنة في تاريخ تقديم الطلب.');
+                return;
+            }
             
             if (currentView === 'employer') {
                 const selected = document.querySelectorAll('.worker-check:checked').length;
@@ -546,6 +552,20 @@
             setTimeout(() => {
                 window.location.href = '04-account-details.html';
             }, 2000);
+        }
+
+        function isOptionalSavingAgeEligible() {
+            const field = document.getElementById('birthDate');
+            if (!field || !field.value) return false;
+            const parts = field.value.split('/').map(Number);
+            if (parts.length !== 3) return false;
+            const birth = new Date(parts[2], parts[1] - 1, parts[0]);
+            const today = new Date();
+            let age = today.getFullYear() - birth.getFullYear();
+            const beforeBirthday = today.getMonth() < birth.getMonth() ||
+                (today.getMonth() === birth.getMonth() && today.getDate() < birth.getDate());
+            if (beforeBirthday) age--;
+            return age >= 15;
         }
 
         // Selection logic
