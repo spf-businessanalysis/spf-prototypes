@@ -38,13 +38,13 @@
                                 <ul class="list-group list-group-flush small mb-4">
                                     <li class="list-group-item"><i class="fas fa-arrow-left me-2 text-warning"></i> تتوقف الإيداعات الاختيارية الجديدة من تاريخ الخروج.</li>
                                     <li class="list-group-item"><i class="fas fa-arrow-left me-2 text-success"></i> يبقى رصيدك كاملاً دون أي خصم إلى حين صرفه.</li>
-                                    <li class="list-group-item"><i class="fas fa-arrow-left me-2 text-success"></i> يستمر احتساب عائد الاستثمار على رصيدك.</li>
+                                    <li class="list-group-item"><i class="fas fa-arrow-left me-2 text-success"></i> يستمر احتساب العائد وفق الضوابط المقررة، بشرط تقديم طلب صرف المدخرات خلال شهر من تاريخ الخروج. وإذا لم يُقدَّم الطلب خلال هذه المهلة، يُحتسب عائد بحد أدنى 2% لمدة سنة واحدة فقط، ثم يتوقف احتساب العائد.</li>
                                     <li class="list-group-item"><i class="fas fa-arrow-left me-2 text-danger"></i> <strong>يجب تقديم طلب صرف مدخراتك خلال المدة المقررة</strong> من تاريخ الخروج.</li>
                                     <li class="list-group-item"><i class="fas fa-arrow-left me-2 text-spf"></i> يمكنك إعادة الاشتراك لاحقاً وفق الضوابط المعتمدة.</li>
                                 </ul>
                                 <div class="form-check">
                                     <input class="form-check-input" type="checkbox" id="confirmExit">
-                                    <label class="form-check-label ms-2 fw-700 text-spf-dark" for="confirmExit">أقر بأن الخروج <u>لا يترتب عليه صرف رصيدي</u>، وأن الصرف لا يتم إلا عند تحقق أحد شروط الاستحقاق.</label>
+                                    <label class="form-check-label ms-2 fw-700 text-spf-dark" for="confirmExit">أقر بأن الخروج من نظام الادخار الاختياري يوقف الإيداعات الاختيارية الجديدة، وأنه يجب علي تقديم طلب صرف مدخراتي خلال شهر من تاريخ الخروج، وتتم معالجة الصرف وتسوية الالتزامات وفق الضوابط المعتمدة.</label>
                                 </div>
                             </div>
                             <div class="col-md-7 p-4 bg-light">
@@ -52,6 +52,16 @@
                                 <div class="row g-3 small mb-3">
                                     <div class="col-6">إجمالي الإيداعات: <strong>1,380.000 <img src="omr_icon.svg" class="currency-icon" alt="ر.ع"></strong></div>
                                     <div class="col-6">العوائد الموزعة: <strong>70.000 <img src="omr_icon.svg" class="currency-icon" alt="ر.ع"></strong></div>
+                                    <div class="col-12">
+                                        <div class="border rounded overflow-hidden">
+                                            <div class="d-flex justify-content-between p-2 bg-white"><span>اشتراكات إلزامية</span><strong>600.000 ر.ع</strong></div>
+                                            <div class="d-flex justify-content-between p-2 bg-light"><span>رصيد افتتاحي لمكافأة نهاية الخدمة</span><strong>200.000 ر.ع</strong></div>
+                                            <div class="d-flex justify-content-between p-2 bg-white"><span>إيداع اختياري ذاتي</span><strong>300.000 ر.ع</strong></div>
+                                            <div class="d-flex justify-content-between p-2 bg-light"><span>إيداع اختياري من جهة العمل</span><strong>180.000 ر.ع</strong></div>
+                                            <div class="d-flex justify-content-between p-2 bg-white"><span>فائض وإيداعات متنوعة</span><strong>100.000 ر.ع</strong></div>
+                                            <div class="d-flex justify-content-between p-2 bg-spf-light"><span>عوائد الاستثمار الموزعة</span><strong>70.000 ر.ع</strong></div>
+                                        </div>
+                                    </div>
                                     <div class="col-12 border-top pt-2 mt-2">
                                         <div class="d-flex justify-content-between align-items-center">
                                             <span class="h5 mb-0 fw-800">الرصيد المستحق لك:</span>
@@ -64,8 +74,12 @@
                                     بعد تأكيد الخروج يُنشئ النظام تذكيرًا بتقديم طلب الصرف، وتقدّمه من
                                     <a href="08-disbursement_v2.html" class="text-spf">شاشة طلب صرف المدخرات</a>.
                                 </div>
-                                <div class="text-start">
-                                    <button class="btn btn-warning fw-800 px-4" onclick="submitExit()">تأكيد الخروج</button>
+                                <div class="text-start d-flex flex-wrap gap-2">
+                                    <button class="btn btn-spf fw-800 px-4" onclick="submitExitAndDisbursement()">
+                                        <i class="fas fa-arrow-up-right-from-square me-1"></i>
+                                        الخروج وتقديم طلب الصرف
+                                    </button>
+                                    <button class="btn btn-warning fw-800 px-4" onclick="submitExit()">تأكيد الخروج فقط</button>
                                 </div>
                             </div>
                         </div>
@@ -94,6 +108,14 @@
             setTimeout(() => {
                 window.location.href = '01-dashboard.html';
             }, 3000);
+        }
+
+        function submitExitAndDisbursement() {
+            if(!document.getElementById('confirmExit').checked) {
+                spf.showError('يرجى الموافقة على الإقرار للمتابعة.');
+                return;
+            }
+            window.location.href = '08-disbursement_v2.html';
         }
     </script>
 </body>

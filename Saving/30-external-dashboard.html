@@ -16,11 +16,14 @@
         .limited-badge { display: inline-flex; align-items: center; gap: 8px; padding: 7px 12px; border-radius: 999px; background: var(--gup-color-warning-xlow); color: var(--gup-color-warning-medium); font-weight: 700; }
         .balance-card { background: linear-gradient(135deg, var(--gup-color-brand-xhigh), var(--gup-color-brand-medium)); color: var(--gup-color-brand-contrast); border-radius: var(--gup-radius-card); padding: 24px; }
         .balance-value { font-size: 2rem; font-weight: 700; }
+        .balance-sources { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-top: 18px; }
+        .balance-source { padding: 10px 12px; border: 1px solid rgba(255,255,255,.28); border-radius: 10px; background: rgba(255,255,255,.1); }
+        .balance-source span { display: block; font-size: .76rem; opacity: .86; margin-bottom: 2px; }
         .limited-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
         .limited-card { display: flex; align-items: flex-start; gap: 16px; padding: 20px; border: 1px solid var(--gup-color-border-low); border-radius: var(--gup-radius-card); background: var(--gup-color-background-base); color: var(--gup-color-content-primary); text-decoration: none; box-shadow: var(--gup-shadow-card); }
         .limited-card:hover { border-color: var(--gup-color-brand-low); color: var(--gup-color-brand-xhigh); }
         .limited-icon { width: 44px; height: 44px; border-radius: 12px; display: grid; place-items: center; background: var(--gup-color-brand-xlow); color: var(--gup-color-brand-medium); flex: 0 0 auto; }
-        @media (max-width: 768px) { .limited-grid { grid-template-columns: 1fr; } .external-shell { padding: 20px 16px 48px; } }
+        @media (max-width: 768px) { .limited-grid, .balance-sources { grid-template-columns: 1fr; } .external-shell { padding: 20px 16px 48px; } }
     </style>
 </head>
 <body class="no-sidebar">
@@ -48,6 +51,14 @@
         <section class="balance-card mb-4" aria-labelledby="balanceTitle">
             <div id="balanceTitle" class="mb-2">إجمالي الرصيد</div>
             <div class="balance-value">1,706.667 ر.ع</div>
+            <div class="balance-sources" aria-label="توزيع الرصيد حسب المصدر">
+                <div class="balance-source"><span>اشتراكات إلزامية</span><strong>800.000 ر.ع</strong></div>
+                <div class="balance-source"><span>رصيد افتتاحي</span><strong>250.000 ر.ع</strong></div>
+                <div class="balance-source"><span>إيداع اختياري ذاتي</span><strong>300.000 ر.ع</strong></div>
+                <div class="balance-source"><span>إيداع اختياري من جهة العمل</span><strong>200.000 ر.ع</strong></div>
+                <div class="balance-source"><span>فائض وإيداعات متنوعة</span><strong>86.667 ر.ع</strong></div>
+                <div class="balance-source"><span>عوائد موزعة</span><strong>70.000 ر.ع</strong></div>
+            </div>
             <div class="small mt-2">آخر تحديث: 03/11/2026، 10:55 صباحًا</div>
         </section>
 
