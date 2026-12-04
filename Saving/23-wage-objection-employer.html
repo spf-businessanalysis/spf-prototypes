@@ -141,18 +141,38 @@
                         </div>
                     </div>
 
+                    <div class="p-3 border rounded mb-3 d-none" id="counterBox">
+                        <h6 class="fw-800 text-spf mb-2"><i class="fas fa-pen-to-square me-1"></i> تعديل الأجر أو تاريخ بدء التقاضي</h6>
+                        <p class="small text-muted mb-3">حدّد الأجر الأساسي الصحيح من وجهة نظر جهة العمل و/أو تاريخ بدء تقاضيه. يطّلع العامل على التعديل، ويستطيع خلال 7 أيام تأكيده أو تغييره لمرة أخيرة، وإذا لم يرد يُعتمد تعديلك. وإذا غيّره يعود إليك الرقم النهائي للرد خلال 7 أيام، وعدم الرد يُعد قبولاً.</p>
+                        <div class="row g-3">
+                            <div class="col-md-6">
+                                <label class="form-label fw-700" for="cWage">الأجر الأساسي المعدَّل</label>
+                                <div class="input-group"><input type="text" class="form-control" id="cWage"><span class="input-group-text">ر.ع</span></div>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label fw-700" for="cDate">تاريخ بدء التقاضي المعدَّل</label>
+                                <input type="text" class="form-control" id="cDate" placeholder="يوم/شهر/سنة">
+                            </div>
+                            <div class="col-12">
+                                <label class="form-label fw-700" for="cFile">مستند داعم (اختياري)</label>
+                                <input type="file" class="form-control" id="cFile">
+                            </div>
+                        </div>
+                    </div>
+
                     <div class="mb-3">
                         <label class="form-label fw-700">سبب القرار <span class="text-danger">*</span></label>
-                        <textarea class="form-control" rows="2" id="objReason" placeholder="أدخل سبب القبول أو الرفض — سيظهر للعامل..."></textarea>
+                        <textarea class="form-control" rows="2" id="objReason" placeholder="أدخل سبب القبول أو التعديل أو الرفض — سيظهر للعامل..."></textarea>
                     </div>
 
                     <div class="alert-spf alert-warning">
                         <i class="fas fa-triangle-exclamation"></i>
-                        <div>عند قبول التظلم يُعتمد الأجر المقترح وتاريخ بدء تقاضيه، وقد يترتب عليه احتساب فروق اشتراكات ومبالغ إضافية.</div>
+                        <div>عند قبول التظلم يُعتمد الأجر الذي حدده العامل وتاريخ بدء تقاضيه. وعند التعديل يُعرض الأجر أو التاريخ المعدَّل على العامل ليؤكده أو يغيّره لمرة أخيرة خلال 7 أيام، ثم يعود الرقم النهائي إليك للرد خلال 7 أيام (عدم الرد يُعد قبولاً). وفي الحالتين قد يترتب على الأجر المعتمد احتساب فروق اشتراكات ومبالغ إضافية.</div>
                     </div>
                 </div>
                 <div class="modal-footer">
                     <button class="btn btn-danger px-4" onclick="respond('reject')">رفض التظلم</button>
+                    <button class="btn btn-spf-outline px-4" id="btnCounter" onclick="respond('counter')">تعديل الأجر أو التاريخ</button>
                     <button class="btn btn-spf px-4" onclick="respond('accept')">قبول التظلم</button>
                 </div>
             </div>
@@ -161,6 +181,7 @@
 
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
     <script src="common.js"></script>
+    <script src="translate.js"></script>
     <script>
         document.addEventListener('DOMContentLoaded', function() {
             const role = localStorage.getItem('spf-user-role') || 'employer';
@@ -175,16 +196,35 @@
             document.getElementById('oProposed').innerText = proposed + ' ر.ع';
             document.getElementById('oDate').innerText = date;
             document.getElementById('objReason').value = '';
+            document.getElementById('counterBox').classList.add('d-none');
+            document.getElementById('cWage').value = proposed;
+            document.getElementById('cDate').value = date;
+            document.getElementById('cFile').value = '';
+            document.getElementById('btnCounter').innerText = 'تعديل الأجر أو التاريخ';
             new bootstrap.Modal(document.getElementById('objModal')).show();
         }
 
         function respond(type) {
+            const box = document.getElementById('counterBox');
+            if (type === 'counter' && box.classList.contains('d-none')) {
+                // first click: show the amendment fields
+                box.classList.remove('d-none');
+                document.getElementById('btnCounter').innerText = 'إرسال التعديل إلى العامل';
+                document.getElementById('cWage').focus();
+                return;
+            }
+            if (type === 'counter' && !document.getElementById('cWage').value.trim() && !document.getElementById('cDate').value.trim()) {
+                spf.showError('يرجى تحديد الأجر المعدَّل أو تاريخ بدء التقاضي المعدَّل.');
+                return;
+            }
             if (!document.getElementById('objReason').value.trim()) {
                 spf.showError('يرجى إدخال سبب القرار — سيظهر للعامل.');
                 return;
             }
             bootstrap.Modal.getInstance(document.getElementById('objModal')).hide();
-            if (type === 'accept') {
+            if (type === 'counter') {
+                spf.showSuccess('تم إرسال الأجر أو التاريخ المعدَّل إلى العامل. أمام العامل 7 أيام لتأكيده أو تغييره لمرة أخيرة، وتُشعَر جهة العمل برده.');
+            } else if (type === 'accept') {
                 spf.showSuccess('تم قبول التظلم. سيُعتمد الأجر المقترح وتاريخ بدء تقاضيه، ويُرحَّل الأثر إلى الاشتراكات لإعادة الاحتساب.');
             } else {
                 spf.showSuccess('تم تسجيل رفض التظلم مع السبب. سيُشعَر العامل ويُرشد إلى مسار الشكوى العمالية لدى وزارة العمل.');

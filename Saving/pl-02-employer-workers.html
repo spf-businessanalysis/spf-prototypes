@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>بيانات العمال وتأكيدها - ما قبل إطلاق نظام الادخار</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.rtl.min.css">
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        .pl-prev { font-size: .78rem; color: #a3231f; display: block; }
+        .pl-row-flag td:first-child { box-shadow: inset -3px 0 0 #d9a520; }
+        html[dir="ltr"] .pl-row-flag td:first-child { box-shadow: inset 3px 0 0 #d9a520; }
+        .pl-actions { min-width: 132px; }
+        .pl-actions .btn { padding: .2rem .5rem; }
+        #rows .badge-status { white-space: nowrap; }
+        #rows td:nth-child(2) { min-width: 170px; }
+        #rows td:nth-child(4) { white-space: nowrap; }
+    </style>
+</head>
+<body data-user-role="employer" data-module="prelaunch">
+    <div id="navbarPlaceholder"></div>
+    <div id="sidebarPlaceholder"></div>
+
+    <main class="spf-main">
+        <div class="page-header">
+            <div>
+                <h4>بيانات العمال وتأكيد صحتها</h4>
+                <nav aria-label="breadcrumb">
+                    <ol class="breadcrumb">
+                        <li class="breadcrumb-item"><a href="pl-01-dashboard.html">لوحة المراجعة</a></li>
+                        <li class="breadcrumb-item active">بيانات العمال</li>
+                    </ol>
+                </nav>
+            </div>
+            <div class="user-info-badge">
+                <span class="current-role-badge badge user-type-badge employer">صاحب العمل</span>
+            </div>
+        </div>
+
+        <div id="plContent">
+            <div class="alert-spf alert-info mb-4">
+                <i class="fas fa-circle-info"></i>
+                <div>
+                    راجع بيانات كل عامل غير عماني لديك كما وردت من وزارة العمل، وتحديداً <strong>الأجر الأساسي</strong> و<strong>تاريخ تقاضيه</strong> (التاريخ الذي يتقاضى العامل هذا الأجر منذه).
+                    أكّد البيانات الصحيحة. أما غير الصحيح فتصحّحه بإحدى طريقتين: <strong>تصحيح مباشر في نظام الصندوق</strong> مع ذكر السبب وإرفاق مستند مؤيد، أو <strong>تعديل عقد العمل لدى وزارة العمل</strong> فينعكس التعديل تلقائياً. وفي الحالتين يُشعَر العامل ليراجع البيانات ويؤكدها. وتبقى المراجعة والتصحيح متاحين حتى <strong id="deadline"></strong>.
+                </div>
+            </div>
+
+            <div class="row g-4 mb-4">
+                <div class="col-md-3 col-6">
+                    <div class="insight-card">
+                        <div class="insight-icon green"><i class="fas fa-users"></i></div>
+                        <div class="insight-value" id="sTotal">0</div>
+                        <div class="insight-label">إجمالي العمال</div>
+                    </div>
+                </div>
+                <div class="col-md-3 col-6">
+                    <div class="insight-card">
+                        <div class="insight-icon gold"><i class="fas fa-hourglass-half"></i></div>
+                        <div class="insight-value" id="sPending">0</div>
+                        <div class="insight-label">بانتظار مراجعتك</div>
+                    </div>
+                </div>
+                <div class="col-md-3 col-6">
+                    <div class="insight-card">
+                        <div class="insight-icon blue"><i class="fas fa-arrow-trend-down"></i></div>
+                        <div class="insight-value" id="sReduced">0</div>
+                        <div class="insight-label">انخفض أجرهم المسجل</div>
+                    </div>
+                </div>
+                <div class="col-md-3 col-6">
+                    <div class="insight-card">
+                        <div class="insight-icon purple"><i class="fas fa-inbox"></i></div>
+                        <div class="insight-value" id="sReq">0</div>
+                        <div class="insight-label">طلبات مراجعة من العمال</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="spf-card mb-4">
+                <div class="card-header-custom">
+                    <span>تصفية البحث</span>
+                    <i class="fas fa-filter"></i>
+                </div>
+                <div class="card-body">
+                    <div class="row g-3">
+                        <div class="col-md-4">
+                            <label class="form-label" for="fText">الاسم أو الرقم المدني</label>
+                            <input type="text" class="form-control" id="fText" placeholder="بحث..." oninput="render()">
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label" for="fStatus">الحالة</label>
+                            <select class="form-select" id="fStatus" onchange="render()">
+                                <option value="">الكل</option>
+                                <option value="pending">بانتظار مراجعة جهة العمل</option>
+                                <option value="confirmed">أكدته جهة العمل</option>
+                                <option value="awaiting">بانتظار تعديل عقد العمل</option>
+                                <option value="edited">صحّحته جهة العمل</option>
+                                <option value="synced">حُدّث من عقد العمل</option>
+                                <option value="reduced">انخفض الأجر المسجل</option>
+                                <option value="requested">طلب العامل مراجعته</option>
+                            </select>
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label" for="fNat">الجنسية</label>
+                            <select class="form-select" id="fNat" onchange="render()">
+                                <option value="">الكل</option>
+                                <option>هندي</option><option>باكستاني</option><option>بنغلاديشي</option><option>فلبيني</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="spf-card mb-4">
+                <div class="card-header-custom">
+                    <span>قائمة العمال (<span id="shown">0</span>)</span>
+                    <div class="d-flex gap-2 flex-wrap">
+                        <button class="btn btn-sm btn-spf" onclick="confirmSelected()"><i class="fas fa-check-double"></i> تأكيد المحدد</button>
+                        <button class="btn btn-sm btn-spf-outline" onclick="exportList()"><i class="fas fa-file-arrow-down"></i> تصدير القائمة</button>
+                    </div>
+                </div>
+                <div class="card-body">
+                    <div class="table-responsive">
+                        <table class="spf-table">
+                            <thead>
+                                <tr>
+                                    <th style="width:36px"><input class="form-check-input" type="checkbox" id="chkAll" onchange="toggleAll(this.checked)" aria-label="تحديد الكل"></th>
+                                    <th>العامل</th>
+                                    <th>الأجر الأساسي</th>
+                                    <th>تاريخ تقاضي الأجر</th>
+                                    <th>موقف جهة العمل</th>
+                                    <th>موقف العامل</th>
+                                    <th style="width:130px">إجراءات</th>
+                                </tr>
+                            </thead>
+                            <tbody id="rows"></tbody>
+                        </table>
+                    </div>
+                    <div class="small text-muted mt-2"><i class="fas fa-square text-warning me-1"></i> الصف المميز: انخفض الأجر الأساسي المسجل مقارنة بالسجل السابق لدى وزارة العمل.</div>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <!-- تصحيح بيانات العامل: مباشرة في الصندوق أو عبر عقد العمل -->
+    <div class="modal fade" id="editModal" tabindex="-1" aria-labelledby="editTitle">
+        <div class="modal-dialog modal-dialog-centered modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title fw-800" id="editTitle">تصحيح بيانات العامل</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="إغلاق"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="p-3 bg-spf-light rounded mb-3 small" id="editInfo"></div>
+
+                    <div class="fw-700 mb-2">طريقة التصحيح</div>
+                    <div class="row g-2 mb-3">
+                        <div class="col-md-6">
+                            <div class="form-check p-3 border rounded h-100">
+                                <input class="form-check-input" type="radio" name="method" id="mDirect" value="direct" checked onchange="toggleMethod()">
+                                <label class="form-check-label ms-2" for="mDirect">
+                                    <span class="fw-700">تصحيح مباشر في نظام الصندوق</span>
+                                    <div class="small text-muted">تدخل الأجر الصحيح وتاريخ تقاضيه مع السبب ومستند مؤيد، ويُحدَّث فوراً.</div>
+                                </label>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="form-check p-3 border rounded h-100">
+                                <input class="form-check-input" type="radio" name="method" id="mContract" value="contract" onchange="toggleMethod()">
+                                <label class="form-check-label ms-2" for="mContract">
+                                    <span class="fw-700">تعديل عقد العمل لدى وزارة العمل</span>
+                                    <div class="small text-muted">تعدّل العقد لدى الوزارة، وينعكس التعديل تلقائياً على بيانات العامل في الصندوق.</div>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div id="directBox">
+                        <div class="row g-3">
+                            <div class="col-md-6">
+                                <label class="form-label fw-700" for="dBasic">الأجر الأساسي الصحيح</label>
+                                <div class="input-group"><input type="number" class="form-control" id="dBasic" min="0" step="0.001"><span class="input-group-text">ر.ع</span></div>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label fw-700" for="dFrom">تاريخ تقاضيه</label>
+                                <input type="date" class="form-control" id="dFrom">
+                            </div>
+                            <div class="col-12">
+                                <label class="form-label fw-700" for="dReason">سبب التصحيح</label>
+                                <select class="form-select" id="dReason">
+                                    <option value="">اختر السبب...</option>
+                                    <option>الأجر المسجل لا يطابق عقد العمل</option>
+                                    <option>زيادة في الأجر لم تُحدَّث</option>
+                                    <option>خطأ في تاريخ تقاضي الأجر</option>
+                                    <option>أخرى</option>
+                                </select>
+                            </div>
+                            <div class="col-12">
+                                <label class="form-label fw-700" for="dFile">مستند مؤيد <span class="text-danger">*</span></label>
+                                <input type="file" class="form-control" id="dFile">
+                                <div class="form-text">مثل عقد العمل أو كشف الراتب أو خطاب الزيادة.</div>
+                            </div>
+                        </div>
+                        <div class="alert-spf alert-warning mt-3 mb-0">
+                            <i class="fas fa-bell"></i>
+                            <div>يُشعَر العامل بالتصحيح ليراجعه ويؤكده أو يطلب مراجعته. ويُستحسن تعديل عقد العمل لدى وزارة العمل أيضاً حتى تتطابق البيانات.</div>
+                        </div>
+                    </div>
+
+                    <div id="contractBox" class="d-none">
+                        <ol class="small mb-3">
+                            <li>انتقل إلى خدمة تعديل عقد العمل لدى وزارة العمل.</li>
+                            <li>عدّل الأجر الأساسي وتاريخ تقاضيه، وأرفق المستندات التي تطلبها الوزارة.</li>
+                            <li>بعد اعتماد التعديل تصل البيانات المحدّثة إلى الصندوق تلقائياً، وتتغير حالة العامل إلى «حُدّث من عقد العمل».</li>
+                        </ol>
+                        <div class="text-start mb-3">
+                            <button type="button" class="btn btn-spf px-4" onclick="goToContract()"><i class="fas fa-arrow-up-right-from-square me-1"></i> الانتقال إلى تعديل عقد العمل (وزارة العمل)</button>
+                        </div>
+                        <div class="p-3 rounded" style="border:1px dashed var(--bs-gray-400)">
+                            <div class="small fw-700 text-muted mb-2"><i class="fas fa-flask me-1"></i>للعرض في النموذج الأولي فقط: محاكاة وصول تعديل العقد من وزارة العمل</div>
+                            <div class="row g-2 align-items-end">
+                                <div class="col-md-4">
+                                    <label class="form-label small fw-700" for="eBasic">الأجر الأساسي في العقد المعدّل</label>
+                                    <div class="input-group input-group-sm"><input type="number" class="form-control" id="eBasic" min="0" step="0.001"><span class="input-group-text">ر.ع</span></div>
+                                </div>
+                                <div class="col-md-4">
+                                    <label class="form-label small fw-700" for="eFrom">تاريخ تقاضيه</label>
+                                    <input type="date" class="form-control form-control-sm" id="eFrom">
+                                </div>
+                                <div class="col-md-4">
+                                    <button type="button" class="btn btn-sm btn-spf-outline w-100" onclick="simulateSync()">محاكاة وصول التعديل</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-light" data-bs-dismiss="modal">إلغاء</button>
+                    <button type="button" class="btn btn-spf px-4" id="directSave" onclick="saveDirect()">حفظ التصحيح وإشعار العامل</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- تأكيد أجر منخفض -->
+    <div class="modal fade" id="reducedModal" tabindex="-1" aria-labelledby="reducedTitle">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title fw-800" id="reducedTitle">تأكيد أجر أساسي منخفض</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="إغلاق"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="alert-spf alert-warning mb-3">
+                        <i class="fas fa-arrow-trend-down"></i>
+                        <div id="reducedInfo"></div>
+                    </div>
+                    <label class="form-label fw-700" for="rReason">سبب انخفاض الأجر <span class="text-danger">*</span></label>
+                    <textarea class="form-control mb-3" rows="3" id="rReason" placeholder="مثال: تعديل عقد العمل باتفاق الطرفين..."></textarea>
+                    <label class="form-label fw-700" for="rFile">مستند مؤيد <span class="text-danger">*</span></label>
+                    <input type="file" class="form-control" id="rFile">
+                    <div class="small text-muted mt-2">سيُشعَر العامل بالأجر المؤكد ليراجعه ويؤكده أو يطلب مراجعته.</div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-light" data-bs-dismiss="modal">إلغاء</button>
+                    <button type="button" class="btn btn-spf px-4" onclick="confirmReduced()">تأكيد الأجر</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- سجل التغييرات -->
+    <div class="modal fade" id="histModal" tabindex="-1" aria-labelledby="histTitle">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title fw-800" id="histTitle">سجل بيانات العامل</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="إغلاق"></button>
+                </div>
+                <div class="modal-body"><div class="notes-panel" id="histBody"></div></div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="pl-data.js"></script>
+    <script src="common.js"></script>
+    <script src="translate.js"></script>
+    <script>
+        PL.guard('employer', 'pl-04-worker-profile.html', 'الانتقال إلى بيانات عقد العمل (العامل)');
+        let currentId = null;
+        const modal = id => bootstrap.Modal.getOrCreateInstance(document.getElementById(id));
+        const esc = t => String(t).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+
+        function matches(w) {
+            const t = document.getElementById('fText').value.trim();
+            const st = document.getElementById('fStatus').value;
+            const nat = document.getElementById('fNat').value;
+            if (t && w.name.indexOf(t) === -1 && w.civil.indexOf(t) === -1) return false;
+            if (nat && w.nat !== nat) return false;
+            if (st === 'reduced') return PL.reduced(w);
+            if (st === 'requested') return w.wk === 'requested';
+            if (st && w.emp !== st) return false;
+            return true;
+        }
+
+        function render() {
+            const s = PL.stats();
+            document.getElementById('sTotal').textContent = s.total;
+            document.getElementById('sPending').textContent = s.empPending;
+            document.getElementById('sReduced').textContent = s.reduced;
+            document.getElementById('sReq').textContent = s.openReq;
+
+            const list = PL.state.workers.filter(matches);
+            document.getElementById('shown').textContent = list.length;
+            document.getElementById('rows').innerHTML = list.map(w => {
+                const flag = PL.reduced(w);
+                const prev = flag ? `<span class="pl-prev"><i class="fas fa-arrow-trend-down me-1"></i>السابق: ${PL.money(w.prevBasic)}</span>` : '';
+                const done = w.emp !== 'pending';
+                return `<tr class="${flag ? 'pl-row-flag' : ''}">
+                    <td><input class="form-check-input row-chk" type="checkbox" value="${w.id}" ${done ? 'disabled' : ''} aria-label="تحديد ${esc(w.name)}"></td>
+                    <td><div class="fw-700">${esc(w.name)}</div><div class="small text-muted">${w.civil} · ${w.nat}</div><div class="small text-muted text-nowrap">الالتحاق ${PL.fmtDate(w.join)} · العقد الحالي ${PL.fmtDate(w.contract)}</div></td>
+                    <td class="fw-700 text-nowrap">${PL.money(w.basic)} <img src="omr_icon.svg" class="currency-icon" alt="ر.ع">${prev}<span class="d-block small text-muted fw-normal">الإجمالي ${PL.money(w.basic + w.allow)}</span></td>
+                    <td class="text-nowrap">${PL.fmtDate(w.since)}</td>
+                    <td>${PL.badge(PL.EMP_STATUS, w.emp)}</td>
+                    <td>${PL.badge(PL.WK_STATUS, w.wk)}</td>
+                    <td class="pl-actions text-nowrap">
+                        <button class="btn btn-sm btn-spf" title="تأكيد صحة البيانات" aria-label="تأكيد" onclick="confirmOne('${w.id}')" ${done ? 'disabled' : ''}><i class="fas fa-check"></i></button>
+                        <button class="btn btn-sm btn-spf-outline" title="تصحيح البيانات" aria-label="تصحيح البيانات" onclick="openEdit('${w.id}')"><i class="fas fa-pen"></i></button>
+                        <button class="btn btn-sm btn-spf-outline" title="السجل" aria-label="السجل" onclick="openHistory('${w.id}')"><i class="fas fa-clock-rotate-left"></i></button>
+                    </td>
+                </tr>`;
+            }).join('') || '<tr><td colspan="7" class="text-center text-muted py-4">لا توجد نتائج مطابقة.</td></tr>';
+            document.getElementById('chkAll').checked = false;
+            document.getElementById('deadline').textContent = PL.EMPLOYER.deadline;
+        }
+
+        function toggleAll(on) {
+            document.querySelectorAll('.row-chk:not(:disabled)').forEach(c => { c.checked = on; });
+        }
+
+        function confirmOne(id) {
+            const w = PL.worker(id);
+            if (PL.reduced(w)) {
+                currentId = id;
+                document.getElementById('reducedInfo').innerHTML = `الأجر الأساسي المسجل للعامل <strong>${esc(w.name)}</strong> هو <strong>${PL.money(w.basic)} ر.ع</strong>، وهو أقل من أجره السابق <strong>${PL.money(w.prevBasic)} ر.ع</strong>. يلزم ذكر السبب وإرفاق مستند قبل التأكيد.`;
+                document.getElementById('rReason').value = '';
+                document.getElementById('rFile').value = '';
+                modal('reducedModal').show();
+                return;
+            }
+            w.emp = 'confirmed';
+            PL.addHistory(id, 'أكدت جهة العمل صحة البيانات', 'جهة العمل');
+            PL.save(); render();
+        }
+
+        function confirmReduced() {
+            const reason = document.getElementById('rReason');
+            const file = document.getElementById('rFile');
+            reason.classList.toggle('is-invalid', !reason.value.trim());
+            file.classList.toggle('is-invalid', !file.files.length);
+            if (!reason.value.trim() || !file.files.length) return;
+            const w = PL.worker(currentId);
+            w.emp = 'confirmed';
+            w.wk = w.wk === 'confirmed' ? 'pending' : w.wk;
+            PL.addHistory(currentId, 'أكدت جهة العمل الأجر المنخفض ' + PL.money(w.basic) + ' ر.ع — السبب: ' + reason.value.trim(), 'جهة العمل');
+            PL.save(); modal('reducedModal').hide(); render();
+            spf.showSuccess('تم تأكيد الأجر مع السبب والمستند المؤيد، وسيُشعَر العامل لمراجعته وتأكيده.');
+        }
+
+        function confirmSelected() {
+            const ids = [...document.querySelectorAll('.row-chk:checked')].map(c => c.value);
+            if (!ids.length) { spf.showError('حدّد عاملاً واحداً على الأقل من القائمة.'); return; }
+            const reducedOnes = ids.filter(id => PL.reduced(PL.worker(id)));
+            const okIds = ids.filter(id => !PL.reduced(PL.worker(id)));
+            okIds.forEach(id => { PL.worker(id).emp = 'confirmed'; PL.addHistory(id, 'أكدت جهة العمل صحة البيانات (تأكيد جماعي)', 'جهة العمل'); });
+            PL.save(); render();
+            let msg = `تم تأكيد بيانات ${okIds.length} عامل.`;
+            if (reducedOnes.length) msg += ` ولم يُؤكَّد ${reducedOnes.length} عامل لأن أجرهم انخفض، ويلزم تأكيدهم فردياً مع ذكر السبب والمستند المؤيد.`;
+            spf.showSuccess(msg);
+        }
+
+        function openEdit(id) {
+            currentId = id;
+            const w = PL.worker(id);
+            document.getElementById('editInfo').innerHTML = `<strong>${esc(w.name)}</strong> — الرقم المدني ${w.civil} — الالتحاق بالعمل ${PL.fmtDate(w.join)} — بداية العقد الحالي ${PL.fmtDate(w.contract)}<br>الأجر المسجل ${PL.wageText(w.basic, w.since)}`;
+            const b = w.pending ? w.pending.basic : w.basic, f = w.pending ? w.pending.since : w.since;
+            document.getElementById('dBasic').value = b; document.getElementById('dFrom').value = f;
+            document.getElementById('eBasic').value = b; document.getElementById('eFrom').value = f;
+            document.getElementById('dReason').value = ''; document.getElementById('dFile').value = '';
+            document.getElementById(w.emp === 'awaiting' ? 'mContract' : 'mDirect').checked = true;
+            toggleMethod();
+            document.querySelectorAll('#editModal .is-invalid').forEach(e => e.classList.remove('is-invalid'));
+            modal('editModal').show();
+        }
+
+        function toggleMethod() {
+            const direct = document.getElementById('mDirect').checked;
+            document.getElementById('directBox').classList.toggle('d-none', !direct);
+            document.getElementById('contractBox').classList.toggle('d-none', direct);
+            document.getElementById('directSave').classList.toggle('d-none', !direct);
+        }
+
+        /* Direct correction inside the Fund system */
+        function saveDirect() {
+            const w = PL.worker(currentId);
+            const basicEl = document.getElementById('dBasic');
+            const from = document.getElementById('dFrom');
+            const reason = document.getElementById('dReason');
+            const file = document.getElementById('dFile');
+            const basic = parseFloat(basicEl.value);
+            basicEl.classList.toggle('is-invalid', !(basic > 0));
+            from.classList.toggle('is-invalid', !from.value);
+            reason.classList.toggle('is-invalid', !reason.value);
+            file.classList.toggle('is-invalid', !file.files.length);
+            if (!(basic > 0) || !from.value || !reason.value || !file.files.length) return;
+            if (basic === w.basic && from.value === w.since) { spf.showError('لم يتغير الأجر ولا تاريخه. إذا كانت البيانات صحيحة استخدم زر التأكيد.'); return; }
+
+            const change = `الأجر الأساسي من ${PL.wageText(w.basic, w.since)} إلى ${PL.wageText(basic, from.value)}`;
+            w.basic = basic; w.since = from.value; delete w.pending;
+            w.emp = 'edited'; w.wk = 'pending';
+            PL.addHistory(currentId, 'صحّحت جهة العمل ' + change + ' — السبب: ' + reason.value, 'جهة العمل');
+            PL.save(); modal('editModal').hide(); render();
+            spf.showSuccess('تم حفظ التصحيح مع المستند المؤيد، وأُشعر العامل ليراجعه ويؤكده.');
+        }
+
+        /* The employer amends the contract on the Ministry of Labour platform */
+        function goToContract() {
+            const w = PL.worker(currentId);
+            if (w.emp !== 'awaiting') {
+                w.emp = 'awaiting';
+                PL.addHistory(currentId, 'بدأت جهة العمل تعديل عقد العمل لدى وزارة العمل', 'جهة العمل');
+                PL.save(); render();
+            }
+            modal('editModal').hide();
+            spf.showSuccess('سيُفتح عقد العمل لدى وزارة العمل لتعديله. بعد اعتماد التعديل تنعكس البيانات هنا تلقائياً ويُشعَر العامل.');
+        }
+
+        /* Prototype only: the amended contract arrives from the Ministry of Labour */
+        function simulateSync() {
+            const w = PL.worker(currentId);
+            const basicEl = document.getElementById('eBasic');
+            const from = document.getElementById('eFrom');
+            const basic = parseFloat(basicEl.value);
+            basicEl.classList.toggle('is-invalid', !(basic > 0));
+            from.classList.toggle('is-invalid', !from.value);
+            if (!(basic > 0) || !from.value) return;
+            if (basic === w.basic && from.value === w.since) { spf.showError('القيم مطابقة للمسجل، فلا يوجد تعديل يصل من العقد.'); return; }
+
+            const change = `الأجر الأساسي من ${PL.wageText(w.basic, w.since)} إلى ${PL.wageText(basic, from.value)}`;
+            w.basic = basic; w.since = from.value; delete w.pending;
+            w.emp = 'synced'; w.wk = 'pending';
+            PL.addHistory(currentId, 'تحديث تلقائي من عقد العمل: ' + change, 'وزارة العمل');
+            PL.save(); modal('editModal').hide(); render();
+            spf.showSuccess('وصل تعديل عقد العمل من وزارة العمل وحُدّثت بيانات العامل تلقائياً، وأُشعر العامل ليراجعها ويؤكدها.');
+        }
+
+        function openHistory(id) {
+            const w = PL.worker(id);
+            const items = (PL.state.history[id] || [{ t: 'وصول البيانات من وزارة العمل: الأجر الأساسي ' + PL.money(w.prevBasic) + ' ر.ع منذ ' + PL.fmtDate(w.since), d: '15/01/2027', by: 'وزارة العمل' }]);
+            document.getElementById('histTitle').textContent = 'سجل بيانات ' + w.name;
+            document.getElementById('histBody').innerHTML = items.slice().reverse().map(h =>
+                `<div class="note-item"><div>${esc(h.t)}</div><div class="note-meta">${h.d} — ${h.by}</div></div>`).join('');
+            modal('histModal').show();
+        }
+
+        function exportList() {
+            spf.showSuccess('تم تجهيز ملف بقائمة العمال وبياناتهم وحالاتهم للتنزيل.');
+        }
+
+        document.addEventListener('DOMContentLoaded', render);
+    </script>
+</body>
+</html>

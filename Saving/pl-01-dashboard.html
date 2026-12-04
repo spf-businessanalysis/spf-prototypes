@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>لوحة مراجعة البيانات - ما قبل إطلاق نظام الادخار</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.rtl.min.css">
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        .pl-steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
+        .pl-steps li { background: var(--spf-green-lighter); border-radius: var(--spf-radius-sm); padding: 14px; }
+        .pl-steps .n { width: 30px; height: 30px; border-radius: 50%; background: var(--spf-green); color: #fff; display: inline-flex; align-items: center; justify-content: center; font-weight: 800; margin-bottom: 8px; }
+        .pl-steps .t { font-weight: 800; margin-bottom: 4px; }
+        .pl-steps .d { font-size: .85rem; color: var(--spf-text-muted, #6c757d); }
+        @media (max-width: 992px) { .pl-steps { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+        @media (max-width: 576px) { .pl-steps { grid-template-columns: 1fr; } }
+    </style>
+</head>
+<body data-user-role="employer" data-module="prelaunch">
+    <div id="navbarPlaceholder"></div>
+    <div id="sidebarPlaceholder"></div>
+
+    <main class="spf-main">
+        <div class="page-header">
+            <div>
+                <h4>لوحة مراجعة البيانات قبل الإطلاق</h4>
+                <nav aria-label="breadcrumb">
+                    <ol class="breadcrumb">
+                        <li class="breadcrumb-item"><a href="index.html">الصفحة الرئيسية</a></li>
+                        <li class="breadcrumb-item active">لوحة المراجعة</li>
+                    </ol>
+                </nav>
+            </div>
+            <div class="user-info-badge">
+                <span class="current-role-badge badge user-type-badge employer">صاحب العمل</span>
+            </div>
+        </div>
+
+        <div class="alert-spf alert-info mb-4">
+            <i class="fas fa-circle-info"></i>
+            <div>
+                قبل إطلاق نظام الادخار، يُبنى اشتراك <strong>9%</strong> لكل عامل غير عماني على <strong>الأجر الأساسي المسجل</strong>.
+                لذلك تراجع جهة العمل بيانات عمالها وتؤكد صحتها، ويراجع العامل بياناته ويؤكدها أو يطلب من جهة العمل تصحيحها،
+                حتى يبدأ النظام ببيانات وأجور صحيحة.
+            </div>
+        </div>
+
+        <!-- ===================== جهة العمل ===================== -->
+        <div class="role-section role-employer">
+            <div class="row g-4 mb-4">
+                <div class="col-md-3 col-6">
+                    <div class="insight-card">
+                        <div class="insight-icon green"><i class="fas fa-users"></i></div>
+                        <div class="insight-value" id="sTotal">0</div>
+                        <div class="insight-label">إجمالي العمال غير العمانيين</div>
+                    </div>
+                </div>
+                <div class="col-md-3 col-6">
+                    <div class="insight-card">
+                        <div class="insight-icon blue"><i class="fas fa-circle-check"></i></div>
+                        <div class="insight-value" id="sDone">0</div>
+                        <div class="insight-label">تمت مراجعتهم من جهة العمل</div>
+                    </div>
+                </div>
+                <div class="col-md-3 col-6">
+                    <div class="insight-card">
+                        <div class="insight-icon gold"><i class="fas fa-hourglass-half"></i></div>
+                        <div class="insight-value" id="sPending">0</div>
+                        <div class="insight-label">بانتظار مراجعتك</div>
+                    </div>
+                </div>
+                <div class="col-md-3 col-6">
+                    <div class="insight-card">
+                        <div class="insight-icon purple"><i class="fas fa-inbox"></i></div>
+                        <div class="insight-value" id="sReq">0</div>
+                        <div class="insight-label">طلبات مراجعة من العمال</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="row g-4 mb-4">
+                <div class="col-lg-7">
+                    <div class="spf-card h-100">
+                        <div class="card-header-custom">
+                            <span>نسبة إنجاز المراجعة</span>
+                        </div>
+                        <div class="card-body">
+                            <div class="d-flex justify-content-between small mb-2">
+                                <span class="fw-700">العمال الذين راجعتهم جهة العمل</span>
+                                <span class="fw-800 text-spf" id="pctText">0%</span>
+                            </div>
+                            <div class="progress mb-3" style="height:10px">
+                                <div class="progress-bar bg-success" id="pctBar" style="width:0%"></div>
+                            </div>
+                            <div class="d-flex justify-content-between small mb-2">
+                                <span class="text-muted">المراجعة والتصحيح متاحان حتى</span>
+                                <span class="fw-700" id="deadline"></span>
+                            </div>
+                            <div class="d-flex justify-content-between small mb-2">
+                                <span class="text-muted">عمال أكدوا بياناتهم</span>
+                                <span class="fw-700" id="wkConfirmed"></span>
+                            </div>
+                            <div class="d-flex justify-content-between small">
+                                <span class="text-muted">عمال صُحّحت بياناتهم</span>
+                                <span class="fw-700" id="edited"></span>
+                            </div>
+                            <div class="d-flex gap-2 flex-wrap mt-4">
+                                <a href="pl-02-employer-workers.html" class="btn btn-spf"><i class="fas fa-users me-1"></i> مراجعة بيانات العمال</a>
+                                <a href="pl-03-employer-requests.html" class="btn btn-spf-outline"><i class="fas fa-inbox me-1"></i> طلبات المراجعة</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-5">
+                    <div class="spf-card h-100">
+                        <div class="card-header-custom">تنبيهات تحتاج انتباهك</div>
+                        <div class="card-body">
+                            <div class="alert-spf alert-warning mb-3">
+                                <i class="fas fa-arrow-trend-down"></i>
+                                <div><strong id="reducedCount">0</strong> عمال انخفض أجرهم الأساسي المسجل مقارنة بالسجل السابق لدى وزارة العمل. يرجى التحقق من صحة الأجر قبل تأكيده، وسيُشعَر العمال المعنيون للمراجعة والتأكيد.</div>
+                            </div>
+                            <div class="alert-spf alert-info mb-0">
+                                <i class="fas fa-inbox"></i>
+                                <div>لديك <strong id="reqCount2">0</strong> طلبات مراجعة من العمال بانتظار ردك. يمكنك قبول الطلب أو تعديل القيمة أو رفضه مع ذكر السبب.</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="spf-card">
+            <div class="card-header-custom">كيف تتم المراجعة؟</div>
+            <div class="card-body">
+                <ol class="pl-steps">
+                    <li><div class="n">1</div><div class="t">وصول البيانات</div><div class="d">تُعرض بيانات العمال كما وردت من وزارة العمل بعد مطابقتها مع سجلات الصندوق.</div></li>
+                    <li><div class="n">2</div><div class="t">مراجعة جهة العمل</div><div class="d">تؤكد جهة العمل بيانات كل عامل، أو تصححها مباشرة في الصندوق مع مستند مؤيد، أو بتعديل عقد العمل لدى وزارة العمل فينعكس تلقائياً.</div></li>
+                    <li><div class="n">3</div><div class="t">تأكيد العامل</div><div class="d">يراجع العامل بياناته ويؤكدها، أو يطلب من جهة العمل مراجعتها مع ذكر القيمة الصحيحة.</div></li>
+                    <li><div class="n">4</div><div class="t">رد جهة العمل</div><div class="d">تقبل جهة العمل الطلب أو تعدّل القيمة، مباشرة في الصندوق أو بتعديل عقد العمل لدى وزارة العمل، أو ترفضه مع السبب. ويُشعَر العامل بالنتيجة.</div></li>
+                </ol>
+            </div>
+        </div>
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="pl-data.js"></script>
+    <script src="common.js"></script>
+    <script src="translate.js"></script>
+    <script>
+        /* The dashboard is for the employer only; the worker goes straight to the contract data screen */
+        function toWorkerScreen(role) { if (role === 'saver') location.replace('pl-04-worker-profile.html'); }
+        toWorkerScreen(localStorage.getItem('spf-user-role') || 'saver');
+        document.addEventListener('spfRoleChanged', e => toWorkerScreen(e.detail.role));
+
+        function render() {
+            const s = PL.stats();
+            const set = (id, v) => { const el = document.getElementById(id); if (el) el.innerHTML = v; };
+            set('sTotal', s.total); set('sDone', s.empDone); set('sPending', s.empPending); set('sReq', s.openReq);
+            set('pctText', s.pct + '%'); document.getElementById('pctBar').style.width = s.pct + '%';
+            set('deadline', PL.EMPLOYER.deadline);
+            set('wkConfirmed', s.wkConfirmed + ' من ' + s.total);
+            set('edited', s.edited);
+            set('reducedCount', s.reduced); set('reqCount2', s.openReq);
+        }
+        document.addEventListener('DOMContentLoaded', render);
+    </script>
+</body>
+</html>

@@ -117,6 +117,49 @@
                     </div>
                 </div>
 
+                <div class="spf-card mb-4 border-warning" id="counterCard">
+                    <div class="card-header-custom d-flex justify-content-between align-items-center">
+                        <span>عدّلت جهة العمل الأجر — بانتظار ردك</span>
+                        <span class="badge-status warning">تعديل مقترح من جهة العمل</span>
+                    </div>
+                    <div class="card-body">
+                        <p class="small text-muted mb-3">ردّت جهة عملك على التظلم <strong>#OBJ-2026-0201</strong> بتعديل الأجر و/أو تاريخ بدء تقاضيه. يمكنك تأكيد التعديل، أو تغييره <strong>لمرة أخيرة</strong>، خلال <strong>7 أيام</strong> (المتبقي: 5 أيام). إذا لم ترد خلال المدة يُعتمد تعديل جهة العمل.</p>
+                        <div class="row g-3 mb-3">
+                            <div class="col-md-6">
+                                <div class="p-3 border rounded h-100">
+                                    <div class="text-muted small mb-1">ما طلبته في تظلمك</div>
+                                    <div class="fw-800">380.000 ر.ع <span class="text-muted fw-normal small">— من 01/03/2026</span></div>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="p-3 border border-warning rounded h-100 bg-light">
+                                    <div class="text-muted small mb-1">تعديل جهة العمل</div>
+                                    <div class="fw-800 text-spf-dark">360.000 ر.ع <span class="text-muted fw-normal small">— من 01/04/2026</span></div>
+                                    <div class="small text-muted mt-1">السبب: البدلات غير مشمولة في الأجر الأساسي.</div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="d-none p-3 border rounded mb-3" id="finalChangeBox">
+                            <h6 class="fw-800 text-spf-dark mb-2">تغيير لمرة أخيرة</h6>
+                            <div class="row g-3">
+                                <div class="col-md-6">
+                                    <label class="form-label small fw-700" for="finalWage">الأجر الأساسي الصحيح</label>
+                                    <div class="input-group input-group-sm"><input type="text" class="form-control" id="finalWage" value="380.000"><span class="input-group-text">ر.ع</span></div>
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="form-label small fw-700" for="finalDate">تاريخ بدء التقاضي</label>
+                                    <input type="text" class="form-control form-control-sm" id="finalDate" value="01/03/2026">
+                                </div>
+                            </div>
+                            <div class="small text-muted mt-2">يُعرض تغييرك على جهة العمل مرة أخرى: لها 7 أيام للرد: إن قبلته أو لم ترد يُعتمد، وإن رفضته يُتاح لك مسار الشكوى العمالية لدى وزارة العمل. ولا يمكن التغيير بعد ذلك.</div>
+                        </div>
+                        <div class="d-flex gap-2 justify-content-end">
+                            <button class="btn btn-spf-outline px-4" id="btnFinal" onclick="finalChange()">تغيير لمرة أخيرة</button>
+                            <button class="btn btn-spf px-4" onclick="confirmCounter()">تأكيد تعديل جهة العمل</button>
+                        </div>
+                    </div>
+                </div>
+
                 <div class="spf-card mb-4">
                     <div class="card-header-custom">حالة تظلمك الحالي</div>
                     <div class="card-body">
@@ -197,6 +240,7 @@
 
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
     <script src="common.js"></script>
+    <script src="translate.js"></script>
     <script>
         document.addEventListener('DOMContentLoaded', function() {
             const role = localStorage.getItem('spf-user-role') || 'saver';
@@ -216,6 +260,27 @@
                 return;
             }
             spf.showSuccess('تم تقديم التظلم وإشعار جهة العمل فوراً. أمامها 30 يوماً للرد، وإذا لم ترد يُعتمد الأجر الذي حددته تلقائياً.');
+        }
+
+        function confirmCounter() {
+            spf.showSuccess('تم تأكيد تعديل جهة العمل. يُعتمد الأجر 360.000 ر.ع من 01/04/2026، ويُرحَّل الأثر إلى الاشتراكات لإعادة الاحتساب.');
+            document.getElementById('counterCard').classList.add('d-none');
+        }
+
+        function finalChange() {
+            const box = document.getElementById('finalChangeBox');
+            if (box.classList.contains('d-none')) {
+                box.classList.remove('d-none');
+                document.getElementById('btnFinal').innerText = 'إرسال التغيير الأخير';
+                document.getElementById('finalWage').focus();
+                return;
+            }
+            if (!document.getElementById('finalWage').value.trim()) {
+                spf.showError('يرجى إدخال الأجر الأساسي الصحيح.');
+                return;
+            }
+            spf.showSuccess('تم إرسال تغييرك الأخير إلى جهة العمل. لها 7 أيام للرد: إن قبلته أو لم ترد يُعتمد، وإن رفضته يُتاح لك مسار الشكوى العمالية لدى وزارة العمل.');
+            document.getElementById('counterCard').classList.add('d-none');
         }
 
         function updateComplaint() {

@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>طلباتي لجهة العمل - ما قبل إطلاق نظام الادخار</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.rtl.min.css">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body data-user-role="saver" data-module="prelaunch">
+    <div id="navbarPlaceholder"></div>
+    <div id="sidebarPlaceholder"></div>
+
+    <main class="spf-main">
+        <div class="page-header">
+            <div>
+                <h4>طلباتي لجهة العمل</h4>
+                <nav aria-label="breadcrumb">
+                    <ol class="breadcrumb">
+                        <li class="breadcrumb-item"><a href="pl-04-worker-profile.html">بيانات عقد العمل</a></li>
+                        <li class="breadcrumb-item active">طلباتي</li>
+                    </ol>
+                </nav>
+            </div>
+            <div class="user-info-badge">
+                <span class="current-role-badge badge user-type-badge saver">العامل</span>
+            </div>
+        </div>
+
+        <div id="plContent">
+            <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-4">
+                <div class="text-muted">تابع هنا طلبات مراجعة البيانات التي أرسلتها إلى جهة عملك ونتيجة كل طلب.</div>
+                <a href="pl-04-worker-profile.html" class="btn btn-spf"><i class="fas fa-plus me-1"></i> طلب مراجعة جديد</a>
+            </div>
+            <div id="list"></div>
+        </div>
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="pl-data.js"></script>
+    <script src="common.js"></script>
+    <script src="translate.js"></script>
+    <script>
+        PL.guard('saver', 'pl-03-employer-requests.html', 'الانتقال إلى طلبات المراجعة (جهة العمل)');
+        const esc = t => String(t).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+
+        const NEXT = {
+            new: ['alert-info', 'fa-hourglass-half', 'طلبك لدى جهة العمل، ولها 14 يوماً للرد. ستصلك رسالة عند الرد.'],
+            accepted: ['alert-success', 'fa-circle-check', 'قبلت جهة العمل طلبك وحُدّث أجرك. لا يلزمك أي إجراء آخر.'],
+            acceptedContract: ['alert-success', 'fa-circle-check', 'قبلت جهة العمل طلبك، وتعدّل عقد العمل لدى وزارة العمل. يُحدَّث أجرك تلقائياً بعد اعتماد التعديل، ثم يصلك إشعار لتأكيده.'],
+            amended: ['alert-warning', 'fa-pen', 'اقترحت جهة العمل قيمة أخرى. وافق عليها أو لا توافق من الزرين أعلاه، ولن تُحدَّث بياناتك قبل موافقتك.'],
+            agreed: ['alert-info', 'fa-hourglass-half', 'وافقت على القيمة المقترحة، وتحدّث جهة العمل بياناتك الآن. يصلك إشعار عند التحديث.'],
+            declined: ['alert-danger', 'fa-circle-xmark', 'لم توافق على القيمة المقترحة. يمكنك تقديم طلب مراجعة جديد مع توضيح إضافي من شاشة «بيانات عقد العمل»، أو تقديم تظلم على الأجر المسجل خلال 90 يوماً بعد إطلاق النظام.'],
+            rejected: ['alert-danger', 'fa-circle-xmark', 'رفضت جهة العمل طلبك. إذا كنت ترى أن بياناتك غير صحيحة، يمكنك بعد إطلاق النظام تقديم تظلم على الأجر المسجل خلال 90 يوماً، أو تقديم شكوى عمالية لدى وزارة العمل.']
+        };
+
+        function render() {
+            const mine = PL.state.requests.filter(r => r.workerId === PL.WORKER_ID);
+            document.getElementById('list').innerHTML = mine.map(r => {
+                const n = NEXT[r.status + (r.via === 'contract' ? 'Contract' : '')] || NEXT[r.status];
+                const steps = [`<div class="timeline-item"><div class="time">${PL.fmtDate(r.date)}</div><div class="action">قدّمت الطلب</div><div class="user">${esc(r.reason)}</div></div>`];
+                if (r.status !== 'new') steps.push(`<div class="timeline-item"><div class="time">${r.replyDate || ''}</div><div class="action">رد جهة العمل</div><div class="user">${esc(r.reply || '')}</div></div>`);
+                if (r.workerReply) steps.push(`<div class="timeline-item"><div class="time">${r.workerReplyDate}</div><div class="action">ردّك</div><div class="user">${esc(r.workerReply)}</div></div>`);
+                const proposal = r.status === 'amended' ? `
+                        <div class="p-3 border border-warning rounded mt-3">
+                            <div class="d-flex justify-content-between flex-wrap gap-2 align-items-center">
+                                <div><span class="text-muted">القيمة التي تقترحها جهة العمل:</span> <span class="fw-800 text-spf-dark">${PL.wageText(r.propBasic, r.propFrom)}</span></div>
+                                <div class="d-flex gap-2">
+                                    <button class="btn btn-sm btn-spf" onclick="answer('${r.no}', true)"><i class="fas fa-check me-1"></i> أوافق</button>
+                                    <button class="btn btn-sm btn-spf-outline" onclick="answer('${r.no}', false)"><i class="fas fa-xmark me-1"></i> لا أوافق</button>
+                                </div>
+                            </div>
+                        </div>` : '';
+                return `
+                <div class="spf-card mb-4">
+                    <div class="card-header-custom">
+                        <span>طلب ${r.no} — ${PL.FIELD_NAMES.basic}</span>
+                        ${PL.badge(PL.REQ_STATUS, r.status)}
+                    </div>
+                    <div class="card-body">
+                        <div class="row g-4">
+                            <div class="col-lg-5">
+                                <div class="d-flex justify-content-between mb-2"><span class="text-muted">المسجل</span><span class="fw-700">${PL.wageText(r.curBasic, r.curFrom)}</span></div>
+                                <div class="d-flex justify-content-between mb-2"><span class="text-muted">ما طلبته</span><span class="fw-800 text-spf-dark">${PL.wageText(r.reqBasic, r.from)}</span></div>
+                                <div class="d-flex justify-content-between"><span class="text-muted">المرفق</span><span class="fw-700">${r.attach ? `<i class="fas fa-paperclip me-1"></i>${esc(r.attach)}` : '—'}</span></div>
+                            </div>
+                            <div class="col-lg-7">${steps.join('')}</div>
+                        </div>
+                        ${proposal}
+                        <div class="alert-spf ${n[0]} mt-3 mb-0"><i class="fas ${n[1]}"></i><div>${n[2]}</div></div>
+                    </div>
+                </div>`;
+            }).join('') || `<div class="spf-card"><div class="card-body text-center text-muted py-5">لم ترسل أي طلب مراجعة بعد.</div></div>`;
+        }
+
+        /* Worker's answer to the employer's proposed value */
+        function answer(no, agree) {
+            const r = PL.state.requests.find(x => x.no === no);
+            const w = PL.worker(r.workerId);
+            r.status = agree ? 'agreed' : 'declined';
+            r.workerReply = (agree ? 'وافقت على ' : 'لم أوافق على ') + 'الأجر الأساسي ' + PL.wageText(r.propBasic, r.propFrom);
+            r.workerReplyDate = PL.today();
+            if (!agree) { w.emp = 'pending'; w.wk = 'pending'; }
+            PL.addHistory(w.id, (agree ? 'وافق العامل على القيمة المقترحة: ' : 'لم يوافق العامل على القيمة المقترحة: ') + PL.wageText(r.propBasic, r.propFrom), 'العامل');
+            PL.save(); render();
+            spf.showSuccess(agree ? 'تم تسجيل موافقتك، وأُبلغت جهة العمل لتحديث بياناتك.' : 'تم تسجيل عدم موافقتك، وأُبلغت جهة العمل.');
+        }
+
+        document.addEventListener('DOMContentLoaded', render);
+    </script>
+</body>
+</html>

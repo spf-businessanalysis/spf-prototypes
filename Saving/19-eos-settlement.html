@@ -32,14 +32,14 @@
             <i class="fas fa-circle-info"></i>
             <div>
                 يجب تحديد الإجراء المتخذ بشأن مكافأة نهاية الخدمة عن <strong>مدة الخدمة السابقة</strong> لكل عامل غير عماني،
-                باختيار إجراء واحد من الإجراءات الثلاثة المعتمدة لكل عامل على حدة، وذلك خلال شهر يوليو 2027.
+                باختيار إجراء واحد من الإجراءات الأربعة المعتمدة لكل عامل على حدة، مع إرفاق ما يثبت صحة الإجراء المتخذ، وذلك خلال شهر يوليو 2027.
                 ويُشعَر العامل بالقرار لتأكيد صحته أو الإفادة بأنه غير صحيح، ويُحفظ رد الطرفين في النظام.
             </div>
         </div>
 
-        <div class="alert-spf alert-danger mb-4">
-            <i class="fas fa-ban"></i>
-            <div><strong>الموعد النهائي: 31 يوليو 2027.</strong> إذا لم يتخذ صاحب العمل إجراءً معتمداً لكل عامل غير عماني لديه خلال المهلة، يُحظر صاحب العمل بشكل كامل.</div>
+        <div class="alert-spf alert-warning mb-4">
+            <i class="fas fa-calendar-check"></i>
+            <div><strong>الموعد المستهدف: 31 يوليو 2027.</strong> إذا لم يحدد صاحب العمل إجراءً لعامل خلال المهلة، يُطبَّق تلقائياً لهذا العامل الإجراء الافتراضي «تأجيل الصرف إلى حين انتهاء عقد العمل»، ويُشعَر صاحب العمل والعامل بذلك.</div>
         </div>
 
         <div class="row g-3 mb-4">
@@ -145,7 +145,7 @@
                                 <td>3 سنوات و11 شهراً</td>
                                 <td>250.000 <img src="omr_icon.svg" class="currency-icon" alt="ر.ع"></td>
                                 <td class="fw-800 text-spf">819.444 <img src="omr_icon.svg" class="currency-icon" alt="ر.ع"></td>
-                                <td><span class="badge-status info">تم الإيداع في نظام الادخار</span><div class="small text-muted">رصيد افتتاحي في الحساب المالي الثاني</div></td>
+                                <td><span class="badge-status info">تم الإيداع في نظام الادخار</span><div class="small text-muted">رصيد افتتاحي في حساب الاشتراكات الإلزامية</div></td>
                                 <td><span class="small text-muted">—</span></td>
                             </tr>
                             <tr>
@@ -218,7 +218,15 @@
                         <input class="form-check-input" type="radio" name="eosChoice" id="ch2" onchange="toggleAmount()">
                         <label class="form-check-label ms-2" for="ch2">
                             <span class="fw-700">تم تأجيل الصرف إلى حين انتهاء عقد العمل مع العامل</span>
-                            <div class="small text-muted">لا تُنشأ فاتورة حالياً، ويظل القرار موثقاً حتى انتهاء عقد العمل.</div>
+                            <div class="small text-muted">لا تُنشأ فاتورة حالياً، ويظل القرار موثقاً حتى انتهاء عقد العمل. وهو الإجراء الافتراضي إذا لم يُحدَّد إجراء خلال المهلة.</div>
+                        </label>
+                    </div>
+
+                    <div class="form-check mb-3 p-3 border rounded">
+                        <input class="form-check-input" type="radio" name="eosChoice" id="ch4" onchange="toggleAmount()">
+                        <label class="form-check-label ms-2" for="ch4">
+                            <span class="fw-700">تقوم الجهة بالتسوية سنوياً مع العامل</span>
+                            <div class="small text-muted">تُسوّي جهة العمل مستحقات نهاية الخدمة مع العامل سنوياً خارج نظام الادخار، ولا تُنشأ فاتورة، ويُوثَّق القرار ويُشعَر العامل لتأكيد صحته.</div>
                         </label>
                     </div>
 
@@ -226,7 +234,7 @@
                         <input class="form-check-input" type="radio" name="eosChoice" id="ch3" onchange="toggleAmount()">
                         <label class="form-check-label ms-2" for="ch3">
                             <span class="fw-700">تم إيداع المبلغ في حساب العامل في نظام الادخار</span>
-                            <div class="small text-muted">تُنشأ فاتورة بالمبلغ، وبعد السداد يُقيد المبلغ رصيداً افتتاحياً للعامل ضمن الحساب المالي الثاني الخاص بالاشتراكات الإلزامية.</div>
+                            <div class="small text-muted">تُنشأ فاتورة بالمبلغ، وبعد السداد يُقيد المبلغ رصيداً افتتاحياً للعامل ضمن حساب الاشتراكات الإلزامية.</div>
                         </label>
                     </div>
 
@@ -238,9 +246,16 @@
                         </div>
                     </div>
 
+                    <div class="mb-3">
+                        <label class="form-label fw-700" for="proofFile">ما يثبت صحة الإجراء المتخذ <span class="text-danger">*</span></label>
+                        <input type="file" class="form-control" id="proofFile" accept=".pdf,.jpg,.jpeg,.png">
+                        <div class="form-text" id="proofHint">مثال: إيصال التحويل البنكي.</div>
+                        <div class="invalid-feedback">يجب إرفاق ما يثبت صحة الإجراء المتخذ.</div>
+                    </div>
+
                     <div class="alert-spf alert-warning">
                         <i class="fas fa-triangle-exclamation"></i>
-                        <div>يُسجل القرار لكل عامل على حدة، ويصل إلى العامل ليؤكد صحته أو يفيد بأنه غير صحيح. ويُحفظ قرار جهة العمل ورد العامل في النظام.</div>
+                        <div>يُسجل القرار لكل عامل على حدة مع المرفق الداعم، ويصل إلى العامل ليؤكد صحته أو يفيد بأنه غير صحيح. ويُحفظ قرار جهة العمل ومرفقه ورد العامل في النظام.</div>
                     </div>
                 </div>
                 <div class="modal-footer">
@@ -261,7 +276,7 @@
                 </div>
                 <div class="modal-body">
                     <p class="small text-muted">
-                        يتضمن الملف: <strong>الرقم المدني</strong> و<strong>رمز أحد القرارات الثلاثة</strong> و<strong>المبلغ المعتمد عند اختيار الإيداع في نظام الادخار</strong>.
+                        يتضمن الملف: <strong>الرقم المدني</strong> و<strong>رمز أحد القرارات الأربعة</strong> و<strong>المبلغ المعتمد عند اختيار الإيداع في نظام الادخار</strong>، مع إرفاق ما يثبت صحة الإجراءات المتخذة.
                         يعرض النظام معاينة ونتيجة التحقق قبل الاعتماد، ولا تُنشأ فاتورة إلا للسجلات التي اختير لها الإيداع في نظام الادخار.
                     </p>
                     <input type="file" class="form-control mb-3">
@@ -281,6 +296,7 @@
 
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
     <script src="common.js"></script>
+    <script src="translate.js"></script>
     <script>
         document.addEventListener('DOMContentLoaded', function() {
             const role = localStorage.getItem('spf-user-role') || 'employer';
@@ -294,24 +310,42 @@
             document.getElementById('wAmount').innerText = amount;
             document.getElementById('approvedAmount').value = amount;
             document.getElementById('ch1').checked = true;
+            document.getElementById('proofFile').value = '';
+            document.getElementById('proofFile').classList.remove('is-invalid');
             toggleAmount();
             new bootstrap.Modal(document.getElementById('actionModal')).show();
         }
 
+        const PROOF_HINTS = {
+            ch1: 'مثال: إيصال التحويل البنكي إلى حساب العامل.',
+            ch2: 'مثال: عقد العمل الساري أو تعهد موقّع من جهة العمل.',
+            ch3: 'مثال: كشف بمبلغ التسوية المعتمد للعامل.',
+            ch4: 'مثال: كشف التسوية السنوية الأخيرة الموقّع من العامل.'
+        };
+
         function toggleAmount() {
             document.getElementById('amountBox').classList.toggle('d-none', !document.getElementById('ch3').checked);
+            const chosen = document.querySelector('input[name="eosChoice"]:checked');
+            document.getElementById('proofHint').innerText = PROOF_HINTS[chosen ? chosen.id : 'ch1'];
         }
 
         function saveAction() {
-            const toSaving = document.getElementById('ch3').checked;
-            const deferred = document.getElementById('ch2').checked;
+            const proof = document.getElementById('proofFile');
+            if (!proof.files.length) {
+                proof.classList.add('is-invalid');
+                proof.focus();
+                return;
+            }
+            proof.classList.remove('is-invalid');
+            const choice = document.querySelector('input[name="eosChoice"]:checked').id;
             bootstrap.Modal.getInstance(document.getElementById('actionModal')).hide();
-            const message = toSaving
-                ? 'تم حفظ قرار إيداع المبلغ في حساب العامل في نظام الادخار وإنشاء فاتورة بالمبلغ. بعد تأكيد السداد سيُقيد المبلغ رصيداً افتتاحياً ضمن الحساب المالي الثاني، وتم إشعار العامل لتأكيد صحة القرار.'
-                : deferred
-                    ? 'تم حفظ قرار تأجيل الصرف إلى حين انتهاء عقد العمل. لم تُنشأ فاتورة حالياً، وتم إشعار العامل لتأكيد صحة القرار.'
-                    : 'تم حفظ قرار تحويل المبلغ إلى الحساب البنكي للعامل. لم تُنشأ فاتورة في نظام الادخار، وتم إشعار العامل لتأكيد صحة القرار.';
-            spf.showSuccess(message);
+            const MESSAGES = {
+                ch1: 'تم حفظ قرار تحويل المبلغ إلى الحساب البنكي للعامل مع المرفق الداعم. لم تُنشأ فاتورة في نظام الادخار، وتم إشعار العامل لتأكيد صحة القرار.',
+                ch2: 'تم حفظ قرار تأجيل الصرف إلى حين انتهاء عقد العمل مع المرفق الداعم. لم تُنشأ فاتورة حالياً، وتم إشعار العامل لتأكيد صحة القرار.',
+                ch3: 'تم حفظ قرار إيداع المبلغ في حساب العامل في نظام الادخار مع المرفق الداعم وإنشاء فاتورة بالمبلغ. بعد تأكيد السداد سيُقيد المبلغ رصيداً افتتاحياً ضمن حساب الاشتراكات الإلزامية، وتم إشعار العامل لتأكيد صحة القرار.',
+                ch4: 'تم حفظ قرار التسوية السنوية مع العامل مع المرفق الداعم. لم تُنشأ فاتورة في نظام الادخار، وتم إشعار العامل لتأكيد صحة القرار.'
+            };
+            spf.showSuccess(MESSAGES[choice]);
         }
 
         function openFile() {

@@ -322,6 +322,36 @@
                         </div>
                     </div>
 
+                    <div class="spf-card mb-4 d-none" id="employerDues">
+                        <div class="card-header-custom d-flex justify-content-between align-items-center">
+                            <span>رد جهة العمل: مستحقات لم تُسوَّ مع العامل</span>
+                            <span class="badge-status warning">أقرّت جهة العمل بوجود مستحقات</span>
+                        </div>
+                        <div class="card-body">
+                            <p class="small text-muted mb-3">عُرض الطلب على جهة العمل لتحديد ما إذا كانت هناك مستحقات لم تُسوَّ مع العامل قبل صرف مدخراته. مهلة الرد <strong>10 أيام عمل</strong> (قيمة قابلة للتهيئة)، وإذا لم ترد جهة العمل يستكمل الموظف المعالجة بالبيانات المتاحة.</p>
+                            <div class="row g-3 small mb-3">
+                                <div class="col-md-3"><div class="text-muted">جهة العمل</div><div class="fw-700">شركة أوكيو (OQ)</div></div>
+                                <div class="col-md-3"><div class="text-muted">تاريخ الرد</div><div class="fw-700">18/02/2026</div></div>
+                                <div class="col-md-3"><div class="text-muted">المبلغ الذي أقرّت به جهة العمل</div><div class="fw-800 text-spf-dark">420.000 ر.ع</div></div>
+                                <div class="col-md-3"><div class="text-muted">ما يثبت صحة الادعاء</div><div><a href="#" class="fw-700" onclick="viewDoc('إقرار_المستحقات_غير_المسواة.pdf');return false"><i class="fas fa-paperclip me-1"></i>إقرار المستحقات</a></div></div>
+                                <div class="col-12"><div class="text-muted">وصف المستحقات</div><div class="fw-700">سلفة على الراتب لم تُسترد بالكامل.</div></div>
+                            </div>
+                            <div class="row g-3 border-top pt-3">
+                                <div class="col-md-4">
+                                    <label class="form-label fw-700" for="duesAmount">مبلغ التسوية الذي يقرره الموظف</label>
+                                    <div class="input-group"><input class="form-control" id="duesAmount" value="420.000"><span class="input-group-text">ر.ع</span></div>
+                                </div>
+                                <div class="col-md-5">
+                                    <label class="form-label fw-700" for="duesReason">مبرر القرار</label>
+                                    <input class="form-control" id="duesReason" placeholder="المبرر إلزامي ويظهر في سجل الطلب">
+                                </div>
+                                <div class="col-md-3 d-flex align-items-end">
+                                    <button class="btn btn-spf w-100" onclick="applyDuesDecision()">اعتماد مبلغ التسوية</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
                     <div class="spf-card mb-4 d-none" id="omaniSettlementDecision">
                         <div class="card-header-custom">قرار تسوية المدخر العماني</div>
                         <div class="card-body">
@@ -417,6 +447,7 @@
 
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
     <script src="common.js"></script>
+    <script src="translate.js"></script>
     <script>
         /* ================= سياق الطلب والدور ================= */
         var REQUESTS = {
@@ -554,6 +585,12 @@
             document.getElementById('netAfterOblig').textContent = omr(DISB_TOTAL + 75 - settled);
         }
 
+        function applyDuesDecision() {
+            var reason = document.getElementById('duesReason').value.trim();
+            if (!reason) { spf.showError('يرجى إدخال مبرر قرار مبلغ التسوية.'); return; }
+            spf.showSuccess('تم اعتماد مبلغ التسوية ' + document.getElementById('duesAmount').value + ' ر.ع بناءً على إقرار جهة العمل ومرفقاتها، وسيُخصم من مبلغ الصرف قبل احتساب الصافي.');
+        }
+
         function applySettlementDecision() {
             var decision = document.getElementById('settlementDecision').value;
             document.getElementById('alternativeRef').disabled = decision !== 'alternative';
@@ -628,6 +665,7 @@
             if (tt) tt.textContent = REQ.intl ? 'دولي — بعد المغادرة' : 'محلي';
 
             var policy = document.getElementById('settlementPolicy');
+            document.getElementById('employerDues').classList.toggle('d-none', !(REQ.settlementMode === 'mandatory' && isStaff));
             if (REQ.settlementMode === 'mandatory') {
                 policy.className = 'alert-spf alert-warning mb-3';
                 policy.innerHTML = '<i class="fas fa-lock"></i><div><strong>تسوية إلزامية لغير العماني.</strong> لا يمكن اعتماد الطلب أو دفعه إلى Oracle قبل تسوية جميع الاستحقاقات والالتزامات واحتساب صافي مبلغ الصرف.</div>';

@@ -41,6 +41,45 @@
             color: var(--spf-green);
             margin-bottom: 20px;
         }
+        .module-card {
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            height: 100%;
+            padding: 36px 32px;
+            background: #fff;
+            border-radius: var(--spf-radius);
+            box-shadow: var(--spf-shadow);
+            border-top: 5px solid var(--spf-green);
+            color: var(--spf-text);
+            text-decoration: none;
+            transition: var(--spf-transition);
+        }
+        .module-card.pre { border-top-color: var(--spf-gold); }
+        .module-card:hover, .module-card:focus-visible {
+            transform: translateY(-6px);
+            box-shadow: var(--spf-shadow-hover);
+            color: var(--spf-text);
+        }
+        .module-card h3 { font-size: 1.5rem; margin-bottom: 10px; color: var(--spf-green-dark); }
+        .module-icon {
+            width: 64px; height: 64px; border-radius: 16px;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 1.8rem; margin-bottom: 18px;
+            background: var(--spf-green-lighter); color: var(--spf-green);
+        }
+        .module-card.pre .module-icon { background: #fbf3dc; color: #9a6b00; }
+        .module-tag {
+            position: absolute; top: 18px; inset-inline-end: 20px;
+            font-size: .8rem; font-weight: 700; padding: 4px 12px; border-radius: 20px;
+            background: var(--spf-green-lighter); color: var(--spf-green-dark);
+        }
+        .module-card.pre .module-tag { background: #fbf3dc; color: #7a5500; }
+        .module-list { list-style: none; padding: 0; margin: 0 0 24px; flex-grow: 1; }
+        .module-list li { margin-bottom: 8px; font-size: .95rem; }
+        .module-list i { color: var(--spf-green); margin-inline-end: 8px; font-size: .85rem; }
+        .module-card.pre .module-list i { color: #9a6b00; }
         .procedure-step {
             display: flex;
             align-items: center;
@@ -93,6 +132,45 @@
     </header>
 
     <main class="container my-5">
+        <section class="mb-5" aria-labelledby="modulesTitle">
+            <div class="text-center mb-4">
+                <h2 class="fw-800 text-spf-dark" id="modulesTitle">النماذج الأولية</h2>
+                <p class="text-muted">اختر مجموعة الشاشات التي تريد استعراضها.</p>
+            </div>
+            <div class="row g-4">
+                <div class="col-lg-6">
+                    <a href="01-dashboard.html" class="module-card">
+                        <span class="module-tag">بعد الإطلاق</span>
+                        <div class="module-icon"><i class="fas fa-layer-group"></i></div>
+                        <h3 class="fw-800">نماذج النظام بعد الإطلاق</h3>
+                        <p class="text-muted mb-3">جميع شاشات نظام الادخار للمدخر وصاحب العمل وموظف الصندوق، من التسجيل والإيداع حتى الصرف والتقارير.</p>
+                        <ul class="module-list">
+                            <li><i class="fas fa-check"></i> التسجيل والإيداع وسداد الالتزامات</li>
+                            <li><i class="fas fa-check"></i> تسوية نهاية الخدمة والتظلم على الأجر</li>
+                            <li><i class="fas fa-check"></i> طلبات الصرف والتحويل الدولي ومعالجتها</li>
+                            <li><i class="fas fa-check"></i> العوائد والتقارير والشكاوى والوكالات</li>
+                        </ul>
+                        <span class="btn btn-spf px-4">الدخول إلى النظام <i class="fas fa-arrow-left ms-2"></i></span>
+                    </a>
+                </div>
+                <div class="col-lg-6">
+                    <a href="pl-01-dashboard.html" class="module-card pre">
+                        <span class="module-tag">قبل الإطلاق</span>
+                        <div class="module-icon"><i class="fas fa-user-check"></i></div>
+                        <h3 class="fw-800">مراجعة البيانات قبل الإطلاق</h3>
+                        <p class="text-muted mb-3">شاشات جهة العمل والعامل لمراجعة بيانات العمال وتأكيد صحتها، حتى يبدأ النظام بأجور أساسية صحيحة.</p>
+                        <ul class="module-list">
+                            <li><i class="fas fa-check"></i> جهة العمل: قائمة العمال وتأكيد صحة بياناتهم أو تصحيحها</li>
+                            <li><i class="fas fa-check"></i> جهة العمل: الرد على طلبات المراجعة من العمال</li>
+                            <li><i class="fas fa-check"></i> العامل: الاطلاع على بيانات عقد العمل وتأكيدها</li>
+                            <li><i class="fas fa-check"></i> العامل: طلب مراجعة بياناته من جهة العمل ومتابعته</li>
+                        </ul>
+                        <span class="btn btn-spf-gold px-4">بدء المراجعة <i class="fas fa-arrow-left ms-2"></i></span>
+                    </a>
+                </div>
+            </div>
+        </section>
+
         <section class="mb-5">
             <div class="text-center mb-5">
                 <h2 class="fw-800 text-spf-dark">عن النظام</h2>
@@ -198,5 +276,6 @@
 
     <!-- Bootstrap JS -->
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="translate.js"></script>
 </body>
 </html>

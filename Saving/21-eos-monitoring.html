@@ -60,6 +60,8 @@
                         <option>تحويل إلى الحساب البنكي للعامل</option>
                         <option>تأجيل الصرف حتى انتهاء عقد العمل</option>
                         <option>إيداع في حساب العامل في نظام الادخار</option>
+                        <option>التسوية السنوية مع العامل</option>
+                        <option>تأجيل الصرف — إجراء افتراضي لانتهاء المهلة</option>
                     </select>
                 </div>
                 <div class="col-md-1">
@@ -71,7 +73,7 @@
         <div class="alert-spf alert-warning mb-4">
             <i class="fas fa-triangle-exclamation"></i>
             <div>
-                <strong>3 حالات</strong> أفاد فيها العمال بأن <strong>قرار جهة العمل غير صحيح</strong> وتحتاج إلى المراجعة. الموعد النهائي لاتخاذ القرار هو <strong>31 يوليو 2027</strong>، وبعده يُحظر صاحب العمل بشكل كامل إذا بقيت لديه حالات دون قرار.
+                <strong>3 حالات</strong> أفاد فيها العمال بأن <strong>قرار جهة العمل غير صحيح</strong> وتحتاج إلى المراجعة. الموعد المستهدف لاتخاذ القرار هو <strong>31 يوليو 2027</strong>، وبعده يُطبَّق تلقائياً على كل عامل بقي دون قرار الإجراء الافتراضي «تأجيل الصرف إلى حين انتهاء عقد العمل».
             </div>
         </div>
 
@@ -131,13 +133,23 @@
                                 <td><button class="btn btn-sm btn-spf-outline py-1" onclick="review('سونيل بابو', false)">عرض</button></td>
                             </tr>
                             <tr>
+                                <td class="fw-700">عبدالله ناصر<div class="small text-muted">55667788</div></td>
+                                <td>مؤسسة الخليج</td>
+                                <td>التسوية السنوية مع العامل</td>
+                                <td>640.000 <img src="omr_icon.svg" class="currency-icon" alt="ر.ع"></td>
+                                <td class="small text-muted">—</td>
+                                <td><span class="badge-status success">أكد صحة القرار</span></td>
+                                <td><span class="badge-status success">مغلق</span></td>
+                                <td><button class="btn btn-sm btn-spf-outline py-1" onclick="review('عبدالله ناصر', false)">عرض</button></td>
+                            </tr>
+                            <tr>
                                 <td class="fw-700">محمد أنور حسين<div class="small text-muted">33445566</div></td>
                                 <td>شركة أوكيو</td>
                                 <td class="small text-muted">لم يُحدَّد بعد</td>
                                 <td class="small text-muted">—</td>
                                 <td class="small text-muted">—</td>
                                 <td class="small text-muted">—</td>
-                                <td><span class="badge-status pending">قيد الاختيار من جهة العمل</span></td>
+                                <td><span class="badge-status pending">قيد الاختيار من جهة العمل</span><div class="small text-muted">يُطبَّق التأجيل افتراضياً بعد 31 يوليو 2027</div></td>
                                 <td><button class="btn btn-sm btn-spf-outline py-1" onclick="review('محمد أنور حسين', false)">عرض</button></td>
                             </tr>
                         </tbody>
@@ -169,6 +181,7 @@
                             <div class="mb-2"><span>قرار جهة العمل:</span> <strong>تم تحويل المبلغ إلى الحساب البنكي للعامل</strong></div>
                             <div class="mb-2"><span>تاريخ الاختيار:</span> <strong>28/08/2026</strong></div>
                             <div class="mb-2"><span>منفذ الاختيار:</span> <strong>سالم الحارثي — مفوّض جهة العمل</strong></div>
+                            <div class="mb-2"><span>ما يثبت صحة الإجراء:</span> <a href="#" class="fw-700" onclick="return false"><i class="fas fa-paperclip me-1"></i>إيصال_التحويل_البنكي.pdf</a></div>
                             <div class="mb-2"><span>رد العامل:</span> <span class="badge-status danger">أفاد بأن القرار غير صحيح</span></div>
                         </div>
                     </div>
@@ -211,6 +224,7 @@
 
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
     <script src="common.js"></script>
+    <script src="translate.js"></script>
     <script>
         document.addEventListener('DOMContentLoaded', function() {
             const role = localStorage.getItem('spf-user-role') || 'staff';

@@ -121,12 +121,16 @@ function initLayout() {
         </ul>
     </aside>`;
 
+    const isPre = isPrelaunch();
+    const finalNavbar = isPre ? prelaunchNavbar(navbarHTML) : navbarHTML;
+    const finalSidebar = isPre ? PRELAUNCH_SIDEBAR : sidebarHTML;
+
     // Insert navbar and sidebar if placeholders exist
     const navbarPlaceholder = document.getElementById('navbarPlaceholder');
     const sidebarPlaceholder = document.getElementById('sidebarPlaceholder');
 
-    if (navbarPlaceholder) navbarPlaceholder.innerHTML = navbarHTML;
-    if (sidebarPlaceholder) sidebarPlaceholder.innerHTML = sidebarHTML;
+    if (navbarPlaceholder) navbarPlaceholder.innerHTML = finalNavbar;
+    if (sidebarPlaceholder) sidebarPlaceholder.innerHTML = finalSidebar;
 
     // Set page title from document title if header exists
     const pageTitleElem = document.getElementById('pageTitle');
@@ -137,7 +141,8 @@ function initLayout() {
 
 function initUserToggle() {
     const toggleButtons = document.querySelectorAll('#globalUserToggle .toggle-btn');
-    const savedRole = localStorage.getItem('spf-user-role') || 'saver';
+    let savedRole = localStorage.getItem('spf-user-role') || 'saver';
+    if (isPrelaunch() && savedRole === 'staff') { savedRole = 'employer'; localStorage.setItem('spf-user-role', savedRole); }
 
     // Apply active class to the button matching saved role
     toggleButtons.forEach(btn => {
@@ -202,7 +207,7 @@ function applyRoleVisibility(role) {
     document.querySelectorAll('.current-role-badge').forEach(badge => {
         if (role === 'saver') {
             badge.className = 'current-role-badge badge user-type-badge saver';
-            badge.innerText = 'المدخر';
+            badge.innerText = isPrelaunch() ? 'العامل' : 'المدخر';
         } else if (role === 'employer') {
             badge.className = 'current-role-badge badge user-type-badge employer';
             badge.innerText = 'صاحب العمل';
@@ -212,7 +217,60 @@ function applyRoleVisibility(role) {
         }
     });
 
+    if (isPrelaunch()) {
+        const who = PRELAUNCH_USERS[role] || PRELAUNCH_USERS.employer;
+        document.querySelectorAll('.user-badge span').forEach(el => { el.textContent = who.name; });
+        document.querySelectorAll('.user-avatar').forEach(el => { el.textContent = who.initial; });
+        return;
+    }
+
     applyExternalSessionRestrictions();
+}
+
+/* ---------- Pre-launch data review module ---------- */
+function isPrelaunch() {
+    return document.body && document.body.getAttribute('data-module') === 'prelaunch';
+}
+
+const PRELAUNCH_USERS = {
+    employer: { name: 'شركة النخبة للمقاولات', initial: 'ن' },
+    saver: { name: 'راجيش كومار شارما', initial: 'ر' }
+};
+
+const PRELAUNCH_SIDEBAR = `
+    <aside class="spf-sidebar" id="mainSidebar">
+        <div class="sidebar-header">مراجعة البيانات قبل الإطلاق</div>
+        <ul class="sidebar-nav">
+            <li class="nav-saver nav-employer"><a href="index.html" id="link-index"><i class="fas fa-home"></i> الصفحة الرئيسية</a></li>
+            <li class="nav-employer"><a href="pl-01-dashboard.html" id="link-pl01"><i class="fas fa-th-large"></i> لوحة المراجعة</a></li>
+            <li class="nav-employer"><a href="pl-02-employer-workers.html" id="link-pl02"><i class="fas fa-users"></i> بيانات العمال وتأكيدها</a></li>
+            <li class="nav-employer"><a href="pl-03-employer-requests.html" id="link-pl03"><i class="fas fa-inbox"></i> طلبات المراجعة من العمال</a></li>
+            <li class="nav-saver"><a href="pl-04-worker-profile.html" id="link-pl04"><i class="fas fa-file-contract"></i> بيانات عقد العمل</a></li>
+            <li class="nav-saver"><a href="pl-05-worker-requests.html" id="link-pl05"><i class="fas fa-list-check"></i> طلباتي لجهة العمل</a></li>
+        </ul>
+    </aside>`;
+
+function prelaunchNavbar(html) {
+    // Two parties only in this phase: the worker and the employer
+    html = html.replace('data-role="saver">المدخر</button>', 'data-role="saver">العامل</button>')
+               .replace('<button class="toggle-btn" data-role="staff">موظف الصندوق</button>', '');
+    const notes = [
+        ['يرجى مراجعة بيانات العمال وتأكيد صحتها قبل إطلاق النظام', 'إجراء مطلوب'],
+        ['وصل طلب مراجعة جديد من العامل راجيش كومار شارما', 'منذ ساعة'],
+        ['عدّلت جهة العمل أجرك الأساسي — يرجى المراجعة والتأكيد', 'منذ يومين'],
+        ['تأكد من صحة رقم هاتفك المسجل لدى الأحوال المدنية', 'تذكير']
+    ].map(n => `<div class="notif-item unread"><div class="notif-title">${n[0]}</div><div class="notif-time">${n[1]}</div></div>`).join('');
+    const start = html.indexOf('<div class="panel-body">');
+    const end = html.indexOf('<div class="user-badge');
+    if (start !== -1 && end !== -1) {
+        html = html.slice(0, start) + `<div class="panel-body">${notes}</div>
+                </div>
+            </div>
+
+            ` + html.slice(end);
+    }
+    html = html.replace('<span class="badge rounded-pill bg-danger">5</span>', '<span class="badge rounded-pill bg-danger">4</span>');
+    return html;
 }
 
 function applyExternalSessionRestrictions() {
