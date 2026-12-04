@@ -32,8 +32,9 @@
             <i class="fas fa-circle-info"></i>
             <div>
                 يجب تحديد الإجراء المتخذ بشأن مكافأة نهاية الخدمة عن <strong>مدة الخدمة السابقة</strong> لكل عامل غير عماني،
-                باختيار إجراء واحد من الإجراءات الأربعة المعتمدة لكل عامل على حدة، مع إرفاق ما يثبت صحة الإجراء المتخذ، وذلك خلال شهر يوليو 2027.
-                ويُشعَر العامل بالقرار لتأكيد صحته أو الإفادة بأنه غير صحيح، ويُحفظ رد الطرفين في النظام.
+                باختيار إجراء واحد من الإجراءات الثلاثة المعتمدة لكل عامل على حدة، مع إرفاق ما يثبت صحة الإجراء المتخذ، وذلك خلال شهر يوليو 2027.
+                وإذا كانت الجهة تسوّي المكافأة سنوياً مع العامل، تحدّد ذلك مع تاريخ آخر تسوية، فيُطبَّق الإجراء المختار على <strong>الفترة غير المسوّاة فقط</strong> حتى تاريخ تطبيق النظام.
+                ويُشعَر العامل بالقرار لتأكيد صحته أو الإفادة بأنه غير صحيح، ويُحفظ رد الطرفين في النظام للتوثيق.
             </div>
         </div>
 
@@ -116,7 +117,7 @@
                                 <td>320.000 <img src="omr_icon.svg" class="currency-icon" alt="ر.ع"></td>
                                 <td class="fw-800 text-spf">1,706.667 <img src="omr_icon.svg" class="currency-icon" alt="ر.ع"></td>
                                 <td><span class="badge-status pending">بانتظار تحديد الإجراء</span></td>
-                                <td><button class="btn btn-sm btn-spf py-1" onclick="chooseAction('راجيش كومار شارما','1,706.667')">تحديد الإجراء</button></td>
+                                <td><button class="btn btn-sm btn-spf py-1" onclick="chooseAction('راجيش كومار شارما','1,706.667','2019-03-01')">تحديد الإجراء</button></td>
                             </tr>
                             <tr>
                                 <td class="fw-700">محمد أنور حسين</td>
@@ -126,7 +127,7 @@
                                 <td>280.000 <img src="omr_icon.svg" class="currency-icon" alt="ر.ع"></td>
                                 <td class="fw-800 text-spf">1,190.000 <img src="omr_icon.svg" class="currency-icon" alt="ر.ع"></td>
                                 <td><span class="badge-status pending">بانتظار تحديد الإجراء</span></td>
-                                <td><button class="btn btn-sm btn-spf py-1" onclick="chooseAction('محمد أنور حسين','1,190.000')">تحديد الإجراء</button></td>
+                                <td><button class="btn btn-sm btn-spf py-1" onclick="chooseAction('محمد أنور حسين','1,190.000','2020-07-15')">تحديد الإجراء</button></td>
                             </tr>
                             <tr>
                                 <td class="fw-700">جوزيف مانويل</td>
@@ -149,13 +150,23 @@
                                 <td><span class="small text-muted">—</span></td>
                             </tr>
                             <tr>
+                                <td class="fw-700">ريكاردو سانتوس</td>
+                                <td>66778899</td>
+                                <td>20/11/2016</td>
+                                <td>10 سنوات و7 أشهر</td>
+                                <td>520.000 <img src="omr_icon.svg" class="currency-icon" alt="ر.ع"></td>
+                                <td class="fw-800 text-spf">260.000 <img src="omr_icon.svg" class="currency-icon" alt="ر.ع"><div class="small text-muted fw-normal">للفترة غير المسوّاة فقط</div></td>
+                                <td><span class="badge-status info">تم تأجيل الصرف إلى حين انتهاء العقد</span><div class="small text-muted">إقرار بالتسوية السنوية حتى 31/12/2026 · الفترة غير المسوّاة 01/01/2027 – 30/06/2027</div></td>
+                                <td><span class="small text-muted">—</span></td>
+                            </tr>
+                            <tr>
                                 <td class="fw-700">أحمد عبدالرحمن</td>
                                 <td>99887766</td>
                                 <td>20/02/2022</td>
                                 <td>3 سنوات و6 أشهر</td>
                                 <td>300.000 <img src="omr_icon.svg" class="currency-icon" alt="ر.ع"></td>
                                 <td class="fw-800 text-spf">875.000 <img src="omr_icon.svg" class="currency-icon" alt="ر.ع"></td>
-                                <td><span class="badge-status danger">أفاد العامل بأن القرار غير صحيح</span><div class="small text-muted">أُحيل إلى الصندوق</div></td>
+                                <td><span class="badge-status danger">أفاد العامل بأن القرار غير صحيح</span><div class="small text-muted">حُفظ رد العامل للتوثيق</div></td>
                                 <td><span class="small text-muted">—</span></td>
                             </tr>
                         </tbody>
@@ -223,19 +234,40 @@
                     </div>
 
                     <div class="form-check mb-3 p-3 border rounded">
-                        <input class="form-check-input" type="radio" name="eosChoice" id="ch4" onchange="toggleAmount()">
-                        <label class="form-check-label ms-2" for="ch4">
-                            <span class="fw-700">تقوم الجهة بالتسوية سنوياً مع العامل</span>
-                            <div class="small text-muted">تُسوّي جهة العمل مستحقات نهاية الخدمة مع العامل سنوياً خارج نظام الادخار، ولا تُنشأ فاتورة، ويُوثَّق القرار ويُشعَر العامل لتأكيد صحته.</div>
-                        </label>
-                    </div>
-
-                    <div class="form-check mb-3 p-3 border rounded">
                         <input class="form-check-input" type="radio" name="eosChoice" id="ch3" onchange="toggleAmount()">
                         <label class="form-check-label ms-2" for="ch3">
                             <span class="fw-700">تم إيداع المبلغ في حساب العامل في نظام الادخار</span>
                             <div class="small text-muted">تُنشأ فاتورة بالمبلغ، وبعد السداد يُقيد المبلغ رصيداً افتتاحياً للعامل ضمن حساب الاشتراكات الإلزامية.</div>
                         </label>
+                    </div>
+
+                    <div class="p-3 border rounded mb-3 bg-light">
+                        <div class="form-check mb-0">
+                            <input class="form-check-input" type="checkbox" id="annualChk" onchange="toggleAnnual()">
+                            <label class="form-check-label ms-2" for="annualChk">
+                                <span class="fw-700">كانت الجهة تسوّي مكافأة نهاية الخدمة سنوياً مع العامل</span>
+                                <div class="small text-muted">إقرار من جهة العمل بأن العامل استلم مكافأته سنوياً حتى تاريخ آخر تسوية، فيُطبَّق الإجراء المختار أعلاه على الفترة غير المسوّاة فقط. ويُطلب من العامل تأكيد هذا الإقرار.</div>
+                            </label>
+                        </div>
+                        <div class="d-none mt-3" id="annualBox">
+                            <div class="row g-3">
+                                <div class="col-md-6">
+                                    <label class="form-label fw-700" for="lastSettle">تاريخ آخر تسوية سنوية <span class="text-danger">*</span></label>
+                                    <input type="date" class="form-control" id="lastSettle" oninput="updateAnnual()">
+                                    <div class="invalid-feedback" id="lastSettleMsg">أدخل تاريخاً بين تاريخ الالتحاق وما قبل تاريخ تطبيق النظام.</div>
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="form-label fw-700" for="annualFile">ما يثبت التسوية السنوية <span class="text-danger">*</span></label>
+                                    <input type="file" class="form-control" id="annualFile" accept=".pdf,.jpg,.jpeg,.png">
+                                    <div class="form-text">مثال: كشف آخر تسوية سنوية موقّع من العامل.</div>
+                                    <div class="invalid-feedback">يجب إرفاق ما يثبت التسوية السنوية.</div>
+                                </div>
+                            </div>
+                            <div class="alert-spf alert-info mt-3 mb-0 d-none" id="annualResult">
+                                <i class="fas fa-calendar-days"></i>
+                                <div id="annualText"></div>
+                            </div>
+                        </div>
                     </div>
 
                     <div class="mb-3 d-none" id="amountBox">
@@ -276,7 +308,7 @@
                 </div>
                 <div class="modal-body">
                     <p class="small text-muted">
-                        يتضمن الملف: <strong>الرقم المدني</strong> و<strong>رمز أحد القرارات الأربعة</strong> و<strong>المبلغ المعتمد عند اختيار الإيداع في نظام الادخار</strong>، مع إرفاق ما يثبت صحة الإجراءات المتخذة.
+                        يتضمن الملف: <strong>الرقم المدني</strong> و<strong>رمز أحد القرارات الثلاثة</strong> و<strong>تاريخ آخر تسوية سنوية إن وُجدت</strong> و<strong>المبلغ المعتمد عند اختيار الإيداع في نظام الادخار</strong>، مع إرفاق ما يثبت صحة الإجراءات المتخذة.
                         يعرض النظام معاينة ونتيجة التحقق قبل الاعتماد، ولا تُنشأ فاتورة إلا للسجلات التي اختير لها الإيداع في نظام الادخار.
                     </p>
                     <input type="file" class="form-control mb-3">
@@ -305,13 +337,25 @@
             }
         });
 
-        function chooseAction(name, amount) {
+        const SYSTEM_START = '2027-07-01'; // تاريخ تطبيق النظام (مستهدف)
+        let current = { amount: 0, join: '' };
+        const toNum = t => parseFloat(String(t).replace(/,/g, ''));
+        const fmt = n => n.toLocaleString('en-US', { minimumFractionDigits: 3, maximumFractionDigits: 3 });
+        const dmy = iso => iso.split('-').reverse().join('/');
+        const DAY = 86400000;
+
+        function chooseAction(name, amount, join) {
+            current = { amount: toNum(amount), join: join };
             document.getElementById('wName').innerText = name;
             document.getElementById('wAmount').innerText = amount;
             document.getElementById('approvedAmount').value = amount;
             document.getElementById('ch1').checked = true;
-            document.getElementById('proofFile').value = '';
-            document.getElementById('proofFile').classList.remove('is-invalid');
+            ['proofFile', 'annualFile', 'lastSettle'].forEach(id => {
+                const el = document.getElementById(id);
+                el.value = ''; el.classList.remove('is-invalid');
+            });
+            document.getElementById('annualChk').checked = false;
+            toggleAnnual();
             toggleAmount();
             new bootstrap.Modal(document.getElementById('actionModal')).show();
         }
@@ -319,8 +363,7 @@
         const PROOF_HINTS = {
             ch1: 'مثال: إيصال التحويل البنكي إلى حساب العامل.',
             ch2: 'مثال: عقد العمل الساري أو تعهد موقّع من جهة العمل.',
-            ch3: 'مثال: كشف بمبلغ التسوية المعتمد للعامل.',
-            ch4: 'مثال: كشف التسوية السنوية الأخيرة الموقّع من العامل.'
+            ch3: 'مثال: كشف بمبلغ التسوية المعتمد للعامل.'
         };
 
         function toggleAmount() {
@@ -329,23 +372,70 @@
             document.getElementById('proofHint').innerText = PROOF_HINTS[chosen ? chosen.id : 'ch1'];
         }
 
+        function toggleAnnual() {
+            document.getElementById('annualBox').classList.toggle('d-none', !document.getElementById('annualChk').checked);
+            updateAnnual();
+        }
+
+        /* The chosen option covers only the period after the last annual settlement */
+        function unsettled() {
+            if (!document.getElementById('annualChk').checked) return null;
+            const v = document.getElementById('lastSettle').value;
+            if (!v) return { valid: false, empty: true };
+            const last = new Date(v), join = new Date(current.join), start = new Date(SYSTEM_START);
+            if (last < join || last >= start) return { valid: false };
+            const from = new Date(last.getTime() + DAY);
+            const to = new Date(start.getTime() - DAY);
+            const days = Math.max(0, Math.round((start - from) / DAY));
+            const total = Math.round((start - join) / DAY);
+            const months = Math.round(days / 30.44);
+            return { valid: true, from, to, days, months, amount: current.amount * days / total };
+        }
+
+        function updateAnnual() {
+            const u = unsettled();
+            const box = document.getElementById('annualResult');
+            const input = document.getElementById('lastSettle');
+            if (!u || u.empty) { box.classList.add('d-none'); input.classList.remove('is-invalid'); resetAmount(); return; }
+            input.classList.toggle('is-invalid', !u.valid);
+            if (!u.valid) { box.classList.add('d-none'); resetAmount(); return; }
+            box.classList.remove('d-none');
+            const iso = d => d.toISOString().slice(0, 10);
+            document.getElementById('annualText').innerHTML = u.days === 0
+                ? 'لا توجد فترة غير مسوّاة حتى تاريخ تطبيق النظام، فيُوثَّق الإقرار فقط ولا يترتب على الإجراء المختار أي مبلغ.'
+                : `يُطبَّق الإجراء المختار على الفترة غير المسوّاة: <strong>${dmy(iso(u.from))} – ${dmy(iso(u.to))}</strong> (نحو ${u.months} أشهر)، ومبلغها التقديري <strong>${fmt(u.amount)} ر.ع</strong>.`;
+            document.getElementById('approvedAmount').value = fmt(u.amount);
+        }
+
+        function resetAmount() {
+            document.getElementById('approvedAmount').value = fmt(current.amount);
+        }
+
         function saveAction() {
             const proof = document.getElementById('proofFile');
-            if (!proof.files.length) {
-                proof.classList.add('is-invalid');
-                proof.focus();
-                return;
+            let ok = true;
+            proof.classList.toggle('is-invalid', !proof.files.length);
+            if (!proof.files.length) ok = false;
+            const u = unsettled();
+            if (u) {
+                const file = document.getElementById('annualFile');
+                file.classList.toggle('is-invalid', !file.files.length);
+                document.getElementById('lastSettle').classList.toggle('is-invalid', !u.valid);
+                if (!u.valid || !file.files.length) ok = false;
             }
-            proof.classList.remove('is-invalid');
+            if (!ok) return;
             const choice = document.querySelector('input[name="eosChoice"]:checked').id;
             bootstrap.Modal.getInstance(document.getElementById('actionModal')).hide();
             const MESSAGES = {
-                ch1: 'تم حفظ قرار تحويل المبلغ إلى الحساب البنكي للعامل مع المرفق الداعم. لم تُنشأ فاتورة في نظام الادخار، وتم إشعار العامل لتأكيد صحة القرار.',
-                ch2: 'تم حفظ قرار تأجيل الصرف إلى حين انتهاء عقد العمل مع المرفق الداعم. لم تُنشأ فاتورة حالياً، وتم إشعار العامل لتأكيد صحة القرار.',
-                ch3: 'تم حفظ قرار إيداع المبلغ في حساب العامل في نظام الادخار مع المرفق الداعم وإنشاء فاتورة بالمبلغ. بعد تأكيد السداد سيُقيد المبلغ رصيداً افتتاحياً ضمن حساب الاشتراكات الإلزامية، وتم إشعار العامل لتأكيد صحة القرار.',
-                ch4: 'تم حفظ قرار التسوية السنوية مع العامل مع المرفق الداعم. لم تُنشأ فاتورة في نظام الادخار، وتم إشعار العامل لتأكيد صحة القرار.'
+                ch1: 'تم حفظ قرار تحويل المبلغ إلى الحساب البنكي للعامل مع المرفق الداعم. لم تُنشأ فاتورة في نظام الادخار',
+                ch2: 'تم حفظ قرار تأجيل الصرف إلى حين انتهاء عقد العمل مع المرفق الداعم. لم تُنشأ فاتورة حالياً',
+                ch3: 'تم حفظ قرار إيداع المبلغ في حساب العامل في نظام الادخار مع المرفق الداعم وإنشاء فاتورة بالمبلغ. بعد تأكيد السداد سيُقيد المبلغ رصيداً افتتاحياً ضمن حساب الاشتراكات الإلزامية'
             };
-            spf.showSuccess(MESSAGES[choice]);
+            let msg = MESSAGES[choice];
+            if (u) msg += u.days === 0
+                ? '، ووُثّق إقرار التسوية السنوية دون فترة متبقية'
+                : '، ويُطبَّق القرار على الفترة غير المسوّاة فقط بعد آخر تسوية سنوية';
+            spf.showSuccess(msg + '. وتم إشعار العامل لتأكيد صحة القرار' + (u ? ' وإقرار التسوية السنوية.' : '.'));
         }
 
         function openFile() {

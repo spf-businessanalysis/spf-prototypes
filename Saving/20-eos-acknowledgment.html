@@ -32,7 +32,8 @@
             <i class="fas fa-bell"></i>
             <div>
                 حدّدت جهة عملك الإجراء المتخذ بشأن مكافأة نهاية خدمتك عن <strong>مدة الخدمة السابقة</strong>.
-                يرجى الاطلاع عليه ثم <strong>تأكيد صحة قرار جهة العمل</strong> أو <strong>الإفادة بأن القرار غير صحيح</strong>. ويُحفظ قرار جهة العمل وردك في النظام كلٌّ على حدة.
+                وأقرّت أيضاً بأنها كانت تسوّي مكافأتك سنوياً حتى تاريخ محدد. يرجى الرد على <strong>الإقرار بالتسوية السنوية</strong> وعلى <strong>الإجراء المتخذ للفترة غير المسوّاة</strong> كلٌّ على حدة.
+                ويُحفظ ردك في النظام <strong>للتوثيق فقط</strong>، ولا يترتب عليه أي إجراء من الصندوق.
             </div>
         </div>
 
@@ -61,8 +62,12 @@
                                 <div class="fw-700">02/09/2026</div>
                             </div>
                             <div class="col-md-6">
+                                <div class="text-muted">الفترة التي يغطيها الإجراء</div>
+                                <div class="fw-700">01/01/2027 – 30/06/2027 (الفترة غير المسوّاة)</div>
+                            </div>
+                            <div class="col-md-6">
                                 <div class="text-muted">المبلغ المعتمد</div>
-                                <div class="fw-800 text-spf">1,706.667 <img src="omr_icon.svg" class="currency-icon" alt="ر.ع"></div>
+                                <div class="fw-800 text-spf">160.000 <img src="omr_icon.svg" class="currency-icon" alt="ر.ع"></div>
                             </div>
                             <div class="col-md-6">
                                 <div class="text-muted">حالة الفاتورة</div>
@@ -88,8 +93,38 @@
                     </div>
                 </div>
 
+                <div class="spf-card mb-4">
+                    <div class="card-header-custom">
+                        <span>إقرار جهة العمل بالتسوية السنوية</span>
+                        <span class="badge-status pending">بانتظار ردك</span>
+                    </div>
+                    <div class="card-body">
+                        <div class="p-3 border rounded mb-3 small">
+                            أقرّت جهة العمل بأنك <strong>استلمت مكافأة نهاية الخدمة سنوياً</strong> عن مدة خدمتك حتى <strong>31/12/2026</strong>.
+                            <div class="mt-2"><span class="text-muted">ما أرفقته جهة العمل:</span> <a href="#" class="fw-700" onclick="return false"><i class="fas fa-paperclip me-1"></i>كشف_التسوية_السنوية_2026.pdf</a></div>
+                        </div>
+                        <div class="form-check mb-3 p-3 border rounded">
+                            <input class="form-check-input" type="radio" name="annual" id="annYes" checked onchange="toggleAnnualReason()">
+                            <label class="form-check-label ms-2" for="annYes">
+                                <span class="fw-700">أؤكد أنني استلمت مكافأة نهاية الخدمة سنوياً حتى هذا التاريخ</span>
+                            </label>
+                        </div>
+                        <div class="form-check mb-3 p-3 border rounded">
+                            <input class="form-check-input" type="radio" name="annual" id="annNo" onchange="toggleAnnualReason()">
+                            <label class="form-check-label ms-2" for="annNo">
+                                <span class="fw-700">أفيد بأن هذا الإقرار غير صحيح</span>
+                                <div class="small text-muted">مثل: لم أستلم المكافأة سنوياً، أو أن تاريخ آخر تسوية غير صحيح.</div>
+                            </label>
+                        </div>
+                        <div class="mb-0 d-none" id="annualReasonBox">
+                            <label class="form-label fw-700" for="annualReason">التوضيح</label>
+                            <textarea class="form-control" rows="2" id="annualReason"></textarea>
+                        </div>
+                    </div>
+                </div>
+
                 <div class="spf-card">
-                    <div class="card-header-custom">إقرارك على الإجراء</div>
+                    <div class="card-header-custom">إقرارك على الإجراء المتخذ للفترة غير المسوّاة</div>
                     <div class="card-body">
                         <div class="form-check mb-3 p-3 border rounded">
                             <input class="form-check-input" type="radio" name="ack" id="ackYes" checked onchange="toggleReason()">
@@ -102,7 +137,7 @@
                             <input class="form-check-input" type="radio" name="ack" id="ackNo" onchange="toggleReason()">
                             <label class="form-check-label ms-2" for="ackNo">
                                 <span class="fw-700">أفيد بأن قرار جهة العمل غير صحيح</span>
-                                <div class="small text-muted">تُحال الحالة إلى الصندوق للمراجعة، ويُحفظ ردك وسببه بصورة مستقلة عن قرار جهة العمل.</div>
+                                <div class="small text-muted">يُحفظ ردك وسببه للتوثيق بصورة مستقلة عن قرار جهة العمل، ولا يترتب عليه أي إجراء من الصندوق.</div>
                             </label>
                         </div>
 
@@ -126,13 +161,16 @@
                             <span class="text-muted">تاريخ الالتحاق بالعمل</span><span class="fw-700">01/03/2019</span>
                         </div>
                         <div class="d-flex justify-content-between mb-2">
-                            <span class="text-muted">مدة الخدمة المحتسبة</span><span class="fw-700">6 سنوات و5 أشهر</span>
+                            <span class="text-muted">آخر تسوية سنوية بحسب جهة العمل</span><span class="fw-700">31/12/2026</span>
+                        </div>
+                        <div class="d-flex justify-content-between mb-2">
+                            <span class="text-muted">الفترة غير المسوّاة</span><span class="fw-700">6 أشهر</span>
                         </div>
                         <div class="d-flex justify-content-between mb-2">
                             <span class="text-muted">آخر أجر أساسي مسجل</span><span class="fw-700">320.000 ر.ع</span>
                         </div>
                         <div class="d-flex justify-content-between border-top pt-2">
-                            <span class="text-muted">مبلغ التسوية التقديري</span><span class="fw-800 text-spf">1,706.667 ر.ع</span>
+                            <span class="text-muted">مبلغ التسوية التقديري للفترة غير المسوّاة</span><span class="fw-800 text-spf">160.000 ر.ع</span>
                         </div>
                         <div class="small text-muted mt-3">
                             <i class="fas fa-circle-info me-1"></i>
@@ -180,20 +218,24 @@
             }
         });
 
+        function toggleAnnualReason() {
+            document.getElementById('annualReasonBox').classList.toggle('d-none', !document.getElementById('annNo').checked);
+        }
+
         function toggleReason() {
             document.getElementById('reasonBox').classList.toggle('d-none', !document.getElementById('ackNo').checked);
         }
 
         function submitAck() {
-            if (document.getElementById('ackNo').checked) {
-                if (!document.getElementById('reasonText').value.trim()) {
-                    spf.showError('يرجى توضيح سبب الإفادة بأن قرار جهة العمل غير صحيح.');
-                    return;
-                }
-                spf.showSuccess('تم حفظ إفادتك بأن قرار جهة العمل غير صحيح مع السبب، وإحالة الحالة إلى الصندوق للمراجعة. وسيظل قرار جهة العمل وردك محفوظين في النظام.');
+            if (document.getElementById('annNo').checked && !document.getElementById('annualReason').value.trim()) {
+                spf.showError('يرجى توضيح سبب الإفادة بأن إقرار التسوية السنوية غير صحيح.');
                 return;
             }
-            spf.showSuccess('تم حفظ تأكيدك لصحة قرار جهة العمل مع تاريخ الإجراء، وحُفظ قرار جهة العمل وردك في النظام.');
+            if (document.getElementById('ackNo').checked && !document.getElementById('reasonText').value.trim()) {
+                spf.showError('يرجى توضيح سبب الإفادة بأن قرار جهة العمل غير صحيح.');
+                return;
+            }
+            spf.showSuccess('تم حفظ ردك على إقرار التسوية السنوية وعلى الإجراء المتخذ، كلٌّ على حدة، للتوثيق في النظام مع قرار جهة العمل.');
         }
     </script>
 </body>

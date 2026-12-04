@@ -60,7 +60,6 @@
                         <option>تحويل إلى الحساب البنكي للعامل</option>
                         <option>تأجيل الصرف حتى انتهاء عقد العمل</option>
                         <option>إيداع في حساب العامل في نظام الادخار</option>
-                        <option>التسوية السنوية مع العامل</option>
                         <option>تأجيل الصرف — إجراء افتراضي لانتهاء المهلة</option>
                     </select>
                 </div>
@@ -73,7 +72,7 @@
         <div class="alert-spf alert-warning mb-4">
             <i class="fas fa-triangle-exclamation"></i>
             <div>
-                <strong>3 حالات</strong> أفاد فيها العمال بأن <strong>قرار جهة العمل غير صحيح</strong> وتحتاج إلى المراجعة. الموعد المستهدف لاتخاذ القرار هو <strong>31 يوليو 2027</strong>، وبعده يُطبَّق تلقائياً على كل عامل بقي دون قرار الإجراء الافتراضي «تأجيل الصرف إلى حين انتهاء عقد العمل».
+هذه الشاشة للمتابعة فقط. ردود العمال على قرارات جهات العمل، بما فيها الإفادة بعدم صحة القرار أو عدم صحة إقرار التسوية السنوية، تُحفظ <strong>للتوثيق فقط</strong> ولا تترتب عليها أي مراجعة أو إجراء من الصندوق. الموعد المستهدف لاتخاذ القرار هو <strong>31 يوليو 2027</strong>، وبعده يُطبَّق تلقائياً على كل عامل بقي دون قرار الإجراء الافتراضي «تأجيل الصرف إلى حين انتهاء عقد العمل».
             </div>
         </div>
 
@@ -81,7 +80,7 @@
             <div class="col-md-3"><div class="insight-card"><div class="insight-value">24</div><div class="insight-label">إجمالي العمال</div></div></div>
             <div class="col-md-3"><div class="insight-card"><div class="insight-value">18</div><div class="insight-label">اتُخذ القرار</div></div></div>
             <div class="col-md-3"><div class="insight-card"><div class="insight-value">6</div><div class="insight-label">دون قرار</div></div></div>
-            <div class="col-md-3"><div class="insight-card"><div class="insight-value">3</div><div class="insight-label">قرار غير صحيح بحسب العامل</div></div></div>
+            <div class="col-md-3"><div class="insight-card"><div class="insight-value">3</div><div class="insight-label">أفاد العامل بعدم الصحة (للتوثيق)</div></div></div>
         </div>
 
         <div class="spf-card">
@@ -108,9 +107,9 @@
                                 <td>تحويل إلى الحساب البنكي للعامل</td>
                                 <td>875.000 <img src="omr_icon.svg" class="currency-icon" alt="ر.ع"></td>
                                 <td class="small text-muted">—</td>
-                                <td><span class="badge-status danger">القرار غير صحيح</span></td>
-                                <td><span class="badge-status danger">تحتاج مراجعة</span></td>
-                                <td><button class="btn btn-sm btn-spf py-1" onclick="review('أحمد عبدالرحمن', true)">مراجعة</button></td>
+                                <td><span class="badge-status danger">أفاد بأن القرار غير صحيح</span></td>
+                                <td><span class="badge-status success">مغلق — موثّق</span></td>
+                                <td><button class="btn btn-sm btn-spf-outline py-1" onclick="review('أحمد عبدالرحمن', true)">عرض</button></td>
                             </tr>
                             <tr>
                                 <td class="fw-700">راجيش كومار شارما<div class="small text-muted">44556677</div></td>
@@ -135,8 +134,8 @@
                             <tr>
                                 <td class="fw-700">عبدالله ناصر<div class="small text-muted">55667788</div></td>
                                 <td>مؤسسة الخليج</td>
-                                <td>التسوية السنوية مع العامل</td>
-                                <td>640.000 <img src="omr_icon.svg" class="currency-icon" alt="ر.ع"></td>
+                                <td>تأجيل الصرف حتى انتهاء عقد العمل<div class="small text-muted">مسوّاة سنوياً حتى 31/12/2026 · للفترة غير المسوّاة فقط</div></td>
+                                <td>120.000 <img src="omr_icon.svg" class="currency-icon" alt="ر.ع"></td>
                                 <td class="small text-muted">—</td>
                                 <td><span class="badge-status success">أكد صحة القرار</span></td>
                                 <td><span class="badge-status success">مغلق</span></td>
@@ -188,14 +187,10 @@
 
                     <div class="d-none" id="disputeBox">
                         <h6 class="fw-800 text-spf mb-2">سبب إفادة العامل بأن القرار غير صحيح</h6>
-                        <div class="p-3 border rounded mb-4 small">
+                        <div class="p-3 border rounded mb-2 small">
                             لم أستلم أي مبلغ من جهة العمل، والتسوية لم تتم فعلياً.
                         </div>
-
-                        <div class="mb-3">
-                            <label class="form-label fw-700">قرار الصندوق ومبرراته</label>
-                            <textarea class="form-control" rows="2" id="decision" placeholder="أدخل القرار والمبررات التي ستظهر للطرفين..."></textarea>
-                        </div>
+                        <div class="small text-muted mb-4"><i class="fas fa-circle-info me-1"></i>يُحفظ رد العامل للتوثيق فقط، ولا يترتب عليه أي إجراء من الصندوق.</div>
                     </div>
 
                     <h6 class="fw-800 text-spf mb-2">السجل التدقيقي</h6>
@@ -216,7 +211,6 @@
                 </div>
                 <div class="modal-footer" id="revFooter">
                     <button class="btn btn-spf-outline px-4" data-bs-dismiss="modal">إغلاق</button>
-                    <button class="btn btn-spf px-4 d-none" id="btnDecide" onclick="decide()">حفظ القرار وإشعار الطرفين</button>
                 </div>
             </div>
         </div>
@@ -236,18 +230,9 @@
         function review(name, isDispute) {
             document.getElementById('rName').innerText = name;
             document.getElementById('disputeBox').classList.toggle('d-none', !isDispute);
-            document.getElementById('btnDecide').classList.toggle('d-none', !isDispute);
             new bootstrap.Modal(document.getElementById('revModal')).show();
         }
 
-        function decide() {
-            if (!document.getElementById('decision').value.trim()) {
-                spf.showError('يرجى إدخال القرار ومبرراته.');
-                return;
-            }
-            bootstrap.Modal.getInstance(document.getElementById('revModal')).hide();
-            spf.showSuccess('تم حفظ القرار ومبرراته في السجل التدقيقي، وتم إشعار العامل وجهة العمل بالنتيجة.');
-        }
     </script>
 </body>
 </html>
