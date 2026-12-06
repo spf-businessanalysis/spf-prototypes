@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="رحلة نظام الادخار في ثماني محطات، لكل محطة رسم يوضح ما يحدث فيها وكيف يتحرك المال والبيانات.">
+<meta name="description" content="رحلة نظام الادخار في عشر محطات، لكل محطة رسم يوضح ما يحدث فيها وكيف يتحرك المال والبيانات، ويتبعها قسم مستقل للنقاط التي ما زالت بانتظار الحسم.">
 <title>نظام الادخار | محطات الرحلة</title>
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Zain:wght@300;400;700;800&display=swap');
@@ -81,6 +81,8 @@ table.cmp ul.misc{margin:8px 0 2px; padding:8px 12px 8px 12px; padding-inline-st
   display:grid; place-items:center; font-size:27px; font-weight:800; border:5px solid var(--gold); box-shadow:0 6px 16px rgba(0,0,0,.25); transition:.25s}
 .pin::after{content:""; position:absolute; inset-inline-start:100%; top:50%; width:22px; border-top:3px dashed var(--gold); margin-inline-start:2px}
 .st-row.on .pin{background:var(--hero); color:#fff; transform:scale(1.12); box-shadow:0 0 0 6px rgba(240,207,117,.45), 0 6px 16px rgba(0,0,0,.25)}
+.pending-pin{color:var(--red); background:#fdf0ef; border-color:var(--red)}
+.st-row.on .pending-pin{background:var(--red); color:#fff; box-shadow:0 0 0 6px rgba(163,35,31,.16), 0 6px 16px rgba(0,0,0,.25)}
 @media (max-width:640px){
   .road{padding-inline-start:64px}.road::before{inset-inline-start:8px; width:38px}.road::after{inset-inline-start:25px; width:3px}
   .pin{width:44px; height:44px; font-size:19px; border-width:4px; inset-inline-start:-59px}.pin::after{width:8px}
@@ -147,6 +149,19 @@ table.cmp ul.misc{margin:8px 0 2px; padding:8px 12px 8px 12px; padding-inline-st
 .st-foot{display:grid; grid-template-columns:repeat(auto-fit,minmax(320px,1fr)); gap:8px 26px; padding:12px 18px 16px; border-top:1px solid var(--line2); background:#fbfcfd}
 .st-foot span{font-size:15.5px; color:var(--ink2); display:flex; gap:8px; align-items:baseline; line-height:1.65}
 .st-foot span::before{content:""; width:7px; height:7px; border-radius:50%; background:var(--gold); flex:0 0 auto; transform:translateY(-2px)}
+
+/* محطة النقاط العالقة */
+.pending-board{padding:18px; display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:16px; background:#fbfcfd}
+.pending-card{position:relative; min-width:0; padding:18px 18px 16px; background:#fff; border:1px solid var(--line); border-top:4px solid var(--gold); border-radius:16px; box-shadow:0 5px 16px rgba(20,83,45,.06)}
+.pending-no{position:absolute; top:14px; inset-inline-end:14px; display:grid; place-items:center; width:31px; height:31px; border-radius:50%; background:var(--gold-soft); color:var(--gold); font-weight:800}
+.pending-card h3{padding-inline-end:42px; color:var(--hero); font-size:19px; line-height:1.5}
+.pending-card>p{margin-top:9px; color:var(--ink2); font-size:15.5px; line-height:1.75}
+.pending-card ul{margin:14px 0 0; padding:0; list-style:none; display:grid; gap:9px}
+.pending-card li{padding:9px 11px; background:#f7f9fb; border-inline-start:3px solid var(--gold); border-radius:9px; color:var(--ink2); font-size:14.5px; line-height:1.65}
+.pending-card li b{display:block; color:var(--ink); font-size:15px}
+.pending-status{display:inline-flex; align-items:center; gap:6px; margin-top:14px; padding:3px 10px; border-radius:999px; color:var(--red); background:#fdf0ef; font-size:13px; font-weight:800}
+.pending-status::before{content:""; width:7px; height:7px; border-radius:50%; background:currentColor}
+@media (max-width:1000px){.pending-board{grid-template-columns:1fr}}
 
 /* SVG */
 svg text{font-family:"Zain","Tahoma",sans-serif}
@@ -613,6 +628,31 @@ ST.push({ title:'الرقابة والتحسين', when:'بشكل مستمر',
     return {vb:'0 0 1000 424', html:s};
   }});
 
+/* قسم مستقل — نقاط تحتاج إلى قرارات قبل اعتماد التصميم النهائي */
+ST.push({ title:'النقاط العالقة', when:'بانتظار الحسم', marker:'؟',
+  sum:'موضوعات ما زالت بحاجة إلى قرارات وضوابط واضحة قبل اعتماد التصميم النهائي أو إطلاق النظام.',
+  pending:[
+    {title:'حوكمة الطلبات بين العامل وجهة العمل قبل الإطلاق',
+     text:'لم تُحسم بعد قواعد إدارة الطلبات المتبادلة بين الطرفين قبل إطلاق النظام.',
+     points:[
+       {title:'مدة الرد', text:'تحديد المدة المتاحة لكل طرف للرد على الطلب.'},
+       {title:'عدم الرد', text:'تحديد أثر انتهاء المهلة دون استجابة.'},
+       {title:'الحالات غير المتفق عليها', text:'تحديد الجهة التي تفصل في الطلب عند اختلاف العامل وجهة العمل.'},
+       {title:'الطلبات المفتوحة', text:'تحديد مصير الطلبات التي لم تُحسم عند إطلاق النظام.'}
+     ]},
+    {title:'صرف مستحقات العامل غير العماني داخل السلطنة قبل مغادرته',
+     text:'التصميم الحالي يحوّل المبلغ إلى حساب العامل في بلده بعد المغادرة. أما الصرف داخل السلطنة فما زال قيد الدراسة لوضع ضوابطه.',
+     points:[
+       {title:'تراجع صاحب العمل عن الإلغاء بعد الصرف', text:'تحديد كيفية استرداد المبلغ أو معالجته إذا عاد العامل إلى رأس عمله بعد صرف مدخراته.'},
+       {title:'الحساب البنكي', text:'التحقق من وجود حساب بنكي محلي نشط باسم العامل وقت الصرف.'},
+       {title:'مستحقات جهة العمل', text:'التأكد من إمكانية استيفاء مهلة إفادة جهة العمل بالمستحقات، ومدتها ١٠ أيام عمل، قبل سفر العامل.'}
+     ]},
+    {title:'مستحقات المتوفى غير العماني',
+     text:'بحث الخيارات المتاحة لصرف مستحقات المتوفى غير العماني عند عدم وجود أحد المستحقين داخل السلطنة.',
+     points:[]}
+  ]
+});
+
 /* ================= التفاصيل عند الضغط ================= */
 const D = {
  'f-cycle':['إغلاق الشهر','m','في نهاية كل شهر تُثبَّت بيانات العمال وأجورهم، ويحسب النظام اشتراك كل عامل غير عماني بنسبة ٩٪ من أجره الأساسي.',['في شهر بدء العمل أو تركه يُحسب الاشتراك بعدد الأيام الفعلية.','يستمر الاشتراك خلال الإجازة بدون راتب ويدفعه صاحب العمل.','يتوقف الاشتراك تلقائياً لمن ترك العمل.','العائد يُحسب على الاشتراك المستحق، ويعوّض الاحتياطي ما لم يُدفع.'],'BR-DEP-04..08'],
@@ -732,15 +772,27 @@ function planHtml(st){
       ${band}
     </div>`;
 }
+function pendingHtml(st){
+  const cards = st.pending.map((item, i) => `
+    <section class="pending-card">
+      <span class="pending-no" aria-hidden="true">${ar(i+1)}</span>
+      <h3>${item.title}</h3>
+      <p>${item.text}</p>
+      ${item.points.length ? `<ul>${item.points.map(p => `<li><b>${p.title}</b>${p.text}</li>`).join('')}</ul>` : ''}
+      <span class="pending-status">قيد الدراسة</span>
+    </section>`).join('');
+  return `<div class="pending-board">${cards}</div>`;
+}
 const road = document.getElementById('road');
 ST.forEach((st, i) => {
   const r = st.svg ? st.svg() : null;
   road.insertAdjacentHTML('beforeend', `
     <section class="st-row" id="s${i+1}" aria-labelledby="sh${i+1}">
-      <div class="pin" aria-hidden="true">${ar(i+1)}</div>
+      <div class="pin${st.marker ? ' pending-pin' : ''}" aria-hidden="true">${st.marker || ar(i+1)}</div>
       <article class="station">
         <header class="st-head"><div><h2 id="sh${i+1}">${st.title}</h2><p>${st.sum}</p></div><span class="st-when">${st.when}</span></header>
         ${st.plan ? planHtml(st) : ''}
+        ${st.pending ? pendingHtml(st) : ''}
         ${r ? `<div class="canvas"><svg viewBox="${r.vb}" role="img" aria-label="رسم المحطة: ${st.title}">${r.html}</svg></div>` : ''}
         ${st.foot && st.foot.length ? `<div class="st-foot">${st.foot.map(f => `<span>${f}</span>`).join('')}</div>` : ''}
       </article>
