@@ -1,0 +1,1254 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>أدلة المستخدم — نظام الادخار</title>
+<meta name="description" content="أدلة استخدام نظام الادخار بصيغة كتاب: دليل مستقل لكل فئة من المستخدمين.">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Zain:wght@300;400;700;800;900&family=Noto+Naskh+Arabic:wght@400;700&family=Noto+Sans+Malayalam:wght@400;700;800&family=Noto+Sans+Devanagari:wght@400;700;800&display=swap');
+:root{
+  --g-dark:#0a5c36; --g:#0d7a4a; --gold:#c7a94e; --gold-d:#9a7a24; --gold-light:#f5ecd3;
+  --paper:#fffdf8; --ink:#1d2330; --muted:#5f6b7a; --line:#e7e2d6;
+  --c:#0d7a4a; --cs:#e8f5ee;
+}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{margin:0; font-family:'Zain',system-ui,sans-serif; color:var(--ink); background:#232a26 radial-gradient(circle at 50% 0%, #3d4a43 0%, #1c221f 70%); overflow:hidden}
+button{font:inherit}
+/* ---------- top bar ---------- */
+.topbar{position:fixed; inset:0 0 auto 0; z-index:40; background:linear-gradient(90deg,var(--g-dark),#0b6a40); color:#fff; box-shadow:0 2px 14px rgba(0,0,0,.3)}
+.tb-row{display:flex; align-items:center; gap:14px; padding:8px 20px}
+.brand{display:flex; align-items:center; gap:10px; color:#fff; font-weight:800; font-size:1.08rem; white-space:nowrap; cursor:pointer; background:none; border:0; padding:0}
+.brand img{height:34px}
+.brand small{display:block; font-weight:400; font-size:.76rem; opacity:.8; margin-top:-3px; text-align:right}
+.tb-gap{flex:1}
+.tabs{display:flex; gap:2px; overflow-x:auto; scrollbar-width:none; background:rgba(0,0,0,.18); border-top:1px solid rgba(255,255,255,.08); padding:0 12px}
+.tabs::before,.tabs::after{content:""; flex:1 0 0}
+.tabs::-webkit-scrollbar{display:none}
+.tab{flex:0 0 auto; display:flex; align-items:center; gap:7px; border:0; border-bottom:3px solid transparent; background:none; color:rgba(255,255,255,.78); padding:9px 14px 7px; border-radius:0; cursor:pointer; font-size:.92rem; font-weight:700; white-space:nowrap}
+.tab i{font-size:.82rem; opacity:.9}
+.tab:hover{color:#fff; background:rgba(255,255,255,.06)}
+.tab[aria-selected="true"]{color:#fff; border-bottom-color:var(--gold); background:rgba(255,255,255,.09)}
+.tab[aria-selected="true"] i{color:var(--gold)}
+.tb-link{color:#fff; text-decoration:none; border:1px solid rgba(255,255,255,.3); border-radius:999px; padding:5px 12px; font-size:.9rem; white-space:nowrap}
+/* ---------- stage ---------- */
+.stage{position:fixed; inset:var(--th,92px) 0 58px 0; display:flex; align-items:center; justify-content:center}
+.stage[hidden],.ctrl[hidden]{display:none}
+.book-wrap{position:relative}
+.book{position:absolute; top:0; left:0; width:1080px; height:760px; transform-origin:0 0; perspective:2800px}
+.book.single{width:540px}
+.slot{position:absolute; top:0; width:540px; height:760px}
+.book:not(.single) .slot.r{right:0} .book:not(.single) .slot.l{left:0}
+.book.single .slot{left:0}
+.book-shadow{position:absolute; inset:6px -4px -14px -4px; border-radius:8px; box-shadow:0 30px 60px rgba(0,0,0,.55), 0 8px 18px rgba(0,0,0,.35); pointer-events:none}
+.book-wrap::after{content:""; position:absolute; top:0; bottom:0; left:50%; width:36px; margin-left:-18px; pointer-events:none; background:linear-gradient(90deg, transparent, rgba(0,0,0,.14) 45%, rgba(0,0,0,.2) 50%, rgba(0,0,0,.14) 55%, transparent); z-index:6}
+.book-wrap.single::after{display:none}
+.book:not(.single) .slot, .book:not(.single) .leaf{transition:transform .85s cubic-bezier(.45,.15,.25,1), opacity .85s, translate .85s cubic-bezier(.45,.15,.25,1)}
+.book.shift-p .slot, .book.shift-p .leaf{translate:270px 0}
+.book.shift-n .slot, .book.shift-n .leaf{translate:-270px 0}
+.book-shadow{transition:left .85s, right .85s}
+.book-wrap.closed .book-shadow{left:calc(25% - 4px); right:calc(25% - 4px)}
+.book-wrap.closed::after{opacity:0}
+.book-wrap::after{transition:opacity .4s}
+.page.cover.l{border-radius:12px 3px 3px 12px}
+.page.cover.r{border-radius:3px 12px 12px 3px}
+.book .page.cover{cursor:pointer}
+.pinfo.hint{color:#f3e6bf; font-weight:700}
+.leaf{position:absolute; top:0; width:540px; height:760px; transform-style:preserve-3d; transition:transform .85s cubic-bezier(.45,.15,.25,1), opacity .85s; z-index:7}
+.leaf.from-l{left:0; transform-origin:100% 50%}
+.leaf.from-r{right:0; transform-origin:0 50%}
+.book.single .leaf{left:0; transform-origin:100% 50%}
+.leaf .face{position:absolute; inset:0; backface-visibility:hidden; -webkit-backface-visibility:hidden}
+.leaf .face.back{transform:rotateY(180deg)}
+.leaf .shade{position:absolute; inset:0; pointer-events:none; transition:opacity .85s; opacity:0; background:linear-gradient(to left, rgba(0,0,0,.28), transparent 65%); z-index:3}
+.leaf.from-r .shade{background:linear-gradient(to right, rgba(0,0,0,.28), transparent 65%)}
+.leaf.turning .shade{opacity:1}
+/* ---------- page ---------- */
+.page{position:absolute; inset:0; background:var(--paper); overflow:hidden; display:flex; flex-direction:column; font-size:14.6px; line-height:1.72; border-radius:8px}
+.page.r{border-radius:3px 10px 10px 3px; background:linear-gradient(to right, #e9e2d2 0, var(--paper) 26px)}
+.page.l{border-radius:10px 3px 3px 10px; background:linear-gradient(to left, #e9e2d2 0, var(--paper) 26px)}
+.pg-head{display:flex; justify-content:space-between; align-items:center; padding:16px 34px 0; font-size:.78rem; color:var(--muted)}
+.pg-head b{color:var(--c); font-weight:800}
+.pg-head .rule{flex:1; height:1px; background:var(--line); margin:0 12px}
+.pg-body{flex:1; padding:10px 34px 4px; overflow:hidden; position:relative}
+.pg-foot{display:flex; justify-content:space-between; align-items:center; padding:0 34px 14px; font-size:.76rem; color:var(--muted)}
+.pg-foot .n{min-width:30px; height:30px; border-radius:50%; border:1.5px solid var(--gold); color:var(--gold-d); display:flex; align-items:center; justify-content:center; font-weight:800; font-size:.8rem}
+.kicker{display:inline-flex; gap:6px; align-items:center; color:var(--c); font-weight:800; font-size:.8rem; background:var(--cs); padding:0 10px; border-radius:999px}
+.pg-body h2{margin:4px 0 4px; font-size:1.5rem; line-height:1.3; font-weight:900}
+.pg-body h2::after{content:""; display:block; width:46px; height:4px; border-radius:3px; background:var(--gold); margin-top:5px}
+.lead{margin:6px 0 8px; color:#323a48}
+.pg-body h4{margin:10px 0 5px; font-size:1rem; color:var(--c); display:flex; gap:7px; align-items:center}
+.pg-body h4::before{content:""; width:5px; height:16px; border-radius:3px; background:var(--gold)}
+figure{margin:6px 0 8px}
+figure .shot{position:relative; border-radius:9px; overflow:hidden; border:1px solid #d6cfbd; box-shadow:0 6px 18px rgba(40,35,20,.15); cursor:zoom-in; background:#f4f6f9}
+figure .shot img{display:block; width:100%}
+figure .shot .zoom{position:absolute; left:8px; bottom:8px; width:28px; height:28px; border-radius:50%; background:rgba(10,92,54,.88); color:#fff; display:flex; align-items:center; justify-content:center; font-size:.75rem}
+figcaption{font-size:.76rem; color:var(--muted); margin-top:4px; text-align:center}
+figcaption b{color:var(--gold-d)}
+.side{display:grid; grid-template-columns:minmax(0,1fr) 170px; gap:14px; align-items:start}
+.side figure{margin:4px 0 0}
+ol.st{list-style:none; margin:4px 0 6px; padding:0; counter-reset:s}
+ol.st li{position:relative; padding:0 32px 6px 0; counter-increment:s}
+ol.st li::before{content:counter(s); position:absolute; right:0; top:2px; width:23px; height:23px; border-radius:50%; background:var(--c); color:#fff; font-weight:800; font-size:.78rem; display:flex; align-items:center; justify-content:center}
+ul.dl{margin:4px 0 6px; padding-inline-start:18px}
+ul.dl li{margin-bottom:3px}
+ul.dl li::marker{color:var(--gold)}
+.nt{display:flex; gap:10px; border-radius:9px; padding:7px 12px; margin:7px 0; font-size:.88rem; line-height:1.6; border-inline-start:4px solid}
+.nt i{margin-top:4px}
+.nt > div > b:first-child{display:block}
+.nt.info{background:#eaf2fb; border-color:#2f6fb3; color:#1d3f66}
+.nt.tip{background:#e8f5ee; border-color:#1f7a46; color:#14492c}
+.nt.warn{background:#fdf3e1; border-color:#a1620a; color:#6b4206}
+.nt.rule{background:#f1ecf9; border-color:#6b4fa0; color:#3f2c66}
+.kp{display:grid; grid-template-columns:repeat(auto-fit,minmax(96px,1fr)); gap:8px; margin:8px 0 8px}
+.kp div{border:1px solid var(--line); border-radius:10px; padding:7px 6px; text-align:center; background:#fff}
+.kp b{display:block; font-size:1.3rem; color:var(--c); line-height:1.25; font-weight:900; direction:ltr; unicode-bidi:isolate}
+.kp span{font-size:.74rem; color:#4a5363; line-height:1.35; display:block; margin-top:2px}
+table.tb{width:100%; border-collapse:collapse; font-size:.84rem; margin:6px 0 8px; background:#fff}
+table.tb th{background:var(--c); color:#fff; padding:5px 8px; text-align:right; font-weight:800}
+table.tb td{padding:4px 8px; border-bottom:1px solid var(--line); vertical-align:top; line-height:1.5}
+table.tb tr:nth-child(even) td{background:#fbf9f3}
+.tline{position:relative; padding-right:20px; margin:6px 0 8px}
+.tline::before{content:""; position:absolute; right:6px; top:6px; bottom:6px; width:2px; background:linear-gradient(var(--c),var(--gold))}
+.tline div{position:relative; margin-bottom:7px; font-size:.88rem; line-height:1.55}
+.tline div::before{content:""; position:absolute; right:-19px; top:6px; width:10px; height:10px; border-radius:50%; background:#fff; border:2.5px solid var(--c)}
+.tline em{font-style:normal; font-weight:800; background:var(--gold-light); color:#7a5f14; border-radius:999px; padding:0 8px; font-size:.76rem; margin-inline-end:6px}
+.chips{display:flex; flex-wrap:wrap; gap:5px; margin:6px 0 8px}
+.chips span{font-size:.74rem; font-weight:700; border-radius:999px; padding:0 9px; border:1px solid #d9dfe6; background:#f5f7f9; color:#3c4656}
+.chips .s{background:#e8f5ee; border-color:#bfe2cd; color:#14613a}
+.chips .p{background:#fff6e0; border-color:#f0dca6; color:#8a6410}
+.chips .d{background:#fdecec; border-color:#f3c5c2; color:#9c2721}
+.flowb{display:flex; gap:6px; margin:8px 0 8px; align-items:stretch}
+.flowb div{flex:1; text-align:center; background:#fff; border:1px solid var(--line); border-radius:9px; padding:6px 3px; font-size:.74rem; line-height:1.35; position:relative}
+.flowb div i{display:block; color:var(--c); font-size:.95rem; margin-bottom:3px}
+.flowb div:not(:last-child)::after{content:"\f104"; font-family:"Font Awesome 6 Free"; font-weight:900; position:absolute; left:-8px; top:50%; transform:translateY(-50%); color:var(--gold); font-size:.75rem; z-index:2; background:var(--paper); line-height:1}
+.cardsb{display:grid; grid-template-columns:1fr 1fr; gap:7px; margin:7px 0 8px}
+.cardsb div{background:#fff; border:1px solid var(--line); border-radius:10px; padding:6px 10px; font-size:.84rem; line-height:1.5}
+.cardsb div b{display:block; color:var(--c); font-size:.9rem}
+.cardsb div.def{border:2px solid var(--gold)}
+.qa{margin:0}
+.qa+.qa::before{content:''; display:block; height:10px; margin:9px auto 8px; width:150px; background:var(--c); opacity:.5; -webkit-mask:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 160 10'><path d='M8 5H62M98 5H152' stroke='black' stroke-width='1.2' stroke-linecap='round'/><circle cx='70' cy='5' r='1.6'/><circle cx='90' cy='5' r='1.6'/><path d='M80 0.8L84.2 5 80 9.2 75.8 5z'/></svg>") center/contain no-repeat; mask:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 160 10'><path d='M8 5H62M98 5H152' stroke='black' stroke-width='1.2' stroke-linecap='round'/><circle cx='70' cy='5' r='1.6'/><circle cx='90' cy='5' r='1.6'/><path d='M80 0.8L84.2 5 80 9.2 75.8 5z'/></svg>") center/contain no-repeat}
+.qa>b{display:block; color:var(--c)}
+.qa p{margin:1px 0 0; font-size:.9rem}
+/* cover */
+.page.cover{background:linear-gradient(160deg, var(--c) 0%, color-mix(in srgb,var(--c) 58%, #000) 100%); color:#fff; border-radius:3px 12px 12px 3px}
+.cover-in{position:relative; flex:1; display:flex; flex-direction:column; padding:44px 46px 40px 46px; z-index:1}
+.cover-in .logo{height:58px; align-self:flex-start}
+.cover-in .tag{margin-top:auto; display:inline-flex; gap:8px; align-items:center; align-self:flex-start; border:1px solid rgba(255,255,255,.4); border-radius:999px; padding:3px 14px; font-size:.9rem}
+.cover-in h1{font-size:2.5rem; line-height:1.25; margin:14px 0 10px; font-weight:900}
+.cover-in p{font-size:1.02rem; opacity:.92; margin:0 0 26px; max-width:420px; line-height:1.7}
+.cover-in .ed{display:flex; justify-content:space-between; gap:12px; border-top:1px solid rgba(255,255,255,.3); padding-top:14px; font-size:.84rem; opacity:.9}
+.cover-art{position:absolute; inset:0; overflow:hidden; pointer-events:none}
+.cover-art i.big{position:absolute; left:-50px; top:150px; font-size:19rem; opacity:.07}
+.cover-art::before{content:""; position:absolute; right:-120px; top:-120px; width:360px; height:360px; border-radius:50%; border:2px solid rgba(199,169,78,.5)}
+.cover-art::after{content:""; position:absolute; right:-70px; top:-70px; width:260px; height:260px; border-radius:50%; background:rgba(199,169,78,.16)}
+.cover-band{position:absolute; right:0; top:0; bottom:0; width:16px; background:linear-gradient(var(--gold),#e8d391,var(--gold)); z-index:2}
+.page.endpaper{background:repeating-linear-gradient(45deg, color-mix(in srgb,var(--c) 90%, #fff) 0 14px, color-mix(in srgb,var(--c) 80%, #fff) 14px 28px)}
+.endpaper-in{margin:auto; background:var(--paper); border-radius:14px; padding:26px 30px; width:78%; text-align:center; box-shadow:0 10px 30px rgba(0,0,0,.2)}
+.page.back-cover{background:linear-gradient(200deg, var(--c), color-mix(in srgb,var(--c) 58%, #000)); color:#fff; border-radius:12px 3px 3px 12px}
+/* toc */
+.toc-list{list-style:none; margin:8px 0 0; padding:0}
+.toc-list li{display:flex; align-items:baseline; gap:8px; padding:4px 0; cursor:pointer}
+.toc-list li:hover .t{color:var(--c); text-decoration:underline}
+.toc-list .no{flex:0 0 24px; height:24px; border-radius:7px; background:var(--cs); color:var(--c); font-weight:800; font-size:.78rem; display:flex; align-items:center; justify-content:center; align-self:center}
+.toc-list .t{font-weight:700}
+.toc-list li.toc-sec{display:block; cursor:default; margin-top:6px; padding:3px 0 1px; font-weight:900; font-size:.82rem; color:var(--c); border-bottom:1px solid var(--line)}
+.toc-list li.toc-sec:first-child{margin-top:0}
+.toc-list.tight li{padding:0; line-height:1.55}
+.toc-list.tight li.toc-sec{margin-top:3px; padding:1px 0 0; line-height:1.4}
+.toc-list.tight .no{flex-basis:21px; height:21px; font-size:.72rem}
+.toc-list.tight .t{font-size:.92rem}
+.toc-list .dots{flex:1; border-bottom:1.5px dotted #c9c1ad; transform:translateY(-4px)}
+.toc-list .pn{font-weight:800; color:var(--gold-d)}
+/* ---------- controls ---------- */
+.ctrl{position:fixed; inset:auto 0 0 0; height:58px; display:flex; align-items:center; justify-content:center; gap:14px; color:#e9efe9; z-index:30}
+.cbtn{width:40px; height:40px; border-radius:50%; border:1px solid rgba(255,255,255,.28); background:rgba(255,255,255,.08); color:#fff; cursor:pointer; display:flex; align-items:center; justify-content:center}
+.cbtn:hover:not(:disabled){background:rgba(255,255,255,.2)}
+.cbtn:disabled{opacity:.3; cursor:default}
+.pinfo{min-width:170px; text-align:center; font-size:.92rem}
+.prog{width:220px; height:4px; border-radius:4px; background:rgba(255,255,255,.18); overflow:hidden; margin:3px auto 0}
+.prog i{display:block; height:100%; background:var(--gold); width:0; transition:width .4s}
+.zone{position:absolute; top:0; bottom:0; width:60px; z-index:8; cursor:pointer}
+.zone.next{left:-64px} .zone.prev{right:-64px}
+.zone::after{content:"\f104"; font-family:"Font Awesome 6 Free"; font-weight:900; position:absolute; top:50%; width:40px; height:40px; margin-top:-20px; border-radius:50%; background:rgba(255,255,255,.1); color:#fff; display:flex; align-items:center; justify-content:center; opacity:.5; transition:.2s}
+.zone.prev::after{content:"\f105"; right:10px} .zone.next::after{left:10px}
+.zone:hover::after{opacity:1; background:rgba(255,255,255,.22)}
+.book-wrap.single .zone{display:none}
+/* ---------- languages ---------- */
+.langsel{background:rgba(255,255,255,.1); color:#fff; border:1px solid rgba(255,255,255,.35); border-radius:999px; padding:4px 10px; font:inherit; font-size:.88rem; cursor:pointer}
+.langsel option{color:#1d2330}
+.langsel[hidden]{display:none}
+.page[lang="ur"]{font-family:'Noto Naskh Arabic','Zain',serif; font-size:13.6px; line-height:1.85}
+.page[lang="ml"]{font-family:'Noto Sans Malayalam','Zain',sans-serif; font-size:12.2px; line-height:1.6}
+.page[lang="hi"]{font-family:'Noto Sans Devanagari','Zain',sans-serif; font-size:13.4px; line-height:1.66}
+.page[lang="en"],.page[lang="tl"]{font-size:13.8px; line-height:1.6}
+.page[lang="ml"] .pg-body h2,.page[lang="hi"] .pg-body h2{font-size:1.32rem}
+.page[lang="en"] .pg-body h2,.page[lang="tl"] .pg-body h2{font-size:1.38rem}
+.page[lang="ml"] .cover-in h1,.page[lang="hi"] .cover-in h1,.page[lang="tl"] .cover-in h1{font-size:2.05rem}
+.page[dir="ltr"] ol.st li{padding:0 0 6px 32px}
+.page[dir="ltr"] ol.st li::before{right:auto; left:0}
+.page[dir="ltr"] .tline{padding-right:0; padding-left:20px}
+.page[dir="ltr"] .tline::before{right:auto; left:6px}
+.page[dir="ltr"] .tline div::before{right:auto; left:-19px}
+.page[dir="ltr"] .flowb div:not(:last-child)::after{content:"\f105"; left:auto; right:-8px}
+.page[dir="ltr"] table.tb th{text-align:left}
+.page[dir="ltr"].cover{border-radius:12px 3px 3px 12px}
+.page[dir="ltr"] .cover-band{right:auto; left:0}
+.page[dir="ltr"] .cover-art i.big{left:auto; right:-50px}
+.page[dir="ltr"] .cover-in .logo,.page[dir="ltr"] .cover-in .tag{align-self:flex-start}
+.book-wrap.ltr .zone.next{left:auto; right:-64px} .book-wrap.ltr .zone.prev{right:auto; left:-64px}
+.book-wrap.ltr .zone.next::after{content:"\f105"; left:auto; right:10px}
+.book-wrap.ltr .zone.prev::after{content:"\f104"; right:auto; left:10px}
+.book.single.ltr .leaf{transform-origin:0 50%}
+/* ---------- library ---------- */
+.library{position:fixed; inset:var(--th,92px) 0 0 0; overflow:auto; padding:16px 24px 20px; display:none}
+.library.on{display:block}
+.lib-in{max-width:1260px; margin:0 auto; color:#fff}
+.lib-in{--vh:clamp(110px, calc((100vh - var(--th,92px) - 228px) / 3), 250px)}
+.lib-in h1{font-size:1.7rem; margin:0 0 14px; font-weight:900; text-align:center}
+.shelf{display:flex; flex-wrap:wrap; justify-content:center; gap:16px 48px; padding:4px 6px 14px; margin-bottom:22px; border-bottom:10px solid #5b4630; box-shadow:0 18px 22px -14px rgba(0,0,0,.6)}
+.shelf .vol{width:max(132px, calc(var(--vh) * .82))}
+.shelf .vol .cv{height:var(--vh); padding:14px 18px 12px 12px}
+.shelf .vol .cv i.bi{font-size:calc(var(--vh) * .45)}
+.shelf .vol .cv b{font-size:clamp(.9rem, calc(var(--vh) * .067), 1.15rem)}
+.shelf .vol .cv img{height:clamp(22px, calc(var(--vh) * .13), 34px)}
+.shelf .vol .meta{margin-top:6px; font-size:.8rem; white-space:nowrap}
+.shelf:last-child{margin-bottom:0}
+@media (max-height:820px){ .library{padding:8px 24px 6px} .lib-in{--vh:clamp(100px, calc((100vh - var(--th,92px) - 138px) / 3), 250px)} .lib-in h1{font-size:1.35rem; margin-bottom:6px} .shelf{padding:2px 6px 8px; margin-bottom:12px; border-bottom-width:8px; gap:10px 40px} .shelf .vol .meta{margin-top:3px; font-size:.75rem} .shelf .vol .cv small{display:none} }
+.vol{cursor:pointer; perspective:900px; background:none; border:0; padding:0; text-align:right; color:#fff}
+.vol .cv{position:relative; height:240px; border-radius:3px 10px 10px 3px; background:linear-gradient(160deg,var(--bc),color-mix(in srgb,var(--bc) 58%,#000)); box-shadow:inset 6px 0 0 rgba(0,0,0,.18), 8px 12px 22px rgba(0,0,0,.45); transform:rotateY(-14deg); transform-origin:right center; transition:.35s; padding:20px 24px 16px 16px; display:flex; flex-direction:column; overflow:hidden}
+.vol:hover .cv{transform:rotateY(-4deg) translateY(-6px)}
+.vol .cv::before{content:""; position:absolute; right:0; top:0; bottom:0; width:10px; background:linear-gradient(var(--gold),#e8d391,var(--gold))}
+.vol .cv img{height:30px; align-self:flex-start}
+.vol .cv i.bi{position:absolute; left:-18px; bottom:-14px; font-size:7rem; opacity:.1}
+.vol .cv b{margin-top:auto; font-size:1rem; line-height:1.35; font-weight:900}
+.vol .cv small{opacity:.85; font-size:.8rem; margin-top:4px}
+.vol .meta{margin-top:12px; font-size:.86rem; opacity:.85}
+/* ---------- lightbox ---------- */
+.lb{position:fixed; inset:0; z-index:90; background:rgba(10,16,13,.9); display:none; align-items:center; justify-content:center; padding:30px; cursor:zoom-out}
+.lb.on{display:flex}
+.lb img{max-width:96vw; max-height:84vh; border-radius:10px; box-shadow:0 20px 60px rgba(0,0,0,.6)}
+.lb p{position:absolute; bottom:18px; left:0; right:0; text-align:center; color:#fff; margin:0}
+@media (max-width:760px){
+  .tb-row{padding:6px 12px; gap:8px}
+  .brand > span{display:none}
+  .tab{padding:8px 11px 6px; font-size:.86rem}
+  .prog{display:none}
+}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="tb-row">
+    <button class="brand" data-open="library"><img src="SPF_logo_gold.svg" alt="صندوق الحماية الاجتماعية"><span>أدلة المستخدم — نظام الادخار<small>صندوق الحماية الاجتماعية</small></span></button>
+    <span class="tb-gap"></span>
+    <select class="langsel" id="lang" hidden aria-label="اللغة / Language"></select>
+    <a class="tb-link" href="index.html"><i class="fas fa-house"></i> النماذج</a>
+  </div>
+  <nav class="tabs" id="tabs" role="tablist" aria-label="الأدلة"></nav>
+</header>
+
+<section class="library on" id="library" aria-label="مكتبة الأدلة">
+  <div class="lib-in">
+    <h1>مكتبة أدلة المستخدم</h1>
+    <div id="shelf"></div>
+  </div>
+</section>
+
+<main class="stage" id="stage" hidden>
+  <div class="book-wrap" id="wrap">
+    <div class="book-shadow"></div>
+    <div class="book" id="book"></div>
+    <div class="zone prev" id="zPrev" title="الصفحة السابقة"></div>
+    <div class="zone next" id="zNext" title="الصفحة التالية"></div>
+  </div>
+</main>
+<div class="ctrl" id="ctrl" hidden>
+  <button class="cbtn" id="bFirst" title="الغلاف"><i class="fas fa-angles-right"></i></button>
+  <button class="cbtn" id="bPrev" title="السابق"><i class="fas fa-chevron-right"></i></button>
+  <div><div class="pinfo" id="pinfo"></div><div class="prog"><i id="prog"></i></div></div>
+  <button class="cbtn" id="bNext" title="التالي"><i class="fas fa-chevron-left"></i></button>
+  <button class="cbtn" id="bToc" title="المحتويات"><i class="fas fa-list"></i></button>
+</div>
+<div class="lb" id="lb"><img alt=""><p></p></div>
+<script src="user-guide-i18n.js"></script>
+<script>
+/* =====================================================================
+   المحتوى — بمصطلحات وثيقة متطلبات الأعمال
+   ===================================================================== */
+const IMG = 'user-guide-assets/';
+let FIGN = 0, FIGW = 'الشكل', FIGL = '';
+function fig(id, cap, portrait){
+  FIGN++;
+  return `<figure><div class="shot" data-zoom="${IMG}${FIGL}${id}.jpg" data-cap="${FIGW} (${FIGN}): ${cap}"><img src="${IMG}${FIGL}${id}.jpg" alt="${cap}"><span class="zoom"><i class="fas fa-magnifying-glass-plus"></i></span></div><figcaption><b>${FIGW} (${FIGN})</b> ${cap}</figcaption></figure>`;
+}
+/* نصوص الواجهة العربية؛ وبقية اللغات في user-guide-i18n.js */
+window.UIS = window.UIS || {};
+UIS.ar = {about:'عن هذا الدليل', aboutK:'تمهيد', aboutP:a=>`يشرح هذا الدليل مهام <b>${a}</b> في نظام الادخار خطوةً بخطوة، مع لقطات من شاشات النظام والقواعد والمدد النظامية المرتبطة بكل مهمة.`,
+  refs:'المرجعية', refList:['قانون الحماية الاجتماعية الصادر بالمرسوم السلطاني رقم 52/2023.','اللائحة التنفيذية الصادرة بالقرار رقم ر/7/2023.','وثيقة متطلبات الأعمال لنظام الادخار.'],
+  legend:'دلالات الرموز', legendItems:[['info','ملاحظة','معلومة توضيحية تساعد على فهم الإجراء.'],['warn','تنبيه','أمر يلزم الانتباه إليه لتجنب تعطل الإجراء.'],['rule','قاعدة','قاعدة عمل معتمدة لا يجوز تجاوزها.'],['tip','إرشاد','ممارسة يُوصى بها.']],
+  shots:'', toc:'المحتويات', tocK:'الفهرس', notes:'ملاحظات', footer:'دليل المستخدم — نظام الادخار', fig:'الشكل', tag:'نظام الادخار', ed:'الإصدار 1.0 — مسودة للمراجعة', fund:'صندوق الحماية الاجتماعية', lib:'نظام الادخار — أدلة المستخدم', back:'الشاشات المعروضة نماذج أولية وقد تختلف عن النظام الفعلي', draft:'مسودة للمراجعة', page:(a,n)=>`صفحة ${a} من ${n}`, cover:'الغلاف', backCover:'الغلاف الخلفي', openHint:'انقر على الغلاف لفتح الدليل'};
+let LANG = 'ar';
+try { LANG = localStorage.getItem('spf-guide-lang') || 'ar'; } catch(e) {}
+const langDir = l => ((window.LANGS||[]).find(x=>x.id===l) || {dir:'rtl'}).dir;
+const hasTr = id => LANG!=='ar' && window.I18N && I18N[LANG] && I18N[LANG][id];
+const T = {
+  p:(h)=>`<p class="lead">${h}</p>`,
+  h:(h)=>`<h4>${h}</h4>`,
+  st:(items)=>`<ol class="st">${items.map(x=>`<li>${x}</li>`).join('')}</ol>`,
+  ul:(items)=>`<ul class="dl">${items.map(x=>`<li>${x}</li>`).join('')}</ul>`,
+  nt:(k,t,h)=>`<div class="nt ${k}"><i class="fas ${{info:'fa-circle-info',tip:'fa-lightbulb',warn:'fa-triangle-exclamation',rule:'fa-gavel'}[k]}"></i><div><b>${t}</b>${h}</div></div>`,
+  kp:(items)=>`<div class="kp">${items.map(([v,l])=>`<div><b>${v}</b><span>${l}</span></div>`).join('')}</div>`,
+  tb:(head,rows)=>`<table class="tb"><thead><tr>${head.map(x=>`<th>${x}</th>`).join('')}</tr></thead><tbody>${rows.map(r=>`<tr>${r.map(c=>`<td>${c}</td>`).join('')}</tr>`).join('')}</tbody></table>`,
+  tl:(items)=>`<div class="tline">${items.map(([w,h])=>`<div><em>${w}</em>${h}</div>`).join('')}</div>`,
+  ch:(items)=>`<div class="chips">${items.map(([t,k])=>`<span class="${k||''}">${t}</span>`).join('')}</div>`,
+  fl:(items)=>`<div class="flowb">${items.map(([i,t])=>`<div><i class="fas ${i}"></i>${t}</div>`).join('')}</div>`,
+  cd:(items)=>`<div class="cardsb">${items.map(([t,h,d])=>`<div class="${d?'def':''}"><b>${t}</b>${h}</div>`).join('')}</div>`,
+  qa:(items)=>items.map(([q,a])=>`<div class="qa"><b>${q}</b><p>${a}</p></div>`).join('')
+};
+
+/* كل صفحة موضوع تُعرَّف بدالة حتى تُرقَّم الأشكال بترتيب ظهورها في كل كتاب */
+const BOOKS = {};
+
+/* ============================ ٠. الدليل العام لنظام الادخار ============================ */
+BOOKS.system = {
+  label:'الدليل العام', tab:'الدليل العام', icon:'fa-landmark', c:'#5a3e8e', cs:'#efe9f8', groupToc:true,
+  title:'الدليل العام لنظام الادخار', sub:'التعريفات والأهداف ونطاق التطبيق، والاشتراكات والعوائد، والتزامات جهة العمل، ومكافأة نهاية الخدمة، والاستحقاق والصرف، والادخار الاختياري، والخدمات الإلكترونية.',
+  aud:'جميع المعنيين بنظام الادخار من مدخرين وجهات عمل وموظفي الصندوق',
+  about:'يعرض هذا الدليل الإطار العام لنظام الادخار: تعريفاته وأهدافه ونطاق تطبيقه، وأحكام الاشتراكات والعوائد والتزامات جهة العمل ومكافأة نهاية الخدمة، وحالات الاستحقاق والصرف، والخدمات الإلكترونية. ويُكمّله دليل مستقل لكل فئة من المستخدمين.',
+  pages:()=>[
+    {ch:'المقدمة', k:'الفصل 1', title:'المقدمة', body:
+      T.p('نظام الادخار منظومة مالية رقمية متكاملة تابعة لصندوق الحماية الاجتماعية، أُنشئت بموجب قانون الحماية الاجتماعية الصادر بالمرسوم السلطاني رقم 52/2023 ولائحته التنفيذية الصادرة بالقرار رقم ر/7/2023.')+
+      T.p('ويُعنى النظام بإدارة <b>الادخار الإلزامي</b> للعمال غير العمانيين و<b>الادخار الاختياري</b> للفئات المؤهلة، ويُشكّل البديل التنظيمي الرسمي لمكافأة نهاية الخدمة وفق المادة (137) من القانون.')+
+      T.kp([['9%','اشتراك إلزامي من كامل الأجر الأساسي'],['100','ر.ع حد أدنى للإيداع الاختياري'],['≥ 2%','حد أدنى سنوي للعائد'],['1','حساب شخصي موحد لكل مدخر']])+
+      T.h('أبرز محاور النظام')+
+      T.ul(['<b>الادخار الإلزامي:</b> تسجيل تلقائي لجميع العمال غير العمانيين، باشتراك يتحمله صاحب العمل شهرياً.','<b>الادخار الاختياري:</b> منظومة طوعية لمن بلغ 15 سنة فأكثر من الفئات المحددة.','<b>عوائد الاستثمار:</b> تُحتسب شهرياً ولا تقل عن 2% سنوياً.','<b>الحساب الشخصي الموحد:</b> حساب واحد متعدد المصادر بالريال العماني.'])
+    },
+    {ch:'التعريفات', k:'الفصل 2', title:'التعريفات', body:
+      T.p('يُقصد بالمصطلحات الآتية في هذا الدليل المعاني المبينة قرين كل منها:')+
+      T.tb(['المصطلح','المعنى'],[
+        ['نظام الادخار','المنظومة التي يديرها الصندوق للادخار الإلزامي والاختياري وفق المواد (136) وما بعدها من القانون.'],
+        ['المدخر','صاحب الحساب في نظام الادخار، إلزامياً كان أو اختيارياً.'],
+        ['الادخار الإلزامي','الادخار المطبق تلقائياً على العمال غير العمانيين بنسبة 9% من كامل الأجر الأساسي، دون سقف للأجر.'],
+        ['الادخار الاختياري','الادخار الذي تنضم إليه الفئات المحددة طوعاً بطلب رسمي.'],
+        ['جهة العمل','صاحب العمل أو المفوض عنه في التعامل مع النظام.'],
+        ['الأجر الأساسي','الأجر الذي يُحتسب عليه اشتراك الادخار الإلزامي، ويُعتمد كما ورد من وزارة العمل.'],
+        ['الحساب الشخصي الموحد','حساب واحد لكل مدخر يجمع مصادر الإيداع كافة، ويظهر فيه كل مصدر بصورة مستقلة.']])
+    },
+    {ch:'التعريفات', k:'الفصل 2', title:'التعريفات (تتمة)', body:
+      T.tb(['المصطلح','المعنى'],[
+        ['الرصيد الافتتاحي','مبلغ تسوية مكافأة نهاية الخدمة السابقة المودع في حساب العامل بعد سداد فاتورته.'],
+        ['عائد الاستثمار','صافي العائد القابل للتوزيع على حسابات المدخرين وفق النسبة السنوية المعتمدة.'],
+        ['فائض الاشتراكات','ما يزيد من اشتراكات العامل العماني على الحد المقرر لاشتراكات فرع كبار السن والعجز والوفاة، كما في حالة تعدد عقود العمل، ويُحوَّل شهرياً إلى حسابه في نظام الادخار.'],
+        ['الإيداعات المباشرة','المبالغ التي يودعها الصندوق مباشرة في حساب المدخر، مثل فائض الاشتراكات.'],
+        ['الوكيل','الشخص الذي يختاره المدخر لينفذ عنه صلاحيات محددة خلال مدة محددة.'],
+        ['منصة ثقة','بوابة الهوية الرقمية الوطنية للدخول إلى النظام.'],
+        ['ملاءة','مصدر الحسابات البنكية المحلية المرتبطة بالرقم المدني.']])
+    },
+    {ch:'أهداف نظام الادخار', k:'الفصل 3', title:'أهداف نظام الادخار', body:
+      T.p('يسعى نظام الادخار إلى تحقيق جملة من الغايات التي تعزز منظومة الحماية الاجتماعية في سلطنة عُمان، وتنسجم مع التزاماتها الإقليمية والدولية:')+
+      T.st([
+        'توفير نوع من الحماية الاجتماعية للعمالة غير العمانية، وهو أمر أساسي لرفاه العمال وأسرهم ومجتمعاتهم المحلية.',
+        'ضمان استلام العمالة غير العمانية لحقوقها المنصوص عليها في القوانين والتشريعات بسلطنة عُمان.',
+        'تلبية مطالبات الدول والمنظمات العالمية، إضافةً إلى متطلبات الاتفاقيات الدولية.',
+        'توفير قاعدة بيانات شاملة ومحدثة عن العمالة غير العمانية في سلطنة عُمان، بما يسهم في وضع الخطط والسياسات الخاصة بالتشغيل.',
+        'ربط قاعدة بيانات العمالة غير العمانية بآليات تفعيل سياسة سوق العمل والتمكين، بوصفها متطلباً أساسياً لمنظومة الحماية الاجتماعية.',
+        'الحفاظ على استقرار سوق العمل، والحد من المنازعات العمالية ذات الصلة بمستحقات مكافأة نهاية الخدمة.',
+        'تيسير تبادل المنافع مستقبلاً للعمالة غير العمانية.'])
+    },
+    {ch:'نطاق التطبيق والفئات المشمولة', k:'الفصل 4', title:'نطاق التطبيق والفئات المشمولة', body:
+      T.h('الادخار الإلزامي')+
+      T.ul(['يشمل <b>جميع العمال غير العمانيين</b>، حتى إذا لم يستوفِ العامل شروط التسجيل في أحد فروع التأمين الاجتماعي الأخرى.','يُسجَّل العامل غير العماني الذي بلغ سن الستين أو تجاوزها في فرع الادخار وحده ويُحتسب اشتراكه.','تُستثنى عقود العمل المسجلة لشركاء أو ملاك المنشأة في السجل التجاري نفسه، بالتحقق الآلي من وزارة التجارة والصناعة وترويج الاستثمار.'])+
+      T.h('الادخار الاختياري')+
+      T.ul(['متاح لمن بلغ عمره <b>15 سنة فأكثر</b> في تاريخ تقديم طلب التسجيل، من الفئات الأربع المحددة في المادة (136) من القانون.','يجوز لمجلس الإدارة إضافة فئات أخرى.'])+
+      T.nt('rule','سريان التسجيل','يُعد التسجيل في النظام سارياً حتى إيقافه من المدخر أو الصندوق، ويُعد العامل غير العماني مسجلاً تلقائياً إذا كان مسجلاً في أي فرع من فروع التأمين الاجتماعي.')
+    },
+    {ch:'بدء تطبيق نظام الادخار', k:'الفصل 5', title:'بدء تطبيق نظام الادخار', body:
+      T.p('يمر بدء تطبيق النظام بمحطات زمنية تهم جهات العمل والعمال غير العمانيين:')+
+      T.tl([['ديسمبر 2026','إطلاق حملة التوعية بنظام الادخار.'],['حتى 01/07/2027','مراجعة جهات العمل والعمال للأجر الأساسي وتاريخ تقاضيه وتأكيده أو تصحيحه.'],['يوليو 2027','تحديد جهات العمل قرارات تسوية مكافأة نهاية الخدمة السابقة لكل عامل.']])+
+      T.h('تسجيل العمال عند بدء التطبيق')+
+      T.ul(['يُعتمد <b>تاريخ استلام أو بدء العمل</b> الوارد من وزارة العمل ضمن بيانات تسجيل العقد بوصفه تاريخ بداية علاقة العمل الخاضعة لنظام الادخار.','يُسجَّل من بلغ سن الستين أو تجاوزها وهو على رأس العمل عند إطلاق المنظومة بأثر رجعي من تاريخ بدء علاقة العمل الخاضعة لنظام الادخار.','يُنشأ لكل عامل حساب شخصي ويُربط بالاشتراكات الإلزامية، وتُصدر الفاتورة الشهرية للحالات النشطة مع جهة العمل فقط.'])+
+      T.nt('info','مكافأة نهاية الخدمة عن الفترة السابقة','تُعالَج مدة الخدمة السابقة لتاريخ تطبيق النظام بقرار من جهة العمل لكل عامل، وفق ما يبينه الفصل 9.')
+    },
+    {ch:'الاشتراكات وآلية سدادها', k:'الفصل 6', title:'الاشتراكات الإلزامية', body:
+      T.kp([['9%','من كامل الأجر الأساسي شهرياً، دون سقف'],['30 يوماً','لتسجيل العامل من تاريخ الالتحاق'],['8%','مبلغ إضافي سنوي على أصل المتأخر']])+
+      T.ul(['تبلغ نسبة الاشتراك الإلزامي <b>9% من كامل الأجر الأساسي</b> للعامل غير العماني شهرياً، دون سقف للأجر، على عاتق صاحب العمل.','إذا التحق العامل بالعمل أو تركه خلال الشهر، يُحتسب الاشتراك بالتناسب مع عدد أيام الاشتراك الفعلية.','يستمر احتساب الاشتراك خلال الإجازة بدون راتب، ويتحمل صاحب العمل قيمته.','يتوقف التحصيل الإلزامي تلقائياً للحالات غير النشطة، مثل تارك العمل أو المحبوس، ابتداءً من تاريخ تغيير حالة العامل في نظام وزارة العمل، ويُحتسب اشتراك ذلك الشهر بالتناسب مع أيام عمله حتى ذلك التاريخ.','تُصدر الفاتورة ببند الادخار للعامل الذي بلغ سن الستين حتى إذا لم تكن على المنشأة بنود لفروع أخرى.'])+
+      T.nt('info','أساس الفاتورة الشهرية','تصدر الفاتورة بناءً على بيانات العمال وأجورهم كما هي عند إغلاق الشهر، ويظهر أثر أي تغيير لاحق في الفاتورة التالية.')
+    },
+    {ch:'الاشتراكات وآلية سدادها', k:'الفصل 6', title:'الفاتورة الشهرية وسدادها', body:
+      T.fl([['fa-calendar','إغلاق الشهر'],['fa-file-invoice','فاتورة موحدة'],['fa-credit-card','السداد'],['fa-circle-check','التخصيص في الحسابات']])+
+      T.tb(['القاعدة','التفصيل'],[['فاتورة موحدة','تكون الفاتورة الشهرية على صاحب العمل فاتورة واحدة عبر آلية الفوترة المعمول بها في فروع التأمين الاجتماعي، مع بند مستقل بنسبة 9% لكل عامل غير عماني.'],['السداد الجزئي','يجوز، وتظل الفاتورة «مسددة جزئياً» حتى اكتمال سداد كامل المبلغ.'],['ترتيب التسوية','يُسوّى بند الادخار أولاً قبل بقية بنود الفاتورة.'],['السداد الزائد','يُسجَّل الفائض رصيداً دائناً لجهة العمل ويُخصم تلقائياً من فاتورة الاشتراكات التالية.'],['التأخر','مبلغ إضافي بنسبة 8% سنوياً على أصل المبلغ المتأخر فقط، عن المدة بين تاريخ الاستحقاق وتاريخ السداد، ولا يُحتسب مبلغ إضافي على المبلغ الإضافي.']])+
+      T.ch([['مجدولة'],['صادرة'],['مستحقة','p'],['مسددة جزئياً','p'],['مسددة','s'],['متأخرة','d'],['مغلقة'],['غير مطلوبة']])
+    },
+    {ch:'آلية احتساب المدخرات والعوائد', k:'الفصل 7', title:'الحساب الشخصي ومصادر الرصيد', body:
+      T.p('لكل مدخر حساب شخصي موحد متعدد المصادر بالريال العماني، ويُحفظ كل مصدر بصورة مستقلة تقريرياً وتشغيلياً مع بقاء تجربة الحساب موحدة.')+
+      T.cd([['الاشتراكات الإلزامية','9% من كامل الأجر الأساسي شهرياً.'],['الرصيد الافتتاحي','تسوية مكافأة نهاية الخدمة السابقة عند إيداعها.'],['الإيداعات الاختيارية','من المدخر نفسه، ومن جهة العمل بحد مستقل.'],['الإيداعات المباشرة','فائض الاشتراكات، وصافي الاشتراكات عند فقد الجنسية، ونصيب البرنامج التكميلي.'],['عوائد الاستثمار','تُحتسب شهرياً وتظهر مصدراً مستقلاً.'],['الخصومات','سداد الالتزامات والمبالغ المصروفة، بقيم سالبة.']])
+    },
+    {ch:'آلية احتساب المدخرات والعوائد', k:'الفصل 7', title:'عوائد الاستثمار', body:
+      T.kp([['≥ 2%','حد أدنى سنوي للعائد'],['شهرياً','يُحتسب العائد ويُضاف إلى الرصيد'],['31 مارس','آخر موعد لإعلان نسبة السنة السابقة']])+
+      T.ul(['يُوزَّع على حسابات المدخرين صافي عائد استثمار أموال النظام، بعد خصم المصروفات المعتمدة ومخصصات الاحتياطيات.','يُحتسب العائد كل شهر على رصيد المدخر في بداية الشهر، ويُضاف إلى الرصيد فيدخل في احتساب الشهر الذي يليه.','يبدأ أثر أي إيداع أو سحب من الشهر التالي لشهر تنفيذه؛ فلا يستحق إيداع ديسمبر عائداً عن السنة نفسها.','يستمر العائد على الرصيد المتبقي عند الصرف على أقساط.'])+
+      T.nt('rule','الحد الأدنى السنوي 2%','لا تقل نسبة العائد المعتمدة لأي سنة عن 2%، وهو حد أدنى لكل سنة على حدة، وإذا ظهر عجز فعلي عند صرف المدخرات يغطيه الصندوق من احتياطياته.')+
+      T.nt('info','قبل اعتماد النسبة','إلى حين اعتماد نسبة السنة يُحتسب العائد بالحد الأدنى 2%، فإذا اعتُمدت نسبة أعلى أُعيد الاحتساب للأرصدة غير المصروفة.')
+    },
+    {ch:'الالتزامات المترتبة على جهة العمل', k:'الفصل 8', title:'الالتزامات المترتبة على جهة العمل', body:
+      T.tb(['الالتزام','المدة أو الضابط'],[
+        ['تسجيل العامل غير العماني','خلال 30 يوماً من تاريخ الالتحاق، ويحق للصندوق التسجيل بأثر رجعي.'],
+        ['سداد الفاتورة الشهرية','في موعدها، وإلا يُحتسب مبلغ إضافي 8% سنوياً على أصل المبلغ المتأخر.'],
+        ['صحة الأجر الأساسي','الإقرار بالأجر الحقيقي؛ والسداد على أجر غير حقيقي يُفعّل المبالغ الإضافية.'],
+        ['الرد على الاعتراض على الأجر','خلال 30 يوماً، ثم 7 أيام للرد على الرقم النهائي؛ وعدم الرد يُعد قبولاً.'],
+        ['قرار تسوية مكافأة نهاية الخدمة السابقة','خلال يوليو 2027 لكل عامل، مع مستند مؤيد إلزامي.'],
+        ['الإفادة بالمستحقات قبل الصرف','خلال 10 أيام عمل من إحالة طلب صرف العامل غير العماني.'],
+        ['مراجعة بيانات العمال قبل الإطلاق','تأكيد الأجر الأساسي وتاريخ تقاضيه أو تصحيحه حتى 01/07/2027.']])+
+      T.nt('rule','الخصوصية','تقتصر واجهات جهة العمل على حركات الإيداع الإلزامية والاختيارية التي نفذتها، دون العوائد الاستثمارية أو الإيداعات الذاتية للعامل.')
+    },
+    {ch:'الأحكام المتعلقة بمكافأة نهاية الخدمة', k:'الفصل 9', title:'مكافأة نهاية الخدمة: المبدأ والإجراءات', body:
+      T.p('يحل نظام الادخار محل نظام مكافأة نهاية الخدمة للعمال غير العمانيين عن فترة الخدمة اللاحقة لتاريخ تطبيق النظام. أما الفترة السابقة فتحدد جهة العمل خلال <b>يوليو 2027</b> الإجراء المتخذ بشأنها لكل عامل على حدة، مع مستند مؤيد إلزامي.')+
+      T.cd([['تم تحويل المبلغ إلى الحساب البنكي للعامل','لا تُنشأ فاتورة تسوية في نظام الادخار.'],['تم تأجيل الصرف إلى حين انتهاء عقد العمل مع العامل','الإجراء الافتراضي لكل عامل لم يُحدَّد له قرار بنهاية يوليو 2027.',1]])+
+      T.p('أما <b>تم إيداع المبلغ في حساب العامل في نظام الادخار</b> فتُنشأ له فاتورة تسوية على جهة العمل، لعامل محدد أو عبر ملف، وبعد سدادها يُسجَّل المبلغ في حساب العامل رصيداً افتتاحياً، لا اشتراكاً شهرياً.')+
+      T.nt('info','الاستعلام عن المبلغ','يتيح النظام لجهة العمل وللعامل الاستعلام عن مبلغ التسوية التقديري، مع عرض تاريخ الالتحاق ومدة الخدمة المحتسبة وآخر أجر أساسي مسجل.')
+    },
+    {ch:'الأحكام المتعلقة بمكافأة نهاية الخدمة', k:'الفصل 9', title:'التسوية السنوية ورد العامل', body:
+      T.h('إقرار التسوية السنوية')+
+      T.ul(['يجوز لجهة العمل، بعد اختيار أي من الإجراءات الثلاثة، أن تقرّ بأنها <b>كانت تسوّي مكافأة نهاية الخدمة سنوياً مع العامل</b>.','يلزم إدخال تاريخ آخر تسوية سنوية (أي تاريخ بين تاريخ الالتحاق وما قبل تاريخ تطبيق النظام) وإرفاق مستند مؤيد.','يُطبَّق الإجراء المختار ومبلغه على <b>الفترة غير المسوّاة فقط</b>، من اليوم التالي لآخر تسوية حتى تاريخ تطبيق النظام.','لا يتاح خيار التسوية السنوية للفترة التي تلي تاريخ تطبيق النظام.'])+
+      T.h('رد العامل')+
+      T.ul(['يُشعَر العامل بالقرار، ويؤكد صحته أو يفيد بعدم صحته.','يرد العامل بصورة مستقلة على إقرار التسوية السنوية إن وُجد.','عدم استجابة العامل لا يمنع استكمال المعالجة المالية.'])+
+      T.nt('rule','للتوثيق فقط','لا يترتب على إفادة العامل بعدم صحة القرار أو الإقرار أي تبعات؛ فلا تُلغى الفاتورة ولا يُعكس المبلغ، ولا يتولى الصندوق مراجعتها.')
+    },
+    {ch:'حالات استحقاق وصرف المدخرات', k:'الفصل 10', title:'حالات استحقاق المدخرات', body:
+      T.p('لا تُصرف المدخرات إلا عند اكتمال أحد شروط الصرف المنصوص عليها في القانون واللائحة، ويكون الصرف عندها لكامل الرصيد المستحق.')+
+      T.tb(['#','الشرط','من يخصه'],[['1','انتهاء علاقة العمل ومغادرة السلطنة، أو البقاء فيها بعد 3 أشهر من انتهاء علاقة العمل دون الارتباط بعقد آخر.','غير العماني'],['2','انتهاء الخدمة واستحقاق معاش، فيما عدا معاش العجز المهني الجزئي الدائم، أو استحقاق مكافأة فقد معاش.','العماني'],['3','سداد اشتراكات أو إيداعات شهرية مدة لا تقل عن 180 شهراً.','الجميع'],['4','وفاة المدخر، وتُصرف للورثة الشرعيين وتؤول للنظام في غياب المستحقين.','الجميع'],['5','العجز الدائم.','الجميع']])+
+      T.nt('info','حالة خاصة','يجوز للعامل العماني طلب صرف فائض اشتراكات العام السابق من بداية يناير حتى نهاية فبراير، دون عائد عليه.')+
+      T.nt('tip','أسباب أخرى','يجوز إضافة أسباب أخرى للاستحقاق بقرار من مجلس الإدارة.')
+    },
+    {ch:'حالات استحقاق وصرف المدخرات', k:'الفصل 10', title:'أحكام صرف المدخرات', body:
+      T.ul(['لا يوجد صرف جزئي؛ ويحتسب النظام مبلغ الصرف آلياً بعد تسوية الاستحقاقات والالتزامات، ولا يُدخله المدخر ولا يعدّله.','الصرف دفعة واحدة أو على أقساط سنوية أو شهرية هو طريقة سداد للمبلغ المستحق كاملاً، مع استمرار العائد على الرصيد المتبقي.','التسوية <b>إلزامية</b> قبل صرف المدخرات الإلزامية لغير العماني، و<b>قرار تقديري مسبب</b> من الموظف المختص للعماني.','قبل صرف مدخرات غير العماني يُحال الطلب إلى جهة العمل لتفيد خلال 10 أيام عمل بأي مستحقات لها على العامل.','لا يُدخَل أي حساب بنكي يدوياً؛ تُستعلم الحسابات النشطة إلكترونياً من ملاءة.','يكون التحويل في المقام الأول إلى حساب بنكي محلي، ويظل التحويل الدولي متاحاً لبعض الحالات الاستثنائية، ويتحمل المدخر فيه رسوم التحويل وفروق سعر الصرف.','يسقط الحق في المطالبة بانقضاء خمسة أعوام من تاريخ الاستحقاق.'])+
+      T.nt('info','مدخرات المتوفى','تُعد تركة، ويُحوَّل مبلغها إلى المحكمة المختصة التي تتولى توزيعه على الورثة، ويجوز لأي شخص لديه صلاحية دخول تقديم الطلب عن الغير.')
+    },
+    {ch:'نظام الادخار الاختياري', k:'الفصل 11', title:'نظام الادخار الاختياري', body:
+      T.kp([['15+','سنة حد أدنى للعمر'],['100','ر.ع حد أدنى لكل إيداع'],['36,000','ر.ع حد سنوي لكل مصدر إيداع']])+
+      T.ul(['يُسجَّل المدخر بعد التحقق من أهليته، ويكتمل التسجيل بسداد فاتورة إيداع أولي لا تقل عن 100 ر.ع.','الإيداع حركة مباشرة لا تحتاج إلى طلب، ويتم الدفع عبر بوابة الدفع الإلكتروني أو بإحدى طرق الدفع المعتمدة في الصندوق.','يُسدَّد مبلغ الإيداع مرة واحدة بكامل قيمته، ولا يجوز سداده على دفعات.','يُطبَّق الحد السنوي (36,000 ر.ع) على كل مدخر وعلى كل مصدر إيداع على حدة؛ فلجهة العمل حد مستقل لكل عامل.','لا تُلغى الفاتورة إلا إذا كانت غير مدفوعة ولا توجد عليها محاولة دفع جارية.'])+
+      T.h('الخروج من الادخار الاختياري')+
+      T.p('يوقف الخروج الإيداعات الاختيارية الجديدة، ويُنشئ تذكيراً بتقديم طلب صرف المدخرات وفق الضوابط، ويجوز إعادة الاشتراك لاحقاً. ولا ينهي الخروج الادخار الإلزامي لغير العماني ما دامت علاقة عمله قائمة.')
+    },
+    {ch:'الأحكام العامة', k:'الفصل 12', title:'الأحكام العامة', body:
+      T.cd([['العملة','جميع المبالغ في الحساب الشخصي بالريال العماني حصراً.'],['الإشعارات','يُشعَر المدخر بكل حركة على رصيده وبكل تغيير يؤثر على طريقة احتسابه.'],['سداد الالتزامات','عملية فورية من الرصيد الاختياري أولاً ثم الإلزامي، ينفذها المدخر بنفسه، أو بخصم الالتزامات المتأخرة عليه للصندوق مع إشعاره.'],['التوكيل','يجوز للمدخر توكيل شخص بصلاحيات ومدة محددة، مع وكالة رسمية موثقة.'],['الشكاوى','تُقدَّم من داخل النظام برقم متابعة ومدة رد محددة وتصعيد تلقائي.'],['سجل التدقيق','يُحفظ كل قرار وحركة مع تاريخها ومنفذها دون حذف أو تعديل.']])+
+      T.ul(['تُتاح الواجهات باللغتين العربية والإنجليزية، مع إمكانية الترجمة للغات أخرى.','تبقى شروط الصرف وضوابط الخصوصية سارية في جميع الأحوال، ولا يغيّرها التوكيل.','يُعد سداد الالتزامات المالية مساراً مستقلاً بنص خاص، ولا يُعد صرفاً للمدخرات.'])
+    },
+    {ch:'الإجراءات والخدمات الإلكترونية', k:'الفصل 13', title:'الإجراءات والخدمات الإلكترونية', body:
+      T.p('يتحقق المستخدم من هويته عبر <b>منصة ثقة</b>، ويحدد النظام دوره وصلاحياته ولوحة التحكم المناسبة. ويتوفر للعامل غير العماني بعد المغادرة مسار دخول محدود برمز صالح لمدة 5 دقائق.')+
+      fig('w-dash','لوحة التحكم الخاصة بالمدخر')+
+      T.tb(['الفئة','أبرز الخدمات'],[['المدخر','الحساب، الإيداع، سداد الالتزامات، الصرف، الاعتراض على الأجر، تسوية المكافأة، التوكيل، الشكاوى.'],['جهة العمل','العمال، الفواتير، الإيداع الجماعي، الاعتراضات، تسوية المكافأة، مراجعة البيانات.'],['موظف الصندوق','معالجة طلبات الصرف والاعتراضات المحالة والتوكيلات والشكاوى.']])
+    },
+    {ch:'الإجراءات والخدمات الإلكترونية', k:'الفصل 13', title:'أدلة الفئات', body:
+      T.p('يتضمن هذا الإصدار دليلاً مستقلاً لكل فئة من المستخدمين، يشرح مهامها خطوةً بخطوة مع لقطات من شاشات النظام:')+
+      T.cd([['دليل العامل غير العماني','الحساب، والاعتراض على الأجر، وتسوية المكافأة، والتحويل الدولي، والصرف.'],['دليل المدخر الاختياري','التسجيل، والإيداع، وفائض الاشتراكات، والالتزامات، والصرف، والخروج.'],['دليل جهة العمل','مراجعة البيانات، والفاتورة الشهرية، والاعتراضات، وتسوية المكافأة، والإيداع الجماعي.'],['دليل موظف دائرة النظم التكميلية والادخار','معالجة طلبات الصرف، ومدخرات المتوفى، والتحويلات الدولية، والتوكيلات.'],['دليل موظف دائرة بيانات المشتركين','التسجيل التشغيلي، والاعتراضات المحالة، والغرامات، وجاهزية البيانات.'],['دليل موظف الاستثمار والإدارة المالية','اعتماد نسبة العائد، وآلية الاحتساب، والإيداعات المباشرة، والاحتياطيات والمطابقة.']])+
+      T.nt('tip','التنقل','اختر الدليل المناسب من الشريط العلوي أو من المكتبة.')
+    }
+  ]
+};
+
+/* ============================ الأسئلة الشائعة ============================ */
+BOOKS.faq = {
+  label:'الأسئلة الشائعة', tab:'الأسئلة الشائعة', icon:'fa-circle-question', c:'#8e2c48', cs:'#f7e7ec', secToc:true, noShots:true,
+  title:'الأسئلة الشائعة عن نظام الادخار', sub:'إجابات مختصرة عن أكثر الأسئلة تداولاً: أسئلة عامة، وأسئلة العامل غير العماني، والادخار الاختياري، وجهة العمل.',
+  aud:'العمال غير العمانيين والمدخرين في الادخار الاختياري وجهات العمل',
+  about:'يجمع هذا الدليل الأسئلة المتوقعة عن نظام الادخار وإجاباتها المختصرة، مرتبةً بحسب الفئة: أسئلة عامة تهم الجميع، ثم أسئلة العامل غير العماني، ثم الادخار الاختياري المتاح للعمانيين وغير العمانيين وجهات العمل، ثم جهة العمل. وللتفاصيل الكاملة والخطوات يُرجع إلى دليل الفئة المعنية.',
+  pages:()=>[
+    {ch:'أسئلة عامة', k:'أسئلة عامة', title:'التعريف بنظام الادخار', body:
+      T.qa([
+        ['ما نظام الادخار؟','منظومة تابعة لصندوق الحماية الاجتماعية، أُنشئت بموجب قانون الحماية الاجتماعية، تدير الادخار الإلزامي للعمال غير العمانيين والادخار الاختياري للفئات المؤهلة، وتستثمر المدخرات لصالح أصحابها.'],
+        ['ما الفرق بين الادخار الإلزامي والاختياري؟','الإلزامي يُطبَّق تلقائياً على جميع العمال غير العمانيين باشتراك شهري يتحمله صاحب العمل. والاختياري طوعي، متاح للعمانيين وللعمال غير العمانيين ولجهات العمل لصالح عمالها، ينضم إليه المدخر بطلب ويودع فيه ما يشاء ضمن الحدود المقررة.'],
+        ['هل يحل النظام محل مكافأة نهاية الخدمة؟','نعم، للعمال غير العمانيين عن مدة الخدمة اللاحقة لتاريخ تطبيق النظام. أما المدة السابقة فتحدد جهة العمل الإجراء المتخذ بشأنها لكل عامل.'],
+        ['متى يبدأ تطبيق النظام؟','تبدأ حملة التوعية في ديسمبر 2026، وتراجع جهات العمل والعمال بيانات الأجر حتى 01/07/2027، وتحدد جهات العمل قرارات تسوية المكافأة السابقة خلال يوليو 2027.'],
+        ['بأي عملة تُحفظ المدخرات؟','جميع المبالغ في الحساب بالريال العماني.']])
+    },
+    {ch:'أسئلة عامة', k:'أسئلة عامة', title:'الحساب والعوائد', body:
+      T.qa([
+        ['ما الحساب الشخصي الموحد؟','حساب واحد لكل مدخر يجمع كل ما يُودع له من اشتراكات وإيداعات وعوائد، ويظهر فيه كل مصدر بصورة مستقلة.'],
+        ['هل تُستثمر مدخراتي؟','نعم، يستثمر الصندوق أموال النظام، ويُوزَّع صافي العائد على حسابات المدخرين.'],
+        ['هل يوجد حد أدنى للعائد؟','نعم، لا تقل نسبة العائد عن 2% سنوياً لكل سنة على حدة.'],
+        ['كيف ومتى يُحتسب العائد؟','يُحتسب كل شهر على الرصيد في بداية الشهر ويُضاف إلى الرصيد. ويبدأ أثر أي إيداع من الشهر التالي له؛ فلا يستحق إيداع ديسمبر عائداً عن السنة نفسها.'],
+        ['متى تُعلن نسبة العائد؟','قبل 31 مارس من العام التالي. وإلى حين إعلانها يُحتسب العائد بالحد الأدنى 2%، فإذا اعتُمدت نسبة أعلى أُعيد الاحتساب.'],
+        ['هل توجد رسوم على الإيداع؟','لا تُفرض رسوم على المبالغ المودعة. أما التحويل الدولي عند الصرف فيتحمل المدخر رسومه وفروق سعر الصرف.']])
+    },
+    {ch:'أسئلة عامة', k:'أسئلة عامة', title:'الدخول والخدمات', body:
+      T.qa([
+        ['كيف أدخل إلى النظام؟','عبر بوابة الهوية الرقمية <b>منصة ثقة</b>، ويعرض لك النظام لوحة التحكم والخدمات المناسبة لفئتك.'],
+        ['بأي لغة تتوفر الخدمات؟','بالعربية والإنجليزية، مع إمكانية عرض الشاشات بلغات أخرى. ويتوفر دليل العامل ودليل المدخر الاختياري وهذا الدليل بعدة لغات.'],
+        ['هل تصلني إشعارات؟','نعم، يُشعَر المدخر بكل حركة على رصيده وبكل تغيير يؤثر على طريقة احتسابه.'],
+        ['هل يمكنني توكيل شخص عني؟','نعم، بتحديد الصلاحيات والمدة وإرفاق وكالة رسمية موثقة، ويصبح التوكيل نافذاً بعد قبول الوكيل، ويمكن إلغاؤه في أي وقت.'],
+        ['كيف أقدّم شكوى أو استفساراً؟','من داخل النظام: تختار الموضوع وتكتب الشكوى وترفق مستنداً عند الحاجة، ويصدر لها رقم للمتابعة.']])
+    },
+
+    {ch:'العامل غير العماني', k:'العامل غير العماني', title:'التسجيل والاشتراك', body:
+      T.qa([
+        ['هل يجب أن أسجل نفسي في النظام؟','لا. يُسجَّل جميع العمال غير العمانيين تلقائياً من بيانات عقد العمل لدى وزارة العمل.'],
+        ['هل يُخصم الاشتراك من راتبي؟','لا. الاشتراك 9% من كامل الأجر الأساسي ويتحمله صاحب العمل وحده.'],
+        ['هل يوجد حد أعلى للأجر الذي يُحتسب عليه الاشتراك؟','لا. يُحتسب على كامل الأجر الأساسي دون سقف.'],
+        ['عمري ستون سنة أو أكثر، هل أُشمل؟','نعم، تُسجَّل في الادخار ويُحتسب اشتراكك.'],
+        ['هل يستمر الاشتراك في الإجازة بدون راتب؟','نعم، ويتحمل صاحب العمل قيمته.'],
+        ['متى يتوقف الاشتراك؟','عند تغير حالتك في نظام وزارة العمل إلى غير نشط، مثل انتهاء العقد أو ترك العمل، ويُحتسب اشتراك ذلك الشهر بعدد أيام عملك فيه.']])
+    },
+    {ch:'العامل غير العماني', k:'العامل غير العماني', title:'الأجر المسجل', body:
+      T.qa([
+        ['كيف أعرف الأجر المسجل لي؟','يظهر في حسابك الأجر الأساسي وتاريخ تقاضيه كما وردا من وزارة العمل، ويصلك إشعار بأي تعديل عليه.'],
+        ['ماذا أفعل إذا كان الأجر غير صحيح قبل الإطلاق؟','حتى 01/07/2027 تؤكد البيانات أو تطلب من جهة العمل مراجعتها بإدخال الأجر الصحيح وتاريخه مع مستند داعم.'],
+        ['كيف أعترض على الأجر بعد ذلك؟','خلال <b>90 يوماً</b> من تسجيل الأجر أو تعديله، بإدخال الأجر الصحيح وتاريخ بدء تقاضيه وإرفاق ما يثبته، مثل عقد العمل أو كشف الراتب.'],
+        ['ماذا لو لم ترد جهة العمل على اعتراضي؟','لجهة العمل 30 يوماً للرد، وإن لم ترد يُعتمد الأجر الوارد في اعتراضك.'],
+        ['ماذا لو رفضت جهة العمل اعتراضي؟','يُشعرك النظام بمسار تقديم شكوى عمالية لدى وزارة العمل، ويجوز لك لاحقاً تحديث الطلب بنتيجة الشكوى أو حكم المحكمة.']])
+    },
+    {ch:'العامل غير العماني', k:'العامل غير العماني', title:'مكافأة نهاية الخدمة السابقة', body:
+      T.qa([
+        ['ماذا يحدث لمكافأتي عن المدة السابقة لتطبيق النظام؟','تحدد جهة العمل خلال يوليو 2027 إجراءً واحداً بشأنها، ويصلك إشعار بالقرار ومستنده.'],
+        ['ما الإجراءات الممكنة؟','تحويل المبلغ إلى حسابك البنكي، أو إيداعه في حسابك في نظام الادخار، أو تأجيل صرفه إلى حين انتهاء عقد العمل.'],
+        ['ماذا لو لم تحدد جهة العمل قراراً؟','يُطبَّق تلقائياً تأجيل الصرف إلى حين انتهاء عقد العمل، ويُشعرك النظام بذلك.'],
+        ['إذا أُودعت المكافأة في حسابي، هل تستحق عائداً؟','نعم، تظهر رصيداً افتتاحياً، ويُحتسب عليها العائد من الشهر التالي لإيداعها.'],
+        ['ماذا لو رأيت أن القرار غير صحيح؟','تستطيع الإفادة بعدم صحته للتوثيق، ولا يترتب على ذلك تغيير القرار. ولحقوقك العمالية تُراجع الجهات المختصة.'],
+        ['هل أستطيع معرفة مبلغ المكافأة التقديري؟','نعم، يتيح النظام الاستعلام عنه مع مدة الخدمة المحتسبة وآخر أجر أساسي مسجل.']])
+    },
+    {ch:'العامل غير العماني', k:'العامل غير العماني', title:'جهة العمل وحسابك', body:
+      T.qa([
+        ['ماذا لو تأخرت جهة العمل في سداد الاشتراكات؟','لا يتأثر رصيدك ولا عائدك ولا مبلغ صرف مدخراتك، ويتولى الصندوق تحصيل المتأخر من جهة العمل.'],
+        ['هل ترى جهة العمل رصيدي؟','لا. تطّلع جهة العمل على ما أودعته هي فقط، ولا ترى عوائدك ولا إيداعاتك الشخصية.'],
+        ['ماذا يحدث لحسابي إذا انتقلت إلى جهة عمل أخرى؟','يبقى حسابك ورصيدك كما هما، وتبدأ جهة العمل الجديدة سداد اشتراكك من تاريخ التحاقك بها.'],
+        ['هل يجوز لجهة العمل أن تودع لي مبالغ إضافية؟','نعم، ويصبح المبلغ ملكاً لك بعد إضافته إلى حسابك.'],
+        ['هل أستطيع أن أدّخر مبالغ إضافية بنفسي؟','نعم، عبر الادخار الاختياري، بحد أدنى 100 ر.ع لكل إيداع. انظر قسم الادخار الاختياري.'],
+        ['لماذا يجب التحقق من بريدي الإلكتروني ورقم هاتفي؟','لتصلك الإشعارات ورموز التحقق، ولأنهما شرط لاستخدام الدخول من خارج السلطنة بعد المغادرة.']])
+    },
+    {ch:'العامل غير العماني', k:'العامل غير العماني', title:'صرف المدخرات', body:
+      T.qa([
+        ['متى أستحق صرف مدخراتي؟','عند انتهاء علاقة العمل ومغادرة السلطنة، أو البقاء فيها أكثر من 3 أشهر دون عقد عمل آخر، أو بعد 180 شهراً من الاشتراكات، أو العجز الدائم، أو الوفاة.'],
+        ['هل أقدّم الطلب قبل المغادرة؟','نعم، يُنصح بتقديمه قبل المغادرة بفترة مناسبة، فيُحفظ مسودةً ويبدأ تلقائياً عند إلغاء العقد.'],
+        ['هل يمكن صرف جزء من الرصيد؟','لا. يُصرف كامل الرصيد المستحق، دفعة واحدة أو على أقساط، ويستمر العائد على المتبقي.'],
+        ['هل تُخصم من مدخراتي مبالغ لجهة العمل؟','يُطلب من جهة العمل خلال 10 أيام عمل الإفادة بأي مستحقات لها عليك مع ما يثبتها، ويقرر الصندوق التسوية بقرار مسبب.'],
+        ['هل أُدخل مبلغ الصرف بنفسي؟','لا. يحتسب النظام المبلغ آلياً بعد التسوية، ويمكنك متابعة حالة الطلب حتى الصرف.']])
+    },
+    {ch:'العامل غير العماني', k:'العامل غير العماني', title:'التحويل والدخول من الخارج', body:
+      T.qa([
+        ['إلى أي حساب تُحوَّل مدخراتي؟','إلى حسابك البنكي المحلي النشط، ويُستعلم عنه إلكترونياً فلا يُدخَل يدوياً.'],
+        ['هل يمكن التحويل إلى حساب خارج السلطنة؟','نعم في الحالات الاستثنائية، وإلى حساب باسمك فقط، وتتحمل رسوم التحويل وفروق سعر الصرف.'],
+        ['ماذا لو أعاد البنك الحوالة؟','تصلك إشعارات لتصحيح بيانات التحويل، ويُعاد التحويل بعد تصحيحها والتحقق منها.'],
+        ['كيف أدخل إلى حسابي بعد المغادرة؟','عبر مسار دخول محدود: الرقم المدني ورقم الهاتف والبريد الإلكتروني، ورمز مؤقت يصل بريدك صالح لمدة 5 دقائق.'],
+        ['ماذا أستطيع أن أفعل من الخارج؟','عرض الرصيد، وتحديث بيانات التحويل، وتقديم طلب الصرف ومتابعته، ورفع المستندات.'],
+        ['هل أستطيع توكيل شخص في عُمان؟','نعم، من داخل النظام، أو بوكالة موثقة من السفارة أو القنصلية العمانية إذا تعذر الدخول الرقمي.']])
+    },
+    {ch:'العامل غير العماني', k:'العامل غير العماني', title:'الوفاة والعجز وسقوط الحق', body:
+      T.qa([
+        ['ماذا يحدث لمدخراتي عند الوفاة؟','تُعد تركة تؤول إلى الورثة الشرعيين، ويُحوَّل مبلغها إلى المحكمة المختصة التي تتولى توزيعه عليهم.'],
+        ['من يقدّم طلب الصرف عن المتوفى؟','أحد الورثة أو أي شخص لديه صلاحية دخول، بتقديم الطلب عن الغير مع إعلام الوراثة الشرعي.'],
+        ['ماذا لو تعذر تقديم الطلب؟','يحدث ذلك عادةً إذا لم تُحدَّث حالة الوفاة لدى الأحوال المدنية، فيلزم تحديثها أولاً.'],
+        ['هل يُعد العجز الدائم سبباً للصرف؟','نعم، يستحق العامل صرف كامل مدخراته عند ثبوت العجز الدائم.'],
+        ['هل يسقط حقي إذا تأخرت؟','يسقط الحق في المطالبة بانقضاء خمسة أعوام من تاريخ الاستحقاق.']])+
+      T.nt('tip','للمزيد','تجد الخطوات التفصيلية والشاشات في <b>دليل العامل غير العماني</b>.')
+    },
+
+    {ch:'الادخار الاختياري', k:'الادخار الاختياري', title:'الانضمام إلى الادخار الاختياري', body:
+      T.qa([
+        ['من يحق له الانضمام إلى الادخار الاختياري؟','كل من بلغ 15 سنة فأكثر من الفئات الأربع الآتية، ويجوز لمجلس الإدارة إضافة فئات أخرى:']])+
+      T.cd([['العمانيون المؤمن عليهم','في فروع التأمين الاجتماعي.'],['العمانيون غير المؤمن عليهم','في فروع التأمين الاجتماعي.'],['العمال غير العمانيين','لما يدخرونه زيادةً على الادخار الإلزامي.'],['جهة العمل','التي ترغب في الإيداع لصالح العاملين لديها.']])+
+      T.qa([
+        ['هل الانضمام إلزامي؟','لا. الادخار الاختياري طوعي بالكامل.'],
+        ['أنا عامل غير عماني مسجل في الادخار الإلزامي، هل أستطيع الانضمام؟','نعم، ويظهر ما تودعه في حسابك الشخصي الموحد مصدراً مستقلاً عن الاشتراكات الإلزامية.'],
+        ['كيف أسجّل؟','تدخل عبر منصة ثقة، ويتحقق النظام من عمرك وأهليتك، ثم تصدر فاتورة إيداع أولي، ويكتمل التسجيل بعد سدادها.'],
+        ['كيف تودع جهة العمل لصالح عمالها؟','عبر الإيداع الجماعي، ويُبيّن ذلك قسم أسئلة جهة العمل.']])
+    },
+    {ch:'الادخار الاختياري', k:'الادخار الاختياري', title:'الإيداع والدفع', body:
+      T.qa([
+        ['ما حدود الإيداع؟','100 ر.ع حداً أدنى لكل إيداع، بما في ذلك الإيداع الأولي، و36,000 ر.ع حداً سنوياً لكل مصدر إيداع على حدة؛ فما تودعه جهة عملك لصالحك له حد مستقل عن إيداعاتك.'],
+        ['هل أحتاج إلى تقديم طلب للإيداع؟','لا. الإيداع حركة مباشرة تنفذها من حسابك متى شئت.'],
+        ['كيف أدفع؟','عبر بوابة الدفع الإلكتروني أو بإحدى طرق الدفع المعتمدة في الصندوق.'],
+        ['هل يمكن سداد الإيداع على دفعات؟','لا. يُدفع مبلغ الإيداع مرة واحدة بكامل قيمته.'],
+        ['متى يظهر الإيداع في حسابي؟','بعد تأكيد استلام المبلغ من جهة الدفع، ويبدأ احتساب عائده من الشهر التالي.'],
+        ['هل يمكن إلغاء فاتورة الإيداع؟','نعم، إذا لم تُدفع ولم تكن عليها محاولة دفع جارية.']])
+    },
+    {ch:'الادخار الاختياري', k:'الادخار الاختياري', title:'فائض الاشتراكات والالتزامات', body:
+      T.qa([
+        ['ما فائض الاشتراكات؟','يخص <b>العامل العماني</b>: ما يزيد من اشتراكاته على الحد المقرر لفرع كبار السن والعجز والوفاة، كما في حالة تعدد عقود العمل، ويُحوَّل شهرياً إلى حسابه في نظام الادخار.'],
+        ['هل أستطيع صرف الفائض؟','نعم، فائض <b>العام السابق</b> فقط، بطلب واحد خلال يناير وفبراير، دون عائد عليه.'],
+        ['ماذا لو لم أطلبه خلال يناير وفبراير؟','يبقى في حسابك ويُصرف مع كامل الرصيد وعائده عند تحقق أحد شروط الصرف.'],
+        ['هل أستطيع سداد التزاماتي للصندوق من مدخراتي؟','نعم، فوراً ومن حسابك، بشرط أن يكفي الرصيد لسداد الالتزام كاملاً. ويُخصم من الرصيد الاختياري أولاً ثم الإلزامي.'],
+        ['هل قد يُخصم من رصيدي دون طلب مني؟','نعم، إذا تأخرت في سداد التزامات مستحقة عليك للصندوق، مع إشعارك بكل خصم.']])
+    },
+    {ch:'الادخار الاختياري', k:'الادخار الاختياري', title:'الصرف والخروج', body:
+      T.qa([
+        ['متى أستحق صرف مدخراتي؟','<b>العماني:</b> عند انتهاء خدمته واستحقاقه معاشاً (عدا معاش العجز المهني الجزئي الدائم) أو مكافأة فقد معاش. <b>غير العماني:</b> عند انتهاء علاقة العمل والمغادرة أو البقاء أكثر من 3 أشهر دون عقد آخر. <b>والجميع:</b> بعد 180 شهراً من الاشتراكات أو الإيداعات، أو العجز الدائم، أو الوفاة.'],
+        ['هل يمكن صرف جزء من الرصيد؟','لا. يُصرف كامل الرصيد، دفعة واحدة أو على أقساط، ويستمر العائد على المتبقي. والاستثناء فائض اشتراكات العام السابق.'],
+        ['هل أستطيع الخروج من الادخار الاختياري؟','نعم، يوقف الخروج الإيداعات الجديدة، وتقدّم بعده طلب الصرف وفق الضوابط. ولا ينهي الخروج الادخار الإلزامي لغير العماني ما دامت علاقة عمله قائمة.'],
+        ['هل أستطيع العودة بعد الخروج؟','نعم، يجوز إعادة الاشتراك لاحقاً.'],
+        ['ماذا يحدث لمدخراتي عند الوفاة؟','تُحوَّل إلى المحكمة المختصة التي تتولى توزيعها على الورثة الشرعيين.']])
+    },
+
+    {ch:'جهة العمل', k:'جهة العمل', title:'تسجيل العمال والاشتراكات', body:
+      T.qa([
+        ['كيف يُسجَّل العامل في النظام؟','تسجّل جهة العمل عقد العامل لدى وزارة العمل خلال 30 يوماً من التحاقه، فيُسجَّل في نظام الادخار تلقائياً.'],
+        ['من يُستثنى؟','عقود شركاء أو ملاك المنشأة في السجل التجاري نفسه، ويُتحقق من ذلك آلياً.'],
+        ['كم الاشتراك ومن يتحمله؟','9% من كامل الأجر الأساسي لكل عامل غير عماني، دون سقف، على جهة العمل، ولا يجوز خصمه من أجر العامل.'],
+        ['هل يُشمل العامل الذي بلغ ستين سنة؟','نعم، ويصدر بند الادخار له حتى إذا لم تكن على المنشأة بنود لفروع أخرى.'],
+        ['كيف يُحتسب الشهر الجزئي؟','بالتناسب مع أيام الاشتراك الفعلية عند الالتحاق أو الترك خلال الشهر.'],
+        ['هل يستمر الاشتراك في الإجازة بدون راتب؟','نعم، وتتحمل جهة العمل قيمته.']])
+    },
+    {ch:'جهة العمل', k:'جهة العمل', title:'الفاتورة الشهرية والسداد', body:
+      T.qa([
+        ['هل تصدر فاتورة مستقلة للادخار؟','لا. يظهر الادخار بنداً مستقلاً في الفاتورة الشهرية الموحدة للاشتراكات.'],
+        ['هل يجوز السداد الجزئي؟','نعم، وتبقى الفاتورة «مسددة جزئياً» حتى اكتمالها، ويُسوّى بند الادخار أولاً.'],
+        ['ماذا لو دفعت أكثر من المطلوب؟','يُسجَّل الفائض رصيداً دائناً ويُخصم تلقائياً من الفاتورة التالية.'],
+        ['ما أثر التأخر في السداد؟','مبلغ إضافي 8% سنوياً على أصل المبلغ المتأخر فقط، ولا يُحتسب مبلغ إضافي على المبلغ الإضافي.'],
+        ['هل تُعدَّل الفاتورة بعد صدورها؟','لا تُعدَّل إلا في أضيق الحدود؛ وتظهر فروق التغييرات اللاحقة في الفاتورة التالية.'],
+        ['ماذا لو سددت على أجر أقل من الأجر الحقيقي؟','يُعد سداداً ناقصاً، ويُحتسب المبلغ الإضافي على الفرق.']])
+    },
+    {ch:'جهة العمل', k:'جهة العمل', title:'بيانات العمال والاعتراضات', body:
+      T.qa([
+        ['ما المطلوب قبل الإطلاق؟','مراجعة الأجر الأساسي وتاريخ تقاضيه لكل عامل غير عماني وتأكيدهما أو تصحيحهما حتى 01/07/2027.'],
+        ['كيف أصحح بيانات عامل؟','مباشرة في نظام الصندوق مع السبب ومستند مؤيد، أو بتعديل عقد العمل لدى وزارة العمل فينعكس تلقائياً.'],
+        ['ماذا لو كان الأجر أقل من السجل السابق؟','يُؤكَّد فردياً مع ذكر السبب وإرفاق مستند مؤيد.'],
+        ['كم لدي من الوقت للرد على اعتراض عامل على أجره؟','30 يوماً، ثم 7 أيام للرد على الرقم النهائي إن عدّله العامل.'],
+        ['ماذا لو لم أرد على الاعتراض؟','يُعد عدم الرد قبولاً، ويُعتمد الأجر الوارد في الاعتراض.'],
+        ['ماذا أرى من حسابات العمال؟','حركات الإيداع التي نفذتها فقط، دون العوائد أو الإيداعات الشخصية للعامل.']])
+    },
+    {ch:'جهة العمل', k:'جهة العمل', title:'المكافأة السابقة والإيداع والصرف', body:
+      T.qa([
+        ['ما المطلوب بشأن مكافأة نهاية الخدمة السابقة؟','تحديد إجراء لكل عامل خلال يوليو 2027 مع مستند مؤيد: تحويل إلى حسابه البنكي، أو إيداع في نظام الادخار بفاتورة، أو تأجيل إلى انتهاء العقد.'],
+        ['كنا نسوّي المكافأة سنوياً، فكيف نتعامل؟','تُقرّ بالتسوية السنوية مع تاريخ آخر تسوية ومستندها، فيُطبَّق الإجراء على الفترة غير المسوّاة فقط.'],
+        ['هل يمكن تغيير القرار بعد تطبيق التأجيل تلقائياً؟','نعم، بتسجيل إجراء آخر مع المستند المؤيد.'],
+        ['هل أستطيع الإيداع لصالح عمالي؟','نعم، بفاتورة جماعية لا تقل عن 100 ر.ع للعامل، تُسدَّد كاملة، وبحد 36,000 ر.ع سنوياً لكل عامل.'],
+        ['ما دوري عند صرف مدخرات عامل؟','الإفادة خلال 10 أيام عمل بأي مستحقات لك عليه مع ما يثبتها، أو بعدم وجود مستحقات.']])+
+      T.nt('warn','الاشتراكات المتأخرة','تبقى الاشتراكات المتأخرة ومبالغها الإضافية مستحقة على جهة العمل حتى بعد صرف مدخرات العامل.')
+    }
+  ]
+};
+
+/* ============================ ١. العامل غير العماني ============================ */
+BOOKS.worker = {
+  label:'العامل غير العماني', tab:'العامل', icon:'fa-id-badge', c:'#2f4f9e', cs:'#e9eefa',
+  title:'دليل العامل غير العماني', sub:'الادخار الإلزامي: الحساب الشخصي، والاعتراض على الأجر المسجل، وتسوية مكافأة نهاية الخدمة السابقة، وصرف المدخرات.',
+  aud:'العامل غير العماني المسجل في نظام الادخار الإلزامي',
+  pages:()=>[
+    {k:'مقدمة', title:'نظرة عامة على الادخار الإلزامي', body:
+      T.p('يُسجَّل جميع العمال غير العمانيين في نظام الادخار الإلزامي تلقائياً استناداً إلى بيانات عقود العمل الواردة من وزارة العمل، ويُعد النظام البديل التنظيمي لمكافأة نهاية الخدمة وفق المادة (137) من قانون الحماية الاجتماعية.')+
+      T.kp([['9%','من كامل الأجر الأساسي شهرياً، دون سقف، على عاتق صاحب العمل'],['≥ 2%','الحد الأدنى السنوي لعائد الاستثمار'],['ر.ع','جميع المبالغ بالريال العماني']])+
+      T.h('مكونات الحساب')+
+      T.ul(['<b>الحساب الشخصي الموحد:</b> حساب واحد متعدد المصادر لكل مدخر.','<b>الاشتراكات الإلزامية:</b> بند مستقل بنسبة 9% في الفاتورة الشهرية على صاحب العمل.','<b>الرصيد الافتتاحي:</b> مكافأة نهاية الخدمة السابقة إذا اختارت جهة العمل إيداعها في النظام.','<b>إيداعات جهة العمل الاختيارية:</b> مبالغ قد تودعها جهة العمل لصالح العامل طوعاً، وتصبح ملكاً له بعد إضافتها إلى حسابه.','<b>عوائد الاستثمار:</b> تُحتسب شهرياً وتظهر مصدراً مستقلاً.'])+
+      T.nt('info','الإجازة بدون راتب','يستمر احتساب اشتراك العامل خلالها، ويتحمل صاحب العمل قيمته.')
+    },
+    {k:'الفصل 1', title:'الدخول إلى النظام', body:
+      T.p('يتحقق العامل من هويته عبر بوابة الهوية الرقمية <b>منصة ثقة</b>، ويحدد النظام دوره وصلاحياته ولوحة التحكم المناسبة له.')+
+      fig('w-dash','لوحة التحكم الخاصة بالمدخر')+
+      T.st(['يدخل العامل إلى البوابة عبر منصة ثقة.','يعرض النظام لوحة التحكم بحسب الدور، مع الرصيد وآخر الحركات والإشعارات.','يراجع العامل التنبيهات الظاهرة، مثل بريد إلكتروني غير متحقق منه، أو قرار من جهة العمل بانتظار رده.'])
+    },
+    {k:'الفصل 1', title:'بيانات التواصل والتحقق منها', body:
+      T.p('تُستمد بيانات البريد الإلكتروني ورقم الهاتف من عقد العمل عند إنشاء السجل، ويلتزم العامل بمراجعتهما وتحديثهما والتحقق منهما في البوابة الحالية.')+
+      T.ul(['تكون الحالة الافتراضية لكل منهما <b>غير متحقق</b>، ويظهر تنبيه عند غيابهما أو بقائهما في هذه الحالة.','كل تعديل يعيد الحقل المعدّل إلى حالة غير متحقق حتى إتمام التحقق منه مجدداً.','بعد التحقق لا تستبدل تحديثات عقد العمل اللاحقة القيمة المتحقق منها، ويُنبَّه العامل إلى أي اختلاف.','يصل العامل إشعار بكل تعديل، مع إتاحة الإبلاغ عن تعديل لم يقم به فيُجمَّد الحساب فوراً.'])+
+      T.nt('warn','قبل المغادرة','يُشترط أن يكون البريد الإلكتروني ورقم الهاتف متحققاً منهما لاستخدام مسار الدخول المحدود من خارج السلطنة.')+
+      T.nt('tip','رقم الهاتف لدى الأحوال المدنية','يُوصى العامل بتحديث رقم هاتفه لدى الأحوال المدنية لضمان وصول الإشعارات ورموز التحقق.')
+    },
+    {k:'الفصل 2', title:'الحساب الشخصي الموحد', body:
+      T.p('تعرض شاشة الحساب الرصيد الكلي وتفصيل مصادره وتاريخ التسجيل وآخر الحركات، مع بقاء تجربة الحساب موحدة للمستخدم.')+
+      fig('w-account','تفاصيل الحساب ومصادر الرصيد')+
+      T.nt('info','احتساب العائد','يُحتسب عائد كل شهر على الرصيد الافتتاحي لذلك الشهر، ويبدأ أثر أي حركة من الشهر التالي لها. وإلى حين اعتماد نسبة السنة يُستخدم الحد الأدنى السنوي 2%.')+
+      T.nt('rule','الخصوصية','لا تظهر لصاحب العمل العوائد الاستثمارية ولا الإيداعات الذاتية الخاصة بالعامل.')
+    },
+    {k:'الفصل 3', title:'مراجعة بيانات عقد العمل قبل الإطلاق', body:
+      T.p('تُعرض على العامل قبل الإطلاق بيانات عقد العمل الواردة من وزارة العمل، وأهمها <b>الأجر الأساسي وتاريخ تقاضيه</b>.')+
+      fig('w-pl','شاشة بيانات عقد العمل')+
+      T.st(['يؤكد العامل صحة الأجر الأساسي وتاريخ تقاضيه، فيُسجَّل تأكيده ويُبلَّغ صاحب العمل.','أو يطلب من جهة العمل مراجعتهما، بإدخال الأجر الصحيح وتاريخ تقاضيه مع مستند داعم.','يتابع العامل الرد من شاشة «طلباتي لجهة العمل».'])+
+      T.nt('tip','المدة','تتاح المراجعة والتصحيح حتى 01/07/2027.')
+    },
+    {k:'الفصل 4', title:'الاعتراض على الأجر المسجل', body:
+      T.p('يُشعَر العامل بشكل مستمر بالأجر المسجل في الصندوق وأي تعديل يطرأ عليه، ويجوز له الاعتراض عليه خلال <b>تسعين يوماً</b> من تاريخ تسجيله أو تعديله.')+
+      fig('w-obj','الأجر الأساسي المسجل والاعتراض عليه')+
+      T.st(['يحدد العامل <b>الأجر الأساسي الصحيح</b> و<b>تاريخ بدء تقاضيه</b>.','يرفق المستندات الداعمة، مثل عقد العمل أو كشف الراتب.','يرسل الاعتراض، فيُشعَر صاحب العمل لحظياً ببياناته.'])
+    },
+    {k:'الفصل 4', title:'مسار الاعتراض ومدده النظامية', body:
+      T.tl([['30 يوماً','ترد جهة العمل بالقبول أو الرفض، أو بتعديل الأجر الأساسي و/أو تاريخ بدء تقاضيه مع مستند مؤيد. وإن لم ترد يُعتمد الأجر الوارد في الاعتراض <b>حكماً</b>.'],['7 أيام','يؤكد العامل تعديل جهة العمل فيُعتمد، أو يغيّره <b>مرة أخيرة واحدة</b>. وإن لم يرد يُعتمد تعديل جهة العمل.'],['7 أيام','ترد جهة العمل على الرقم النهائي: إن قبلته أو لم ترد يُعتمد حكماً، وإن رفضته يُوجَّه العامل إلى مسار الشكوى العمالية.']])+
+      T.h('عند الرفض')+
+      T.p('يُشعَر العامل بمسار تقديم شكوى عمالية لدى وزارة العمل بتصنيف <b>شكاوى عقود العمل</b> ونوع الشكوى <b>عدم صحة الأجر الأساسي المسجل في العقد</b>. ويجوز له لاحقاً تحديث الطلب بنتيجة الشكوى أو حكم المحكمة، فيُحال إلى الصندوق لمراجعته.')+
+      T.h('حالات الطلب')+
+      T.ch([['تم تقديم الطلب'],['قيد الرد','p'],['مقبول من جهة العمل','s'],['مقبول حكماً','s'],['عدّلت جهة العمل الأجر أو التاريخ','p'],['مرفوض من جهة العمل','d'],['بانتظار نتيجة الشكوى العمالية','p'],['مغلق']])
+    },
+    {k:'الفصل 5', title:'تسوية مكافأة نهاية الخدمة السابقة', body:
+      T.p('تحدد جهة العمل خلال <b>يوليو 2027</b> الإجراء المتخذ بشأن مكافأة نهاية الخدمة عن مدة الخدمة السابقة، ويُشعَر العامل بالقرار ومستنده المؤيد.')+
+      fig('w-eos','إشعار تسوية مكافأة نهاية الخدمة السابقة')
+    },
+    {k:'الفصل 5', title:'خيارات التسوية ورد العامل', body:
+      T.p('يكون قرار جهة العمل أحد الإجراءات الثلاثة الآتية:')+
+      T.cd([['تحويل إلى الحساب البنكي','حُوِّل المبلغ إلى حساب العامل البنكي مباشرة، فلا يظهر في نظام الادخار.'],['إيداع المبلغ في نظام الادخار','تسدد جهة العمل المبلغ للصندوق، فيظهر في حساب العامل <b>رصيداً افتتاحياً</b> ويستحق العائد من الشهر التالي لإيداعه.'],['تأجيل الصرف','إلى حين انتهاء عقد العمل؛ ويُطبَّق تلقائياً عند عدم تحديد القرار.',1]])+
+      T.nt('rule','للتوثيق فقط','يؤكد العامل صحة القرار أو يفيد بعدم صحته، ويرد بصورة مستقلة على إقرار التسوية السنوية إن وُجد. ولا يترتب على رده أي تبعات.')
+    },
+    {k:'الفصل 6', title:'بيانات التحويل الدولي', body:
+      T.p('يُحوَّل مستحق العامل أساساً إلى حسابه البنكي المحلي، والتحويل إلى خارج السلطنة متاح لحالات استثنائية فقط.')+
+      fig('w-intl','بيانات التحويل الدولي')+
+      T.tb(['المجموعة','البيانات'],[['المستفيد','الاسم باللاتينية كما في الجواز، رقم الجواز، الجنسية، العنوان، الهاتف، البريد.'],['البنك والحساب','الدولة، البنك، SWIFT، رمز التوجيه عند الحاجة، رقم الحساب أو IBAN، العملة.']])+
+      T.nt('rule','الحساب باسم العامل','لا يُحوَّل إلى حساب شخص آخر، وكل تعديل يحتاج إلى تحقق.')
+    },
+    {k:'الفصل 7', title:'حالات استحقاق صرف المدخرات', body:
+      T.p('يستحق العامل صرف مدخراته عند تحقق أحد الشروط الآتية، ويكون الصرف لكامل الرصيد المستحق:')+
+      T.tb(['الشرط','التوضيح'],[['انتهاء علاقة العمل','حالة العقد في وزارة العمل <b>ملغي</b>، مع مغادرة السلطنة، أو البقاء فيها أكثر من 3 أشهر دون الارتباط بعقد عمل آخر.'],['مدة الاشتراك','سداد اشتراكات مدة لا تقل عن 180 شهراً.'],['العجز الدائم','ثبوت العجز الدائم للعامل.'],['الوفاة','تُصرف المدخرات للورثة الشرعيين.']])+
+      T.nt('rule','تأخر جهة العمل في السداد','لا يُنقص من مبلغ صرف مدخراتك أي اشتراك لم تسدده جهة العمل؛ فيُصرف لك كامل المستحق، ويتولى الصندوق تحصيل المتأخر من جهة العمل.')+
+      T.nt('info','سقوط الحق','يسقط الحق في المطالبة بانقضاء خمسة أعوام من تاريخ الاستحقاق.')
+    },
+    {k:'الفصل 7', title:'طلب صرف المدخرات', body:
+      T.p('عند انتهاء علاقة العمل (حالته في وزارة العمل <b>ملغي</b>) يقدّم العامل طلب الصرف بأحد مسارين:')+
+      fig('w-disb','شاشة طلب صرف المدخرات')+
+      T.cd([['المسار الأول: المغادرة','يقدّم الطلب قبل مغادرته بفترة مناسبة، فيُحفظ بحالة <b>مسودة</b> ولا يُعدَّل، ويبدأ تلقائياً عند الإلغاء.'],['المسار الثاني: البقاء','بتأشيرة أخرى، بعد مضي أكثر من 3 أشهر على الإلغاء، ودون الارتباط بعقد عمل آخر.']])
+    },
+    {k:'الفصل 7', title:'معالجة طلب الصرف وحالاته', body:
+      T.fl([['fa-file-signature','تقديم الطلب'],['fa-building','إفادة جهة العمل'],['fa-scale-balanced','التسوية الإلزامية'],['fa-user-check','الاعتماد'],['fa-money-bill-transfer','التحويل']])+
+      T.ul(['يُحال الطلب أولاً إلى جهة العمل لتفيد خلال 10 أيام عمل بأي مستحقات غير مسددة لها على العامل.','تكون تسوية الاستحقاقات والالتزامات القائمة <b>إلزامية</b> قبل الصرف.','يحتسب النظام مبلغ الصرف آلياً، ولا يُدخله العامل ولا يعدّله.'])+
+      T.nt('warn','إقرار معامل تحويل العملة','لا يُقبل الطلب إلا بإقرار العامل بأن معامل التحويل خاضع للقيمة السائدة وقت الصرف الفعلي، وأن الرسوم تُحدد عند التنفيذ. ويتحمل المدخر رسوم التحويل وفروق سعر الصرف.')
+    },
+    {k:'الفصل 7', title:'حالات طلب الصرف', body:
+      T.p('يتابع العامل حالة طلبه من شاشة طلب صرف المدخرات، وتعني كل حالة ما يأتي:')+
+      T.tb(['الحالة','المعنى'],[['مسودة','قُدِّم الطلب قبل المغادرة، ويبدأ تلقائياً عند إلغاء العقد.'],['بانتظار معالجة الطلب','الطلب لدى الصندوق للمراجعة.'],['بانتظار رد جهة العمل على المستحقات','أُحيل الطلب إلى جهة العمل لتفيد بأي مبالغ لها عليك، خلال 10 أيام عمل.'],['معتمد','اعتُمد مبلغ الصرف.'],['قيد التحويل','يجري تحويل المبلغ إلى حسابك البنكي.'],['حوالة مرتجعة','أعاد البنك الحوالة، ويلزم تصحيح بيانات التحويل.'],['بانتظار تصحيح بيانات التحويل','يُنتظر منك تصحيح البيانات والتحقق منها.'],['تم الصرف','وصل المبلغ إلى حسابك.']])+
+      T.nt('info','الحوالة المرتجعة','تُعاد المحاولة بعد تصحيح البيانات والتحقق منها دون حد أقصى، ويُرسل تذكير كل ثلاثة أشهر حتى استكمال التصحيح.')
+    },
+    {k:'الفصل 8', title:'الدخول من خارج السلطنة', body:
+      T.p('إذا لم تكن الهوية الرقمية متاحة بعد المغادرة، يتوفر للعامل <b>مسار دخول محدود</b> لا يعتمد على صلاحية بطاقة الإقامة.')+
+      fig('w-ext','مسار الدخول المحدود من الخارج')+
+      T.st(['يُدخل العامل الرقم المدني (رقم المقيم) ورقم الهاتف والبريد الإلكتروني.','تُرسل كلمة مرور عشوائية أحادية الاستخدام إلى البريد المسجل، صالحة لمدة <b>5 دقائق</b>.','تقتصر الجلسة على عرض الرصيد، وتحديث بيانات التحويل، وتقديم طلب الصرف ومتابعته، ورفع المستندات.'])
+    },
+    {k:'الفصل 9', title:'توكيل شخص عنك', body:
+      T.p('يجوز للعامل أن يوكّل شخصاً يتصرف في حسابه ضمن الصلاحيات والمدة التي يحددها، وهو أمر مفيد خاصةً بعد مغادرة السلطنة.')+
+      fig('o-del','إدارة الوكلاء')+
+      T.st(['يُدخل العامل الرقم المدني للوكيل ويؤكد اسمه.','يختار الصلاحيات (الاطلاع، سداد الالتزامات، طلب الصرف) والمدة.','يرفق الوكالة الرسمية الموثقة، ويصبح التوكيل نافذاً بعد قبول الوكيل.'])+
+      T.nt('info','من خارج السلطنة','إذا تعذر الدخول الرقمي، يُسجَّل التوكيل لدى الصندوق بوكالة موثقة من السفارة أو القنصلية العمانية.')
+    },
+    {k:'الفصل 10', title:'الطلبات والشكاوى', body:
+      T.p('يقدّم المدخر الشكوى أو الاستفسار عن حسابه من داخل النظام في خطوة واحدة: اختيار الموضوع، وكتابة الشكوى، وإرفاق مستند عند الحاجة، ويصدر لكل شكوى رقم يمكن المتابعة به.')+
+      fig('w-crm','الطلبات والشكاوى')+
+      T.ul(['يحدد التصنيف الجهة المختصة ومدة الرد.','يجوز تبادل الردود أكثر من مرة قبل الإغلاق.','لا تُغلق الشكوى إلا بقرار مسبب، ويجوز إعادة فتحها خلال مدة محددة.'])
+    },
+    {k:'ختام', title:'أسئلة شائعة', body:
+      T.qa([['هل يلزم العامل التسجيل في النظام؟','لا. يُسجَّل جميع العمال غير العمانيين تلقائياً، بمن فيهم من بلغ سن الستين أو تجاوزها.'],['هل يُخصم الاشتراك من أجر العامل؟','لا. نسبة 9% من كامل الأجر الأساسي على عاتق صاحب العمل.'],['هل يجوز صرف جزء من الرصيد؟','لا. لا يوجد صرف جزئي؛ والصرف دفعة واحدة أو على أقساط هو طريقة سداد للمبلغ المستحق كاملاً.'],['ماذا يحدث إذا لم تحدد جهة العمل قرار تسوية المكافأة؟','يُسجَّل تلقائياً «تم تأجيل الصرف إلى حين انتهاء عقد العمل مع العامل»، ويُشعَر العامل به.'],['ماذا لو تأخرت جهة العمل في سداد الاشتراكات؟','لا يتأثر رصيدك ولا عائدك ولا مبلغ صرف مدخراتك؛ ويتولى الصندوق تحصيل المتأخر من جهة العمل.']])
+    }
+  ]
+};
+
+/* ============================ ٢. المدخر الاختياري ============================ */
+BOOKS.optional = {
+  label:'المدخر الاختياري', icon:'fa-hand-holding-dollar', c:'#1f7a46', cs:'#e6f4ec',
+  title:'دليل المدخر الاختياري', sub:'الادخار الاختياري: التسجيل، والإيداع، وفائض الاشتراكات، وسداد الالتزامات المالية، والصرف، والخروج.',
+  aud:'المدخر الفردي العماني، وغير العماني المؤهل، من الفئات المشمولة بالادخار الاختياري',
+  pages:()=>[
+    {k:'مقدمة', title:'نظرة عامة على الادخار الاختياري', body:
+      T.p('الادخار الاختياري منظومة طوعية متاحة لمن بلغ عمره خمس عشرة سنة فأكثر من الفئات الآتية، ويجوز لمجلس الإدارة إضافة فئات أخرى:')+
+      T.ul(['العمانيون المؤمن عليهم في فروع التأمين الاجتماعي.','العمانيون من غير المؤمن عليهم في فروع التأمين الاجتماعي.','العمال غير العمانيين، لما يدخرونه زيادة على الادخار الإلزامي.','جهة العمل التي ترغب في الإيداع لصالح العاملين لديها.'])+
+      T.kp([['15+','سنة في تاريخ تقديم طلب التسجيل'],['100','ر.ع حد أدنى لكل إيداع'],['36,000','ر.ع حد سنوي لكل مصدر إيداع'],['≥ 2%','حد أدنى سنوي للعائد']])+
+      T.h('الحساب الشخصي الموحد')+
+      T.p('لكل مدخر حساب واحد متعدد المصادر بالريال العماني، يجمع الإيداعات الاختيارية والعوائد وفائض الاشتراكات المحوَّل والإيداعات المباشرة الأخرى، ويظهر كل مصدر منها بصورة مستقلة.')+
+      T.nt('info','تنفيذ الإيداعات','الإيداع الاختياري حركة مباشرة لا تحتاج إلى طلب، ويُدفع مبلغه مرة واحدة عبر بوابة الدفع الإلكتروني أو بإحدى طرق الدفع المعتمدة في الصندوق.')
+    },
+    {k:'الفصل 1', title:'التسجيل في الادخار الاختياري', body:
+      fig('o-reg','اختيار الفئة المناسبة للتسجيل')+
+      T.st(['يدخل المدخر ويتحقق من هويته عبر منصة ثقة.','يتحقق النظام من أن عمره 15 سنة فأكثر ومن استيفائه شروط الفئة.','عند عدم توافر بياناته لدى الصندوق، يُستعلم آلياً من الأحوال المدنية بالرقم المدني وتاريخ انتهاء البطاقة.','يُنشأ الحساب الشخصي، وتصدر <b>فاتورة إيداع أولي</b> لا تقل عن 100 ر.ع.','يكتمل التسجيل بعد سداد الفاتورة عبر منافذ الدفع المعمول بها.'])
+    },
+    {k:'الفصل 2', title:'الإيداع الاختياري', body:
+      fig('o-dep','إنشاء فاتورة الادخار الاختياري الفردية')+
+      T.tb(['القاعدة','التفصيل'],[['الحد الأدنى','100 ر.ع لكل إيداع.'],['طريقة الدفع','دفعة واحدة بكامل المبلغ، عبر بوابة الدفع الإلكتروني أو بإحدى طرق الدفع المعتمدة في الصندوق.'],['الإلغاء','للفاتورة غير المدفوعة التي لا توجد عليها محاولة دفع جارية.'],['الحد السنوي','36,000 ر.ع سنوياً لكل مصدر إيداع على حدة؛ فما تودعه جهة العمل لصالحك له حد مستقل عن إيداعاتك.']])+
+      T.ch([['تم إنشاء الفاتورة'],['بانتظار السداد','p'],['مسددة','s'],['تم التخصيص','s'],['ملغاة','d']])
+    },
+    {k:'الفصل 3', title:'فائض الاشتراكات والإيداعات المباشرة', body:
+      T.p('إذا زادت اشتراكات العامل العماني على الحد المقرر لاشتراكات فرع كبار السن والعجز والوفاة، كما في حالة تعدد عقود العمل، يُحوَّل الفائض شهرياً إلى حسابه في نظام الادخار، ويظهر مصدراً مستقلاً في الحساب.')+
+      T.tl([['يناير – فبراير','يجوز طلب صرف فائض اشتراكات <b>العام السابق</b> فقط، بطلب واحد، دون احتساب عائد عليه.'],['بعد نهاية فبراير','يبقى الفائض ضمن وعائه المستقل، ولا يُصرف منفرداً، ويُصرف مع كامل الرصيد عند تحقق أحد شروط الصرف مع عائده.']])+
+      T.nt('info','حدود الطلب','يُصرف الفائض في حدود المبلغ المتاح لك عن العام السابق، ولا يُقبل إلا طلب واحد لكل عام.')+
+      T.h('إيداعات مباشرة أخرى')+
+      T.ul(['صافي الاشتراكات عند فقد الجنسية أو سحبها أو إسقاطها.','نصيب العامل من البرنامج التكميلي عند إلغائه.'])
+    },
+    {k:'الفصل 4', title:'سداد الالتزامات المالية من المدخرات', body:
+      fig('o-obl','سداد الالتزامات المالية')+
+      T.st(['يعرض النظام الالتزامات المستحقة بتاريخ الاستحقاق والمبلغ والحالة.','يختار المدخر التزاماً أو أكثر، ويمنع النظام التأكيد إذا تجاوز المجموع الرصيد المتاح.','يُخصم المبلغ من الرصيد الاختياري أولاً، ثم من الرصيد الإلزامي إن وُجد لتغطية المتبقي.'])+
+      T.nt('rule','عند السداد بنفسك','السداد عملية فورية، ولا يُسدَّد أي التزام إلا كاملاً؛ فإن لم يكفِ مجموع الرصيدين بقي دون سداد.')
+    },
+    {k:'الفصل 4', title:'خصم الالتزامات المتأخرة', body:
+      T.p('إذا تأخرت في سداد التزامات مستحقة عليك للصندوق مدة من الزمن، فقد يُخصم من رصيدك ما يغطيها، ويجوز في هذه الحالة خصم جزء من الالتزام بقدر الرصيد المتاح، ويُشعرك النظام بكل خصم.')+
+      fig('o-tx','سجل المعاملات')+
+      T.nt('info','بيان الخصم','«تم خصم مبلغ (المبلغ) من رصيدك بتاريخ (التاريخ) مقابل (الالتزام)»، مع الرصيد قبل الخصم وبعده ورقم العملية.')+
+      T.p('ويميّز سجل المعاملات بين السداد بطلبك وخصم الالتزامات المتأخرة.')
+    },
+    {k:'الفصل 5', title:'شروط صرف المدخرات', body:
+      T.p('لا تُصرف المدخرات إلا عند اكتمال أحد شروط الصرف المنصوص عليها، ويكون الصرف عندها لكامل الرصيد المستحق.')+
+      T.tb(['الشرط','من يخصه'],[['انتهاء علاقة العمل ومغادرة السلطنة، أو البقاء فيها أكثر من 3 أشهر دون الارتباط بعقد عمل آخر.','غير العماني'],['انتهاء خدمة المدخر العماني واستحقاقه معاشاً، فيما عدا معاش العجز المهني الجزئي الدائم، أو استحقاقه مكافأة فقد معاش.','العماني'],['سداد اشتراكات أو إيداعات شهرية مدة لا تقل عن 180 شهراً.','الجميع'],['وفاة المدخر، وتُصرف المدخرات للورثة الشرعيين.','الجميع'],['العجز الدائم.','الجميع']])+
+      T.ul(['لا يعرض النظام إلا الشروط المنطبقة على حالة المدخر، ويوضح سبب عدم الأهلية.','الصرف دفعة واحدة أو على أقساط هو طريقة سداد للمبلغ المستحق كاملاً، ويستمر العائد على الرصيد المتبقي.','سداد الالتزامات المالية مسار مستقل ولا يُعد صرفاً للمدخرات.'])
+    },
+    {k:'الفصل 5', title:'تقديم طلب صرف المدخرات', body:
+      fig('w-disb','طلب صرف المدخرات')+
+      T.st(['يختار المدخر سبب الصرف من الأسباب المنطبقة على حالته.','يختار طريقة الصرف: دفعة واحدة أو أقساط متساوية.','يختار الحساب البنكي من الحسابات النشطة المستعلمة إلكترونياً من <b>ملاءة</b>.','يتابع حالة الطلب حتى الصرف.'])+
+      T.nt('warn','لا يُدخَل أي حساب بنكي يدوياً','إذا لم يكن للمدخر حساب نشط وجب إنشاؤه أولاً لدى البنك فيظهر في النظام.')
+    },
+    {k:'الفصل 6', title:'الخروج من الادخار الاختياري', body:
+      fig('o-exit','الخروج من الادخار الاختياري')+
+      T.st(['يعرض النظام رصيد المدخر الحالي (إجمالي الإيداعات + العوائد الموزعة).','يقدّم المدخر إقراراً صريحاً بأن الخروج يوقف الإيداعات الاختيارية الجديدة.','يُحفظ سجل الخروج وتاريخه ومرجعه في سجل المعاملات.'])+
+      T.nt('info','بعد الخروج','لا تنفذ شاشة الخروج التحويل البنكي مباشرة، وإنما تنشئ تذكيراً بتقديم طلب الصرف من شاشة طلب صرف المدخرات. ويجوز إعادة الاشتراك لاحقاً وفق الضوابط.')
+    },
+    {k:'الفصل 7', title:'توكيل الأشخاص', body:
+      T.p('يجوز للمدخر أن يُدخل بيانات شخص آخر ليكون وكيلاً عنه، فيتصرف في حسابه ضمن الصلاحيات والمدة التي يحددها.')+
+      fig('o-del','إدارة الوكلاء')+
+      T.st(['يُدخل الموكِّل الرقم المدني للوكيل ويؤكد اسمه.','يختار الصلاحيات (الاطلاع، الإيداع، سداد الالتزامات، طلب الصرف) والمدة.','يرفق الوكالة الرسمية الموثقة، ويصبح التوكيل نافذاً بعد قبول الوكيل.'])+
+      T.nt('tip','الإلغاء','يستطيع الموكِّل إلغاء التوكيل في أي وقت وبشكل فوري.')
+    },
+    {k:'الفصل 8', title:'صرف مدخرات المدخر المتوفى لورثته', body:
+      T.p('إذا توفي المدخر تؤول مدخراته إلى ورثته الشرعيين، ولا تُصرف إلا بموجب إعلام وراثة شرعي. ويستطيع أحد الورثة، أو أي شخص لديه صلاحية دخول، تقديم الطلب <b>عن الغير</b> بالبيانات الآتية:')+
+      T.tb(['البيان','الإلزام'],[['الرقم المدني للمتوفى وتاريخ انتهاء بطاقته','إلزامي'],['إعلام الوراثة الشرعي','إلزامي'],['شهادة الوفاة','اختياري'],['صلة القرابة بالمتوفى','إلزامي'],['جدول الورثة (الاسم، الرقم المدني، تاريخ الميلاد، صلة القرابة، النسبة)','إلزامي']])+
+      T.nt('rule','القاعدة الحاكمة','يُحوَّل مبلغ المدخرات إلى المحكمة المختصة، وتتولى المحكمة توزيعه على الورثة.')+
+      T.nt('info','عند تعذر التقديم','تفيد الرسالة بتعذر التقديم إذا لم تُحدَّث حالة الوفاة لدى الأحوال المدنية.')
+    },
+    {k:'ختام', title:'أسئلة شائعة', body:
+      T.qa([['هل يجوز لجهة العمل الإيداع لصالح المدخر؟','نعم، ولها حد سنوي مستقل عن حد المدخر لكل عامل على حدة.'],['هل يجوز صرف جزء من الرصيد؟','لا. والاستثناء صرف فائض اشتراكات العام السابق خلال يناير وفبراير.'],['متى تُعلن نسبة العائد؟','قبل انتهاء الربع الأول من العام اللاحق (قبل 31 مارس).'],['هل يستحق إيداع ديسمبر عائداً عن السنة نفسها؟','لا. يبدأ أثر أي إيداع من الشهر التالي له.'],['هل توجد رسوم على الإيداع؟','لا تفرض منافذ الدفع والتحصيل المعمول بها رسوماً على المبالغ المودعة في الإصدار الأول.']])
+    }
+  ]
+};
+
+/* ============================ ٣. جهة العمل ============================ */
+BOOKS.employer = {
+  label:'جهة العمل', icon:'fa-building', c:'#93701a', cs:'#f8f0db',
+  title:'دليل جهة العمل', sub:'الاشتراكات الإلزامية، ومراجعة بيانات العمال، والرد على الاعتراضات، وتسوية مكافأة نهاية الخدمة السابقة، والإيداع الجماعي.',
+  aud:'المفوض من جهة العمل',
+  pages:()=>[
+    {k:'مقدمة', title:'مسؤوليات جهة العمل', body:
+      T.kp([['9%','من كامل الأجر الأساسي لكل عامل غير عماني، دون سقف'],['30 يوماً','للرد على الاعتراض على الأجر'],['10 أيام عمل','للإفادة بالمستحقات قبل الصرف'],['يوليو 2027','قرار تسوية المكافأة السابقة']])+
+      T.ul(['<b>التسجيل:</b> تسجّل جهة العمل عقد العامل لدى وزارة العمل خلال 30 يوماً من تاريخ التحاقه، فيُسجَّل العامل في نظام الادخار تلقائياً من بيانات العقد. ويحق للصندوق التسجيل بأثر رجعي من تاريخ الالتحاق عند التأخر.','<b>الاستثناء:</b> تُستثنى آلياً عقود شركاء أو ملاك المنشأة في السجل التجاري نفسه.','<b>من بلغ الستين:</b> يُسجَّل في فرع الادخار وحده ويُحتسب اشتراكه.','<b>الخصوصية:</b> تعرض واجهات جهة العمل حركات الإيداع التي نفذتها فقط، دون العوائد أو الإيداعات الذاتية للعامل.'])+
+      T.nt('info','الإيداع الجماعي','يجوز لجهة العمل الإيداع الاختياري لصالح عامل أو أكثر، ويصبح المبلغ ملكاً للعامل بعد إضافته إلى حسابه.')
+    },
+    {k:'الفصل 1', title:'لوحة التحكم', body:
+      T.p('تُبنى لوحة التحكم بحسب الدور، مع مؤشرات وعمليات سريعة مناسبة لجهة العمل: العمال المسجلون، والفواتير، والاعتراضات على الأجر، وتسويات مكافأة نهاية الخدمة.')+
+      fig('e-dash','لوحة التحكم الخاصة بجهة العمل')+
+      T.st(['يدخل المفوض عبر منصة ثقة، فيحدد النظام دوره وصلاحياته.','يراجع المؤشرات والإشعارات، مثل اعتراض جديد ومدة الرد المتبقية.','ينتقل إلى الخدمة المطلوبة من العمليات السريعة أو القائمة الرئيسية.'])
+    },
+    {k:'الفصل 2', title:'مراجعة بيانات العمال قبل الإطلاق', body:
+      T.p('تراجع جهة العمل بيانات كل عامل غير عماني كما وردت من وزارة العمل، وتحديداً <b>الأجر الأساسي وتاريخ تقاضيه</b>، حتى 01/07/2027.')+
+      fig('e-pl','بيانات العمال وتأكيدها')+
+      T.cd([['التأكيد','فردياً أو لعدة عمال؛ والأجر المنخفض عن السجل السابق يُؤكَّد فردياً مع السبب ومستند مؤيد.'],['التصحيح','مباشرة في نظام الصندوق مع السبب ومستند مؤيد، أو بتعديل عقد العمل لدى وزارة العمل فينعكس تلقائياً.']])+
+      T.p('ويُشعَر العامل بأي تصحيح ليراجعه ويؤكده.')
+    },
+    {k:'الفصل 2', title:'طلبات المراجعة من العمال', body:
+      fig('e-plreq','طلبات المراجعة الواردة من العمال')+
+      T.tb(['رد جهة العمل','الأثر'],[['قبول ما طلبه العامل','تختار جهة العمل طريقة تحديث البيانات: مباشرة في الصندوق مع مستند مؤيد، أو بتعديل عقد العمل لدى وزارة العمل.'],['اقتراح أجر أو تاريخ آخر','يُرسل إلى العامل ليوافق عليه أو لا يوافق، ولا تُحدَّث بياناته قبل موافقته.'],['رفض الطلب','مع ذكر السبب وإرفاق مستند مؤيد.']])
+    },
+    {k:'الفصل 3', title:'العمال المسجلون', body:
+      T.p('تعرض واجهات جهة العمل بيانات العمال المسجلين وتفاصيل حساب العامل ضمن حدود الخصوصية.')+
+      fig('e-workers','قائمة العمال المسجلين')+
+      T.ul(['تشمل الفاتورة الشهرية العمال غير العمانيين في حالة نشاط مع جهة العمل فقط.','يتوقف التحصيل الإلزامي تلقائياً للحالات غير النشطة، مثل تارك العمل أو المحبوس، ابتداءً من تاريخ تغيير حالة العامل في نظام وزارة العمل، ويُحتسب اشتراك ذلك الشهر بالتناسب مع أيام عمله حتى ذلك التاريخ.','يُعتمد تاريخ استلام أو بدء العمل الوارد من وزارة العمل بداية لعلاقة العمل الخاضعة للنظام.'])
+    },
+    {k:'الفصل 4', title:'الفاتورة الشهرية للاشتراكات الإلزامية', body:
+      T.p('تصدر على جهة العمل فاتورة شهرية واحدة تشمل جميع بنود الاشتراكات، ومنها بند الادخار الإلزامي لكل عامل غير عماني.')+
+      T.tb(['القاعدة','التفصيل'],[['بند الادخار','9% من كامل الأجر الأساسي لكل عامل غير عماني، دون سقف للأجر.'],['الشهر الجزئي','يُحتسب الاشتراك بعدد أيام الاشتراك الفعلية عند الالتحاق أو الترك خلال الشهر.'],['السداد الجزئي','مسموح، وتظل الفاتورة «مسددة جزئياً» حتى اكتمالها، ويُسوّى بند الادخار أولاً.'],['السداد الزائد','يُسجَّل الفائض رصيداً دائناً ويُخصم تلقائياً من الفاتورة التالية.'],['التأخر','مبلغ إضافي 8% سنوياً على أصل المبلغ المتأخر فقط، من تاريخ الاستحقاق حتى السداد، ولا يُحتسب مبلغ إضافي على المبلغ الإضافي.'],['الأجر غير الحقيقي','السداد على أجر أساسي أقل من الأجر الحقيقي يُعد سداداً ناقصاً، ويُحتسب المبلغ الإضافي على الفرق.'],['التغييرات بعد الصدور','لا تُعدَّل الفاتورة بعد صدورها؛ وتظهر فروق التغييرات بأثر رجعي في الفاتورة التالية.']])
+    },
+    {k:'الفصل 5', title:'الرد على الاعتراض على الأجر', body:
+      T.p('تعرض واجهات جهة العمل إشعار الاعتراض ومدة الرد المتبقية وبيانات الأجر المقترح من العامل وتاريخ بدء تقاضيه والمرفقات.')+
+      fig('e-obj','الاعتراضات الواردة على الأجر')+
+      T.tl([['30 يوماً','قبول الاعتراض، أو رفضه، أو تعديل الأجر و/أو تاريخ بدء تقاضيه مع مستند مؤيد. وعدم الرد يُعد قبولاً.'],['7 أيام','للعامل لتأكيد التعديل أو تغييره مرة أخيرة.'],['7 أيام','لجهة العمل للرد على الرقم النهائي؛ وعدم الرد يُعد قبولاً.']])
+    },
+    {k:'الفصل 6', title:'تسوية مكافأة نهاية الخدمة السابقة', body:
+      T.p('خلال <b>يوليو 2027</b> تحدد جهة العمل لكل عامل غير عماني على حدة الإجراء المتخذ بشأن مكافأة نهاية الخدمة عن مدة الخدمة السابقة، مع <b>مستند مؤيد إلزامي</b>.')+
+      fig('e-eos','قائمة العمال ومبلغ التسوية التقديري')+
+      T.cd([['تم تحويل المبلغ إلى الحساب البنكي للعامل','لا تُنشأ فاتورة.'],['تم تأجيل الصرف إلى حين انتهاء عقد العمل','الإجراء الافتراضي عند عدم تحديد القرار.',1]])+
+      T.p('أما <b>تم إيداع المبلغ في حساب العامل في نظام الادخار</b> فتُنشأ له فاتورة، ويُسجَّل المبلغ بعد السداد رصيداً افتتاحياً.')
+    },
+    {k:'الفصل 6', title:'تحديد الإجراء والتسوية السنوية', body:
+      `<div class="side"><div>`+
+      T.st(['يستعلم المفوض عن مبلغ التسوية التقديري لعامل أو لجميع العمال.','يختار أحد الإجراءات الثلاثة.','إذا كانت الجهة تسوّي المكافأة سنوياً، يحدد مربع <b>التسوية السنوية</b> ويُدخل تاريخ آخر تسوية ويرفق ما يثبتها.','يرفق المستند المؤيد ويحفظ، فيُشعَر العامل.'])+
+      `</div>${fig('e-eos-modal','تحديد الإجراء')}</div>`+
+      T.nt('rule','أثر إقرار التسوية السنوية','يُطبَّق الإجراء المختار على <b>الفترة غير المسوّاة فقط</b> حتى تاريخ تطبيق النظام. ولا يتاح خيار التسوية السنوية للفترة التي تلي تاريخ تطبيق النظام.')+
+      T.nt('info','عدة عمال','يجوز تنفيذ الإيداع عبر ملف يتضمن الرقم المدني والمبلغ المعتمد لكل عامل.')
+    },
+    {k:'الفصل 7', title:'الإيداع الاختياري الجماعي', body:
+      fig('e-dep','إيداع مبالغ في نظام الادخار لصالح العمال')+
+      T.st(['يحدد المفوض العمال وطريقة التوزيع: مبلغ ثابت لكل عامل، أو مبلغ إجمالي يُقسَّم بالتساوي، أو نسبة من الأجر الأساسي، أو مبلغ لكل عامل على حدة؛ بحد أدنى 100 ر.ع للعامل.','تُنشأ فاتورة جماعية بالعمال ومبالغهم، وبعد سدادها كاملةً تُخصص المبالغ في حساباتهم.'])+
+      T.nt('rule','لا سداد جزئياً','لا تقبل الفاتورة الجماعية السداد الجزئي. والحد السنوي لما تودعه جهة العمل لكل عامل 36,000 ر.ع، مستقلاً عما يودعه العامل لنفسه.')
+    },
+    {k:'الفصل 8', title:'الإفادة بالمستحقات قبل صرف مدخرات غير العماني', body:
+      T.p('عند انتقال طلب صرف العامل غير العماني إلى المعالجة، يُحال الطلب أولاً إلى جهة العمل لتفيد بأي مستحقات غير مسددة لها على العامل، وتصبح حالة الطلب <b>بانتظار رد جهة العمل على المستحقات</b>.')+
+      T.fl([['fa-inbox','إحالة الطلب'],['fa-file-circle-check','الإفادة مع الإثبات'],['fa-user-tie','قرار الموظف المسبب'],['fa-calculator','صافي مبلغ الصرف']])+
+      T.ul(['لجهة العمل مهلة <b>10 أيام عمل</b> للرد، وهي مدة قابلة للتهيئة.','يجوز لجهة العمل أن تفيد بعدم وجود مستحقات.','إذا انقضت المهلة دون رد، يكمل الموظف المختص معالجة الطلب بالمعلومات المتاحة.','يقرر الموظف المختص مبلغ التسوية بقرار مسبب.'])+
+      T.nt('warn','الاشتراكات المتأخرة بعد صرف مدخرات العامل','إذا صُرفت مدخرات العامل قبل أن تسدد جهة العمل اشتراكاته المتأخرة، تبقى هذه الاشتراكات والمبالغ الإضافية عليها مستحقة على جهة العمل حتى سدادها.')
+    },
+    {k:'ختام', title:'أسئلة شائعة', body:
+      T.qa([['هل يُخصم اشتراك الادخار من أجر العامل؟','لا. نسبة 9% من كامل الأجر الأساسي على عاتق صاحب العمل.'],['هل يستمر الاشتراك في الإجازة بدون راتب؟','نعم، ويتحمل صاحب العمل قيمته.'],['هل تُعدَّل الفاتورة الشهرية بعد صدورها؟','لا. يُحلَّل أثر التغييرات ويظهر في الفاتورة التالية.'],['هل يجوز تغيير قرار تسوية المكافأة بعد تطبيق الإجراء الافتراضي؟','نعم، يجوز لجهة العمل لاحقاً تسجيل إجراء آخر مع المستند المؤيد.'],['هل يجوز إلغاء الفاتورة الاختيارية الجماعية؟','نعم، إذا كانت غير مدفوعة ولا توجد عليها محاولة دفع جارية.']])
+    }
+  ]
+};
+
+/* ============================ ٤. موظف دائرة النظم التكميلية والادخار ============================ */
+BOOKS.ops = {
+  label:'موظف دائرة النظم التكميلية والادخار', tab:'النظم التكميلية والادخار', icon:'fa-user-tie', c:'#0a5c36', cs:'#e3f1e9',
+  title:'دليل موظف دائرة النظم التكميلية والادخار', sub:'معالجة طلبات الصرف واعتمادها، وتسوية الاستحقاقات والالتزامات، والتحويلات الدولية، والتوكيلات، والشكاوى، والتقارير.',
+  aud:'موظف دائرة النظم التكميلية والادخار',
+  pages:()=>[
+    {k:'مقدمة', title:'مهام الدائرة', body:
+      T.p('يتولى موظف دائرة النظم التكميلية والادخار معالجة طلبات الصرف واعتمادها، والتحقق من التسوية الإلزامية لغير العماني، واتخاذ قرار تقديري مسبب بشأن تسوية استحقاقات والتزامات العماني، والتدقيق والمتابعة والتقارير.')+
+      T.cd([['طلبات الصرف','المراجعة والاعتماد أو الرد، وقرار التسوية.'],['مدخرات المتوفى','التحقق من الوفاة والإعلام الشرعي، والتحويل إلى المحكمة المختصة.'],['التحويلات الدولية','الحوالات المرتجعة وإعادة التحويل.'],['التوكيلات','الاطلاع والتسجيل الاستثنائي والتعليق.'],['الشكاوى','المعالجة والردود والإغلاق المسبب.'],['التقارير','لوحات المتابعة ومؤشرات الإنجاز.']])+
+      T.nt('rule','قاعدة الحسابات البنكية','لا يُدخَل أي حساب بنكي يدوياً عند الصرف إطلاقاً؛ تُستعلم الحسابات النشطة إلكترونياً من ملاءة.')
+    },
+    {k:'الفصل 1', title:'مسار معالجة طلبات الصرف', body:
+      T.fl([['fa-list','الاستلام'],['fa-robot','التحقق الآلي'],['fa-scale-balanced','قرار التسوية'],['fa-magnifying-glass','مراجعة التفاصيل'],['fa-pen','المبررات'],['fa-gavel','القرار']])+
+      fig('s-disb','قائمة طلبات الصرف')+
+      T.ul(['البحث والتصفية بالرقم المدني وسبب الصرف والحالة والفترة الزمنية.','يُجري النظام التحقق آلياً بحسب سبب الصرف: حالة العامل في وزارة العمل، والاستحقاقات والالتزامات، والعجز الكلي، ومدة السداد إن انطبقت.'])
+    },
+    {k:'الفصل 1', title:'تفاصيل الطلب وقرار التسوية', body:
+      fig('s-req','تفاصيل طلب الصرف')+
+      T.tb(['الفئة','قرار التسوية'],[['غير العماني','إلزامية قبل صرف المدخرات الإلزامية عند الخروج من التغطية التأمينية، بعد إفادة جهة العمل بمستحقاتها خلال 10 أيام عمل.'],['العماني','قرار تقديري مسبب: التسوية من المدخرات، أو التسوية بطريقة أخرى مع مرجعها، أو إيقاف الطلب لحين الاستكمال.']])+
+      T.ul(['مراجعة المبالغ (ذاتي + صاحب عمل + عوائد) ونتيجة التسوية وصافي مبلغ الصرف وبيانات الحساب البنكي.','يُدخل الموظف مبررات القرار التي تظهر للمدخر في إشعار النتيجة.','القرار: اعتماد الصرف، أو رفض الطلب، أو طلب وثائق إضافية.'])
+    },
+    {k:'الفصل 1', title:'حالات طلب الصرف', body:
+      T.ch([['مسودة'],['بانتظار معالجة الطلب','p'],['قيد المراجعة','p'],['بانتظار رد جهة العمل على المستحقات','p'],['موقوف بانتظار التسوية','d'],['بانتظار مستندات إضافية','p'],['موقوف لحين إنشاء حساب بنكي','d'],['معتمد','s'],['مرفوض','d'],['قيد التحويل'],['حوالة مرتجعة','d'],['بانتظار تصحيح بيانات التحويل','p'],['بانتظار التحقق من بيانات التحويل','p'],['جاهز لإعادة التحويل'],['تم الصرف','s']])+
+      T.tb(['الحالة','متى تُستخدم'],[['مسودة','طلب العامل غير العماني المقدَّم قبل المغادرة، ولا يُعدَّل؛ ويتحول آلياً عند تأكد تغيّر حالته في وزارة العمل إلى ملغي.'],['بانتظار رد جهة العمل على المستحقات','خلال مهلة رد جهة العمل على مستحقاتها.'],['موقوف بانتظار التسوية','عند تعذر جلب الاستحقاقات أو الالتزامات أو عدم اكتمال التسوية الإلزامية؛ ولا يُدفع الطلب إلى النظام المالي.'],['حوالة مرتجعة','عند إعادة البنك الحوالة، ولا يُعد الطلب مكتملاً حتى وصول المبلغ إلى المدخر.']])
+    },
+    {k:'الفصل 1', title:'حالات صرف خاصة', body:
+      T.h('اشتراكات لم تسددها جهة العمل')+
+      T.ul(['لا يُنقص من مبلغ صرف العامل غير العماني أي اشتراك لم تسدده جهة العمل؛ فيُصرف له كامل المستحق.','يُموَّل الجزء غير المحصَّل من احتياطي الحساب المالي الثاني، ويبقى المتأخر وما يترتب عليه من مبالغ إضافية ديناً على جهة العمل.','عند تحصيل المتأخر لاحقاً يُرد إلى الاحتياطي، ولا يُضاف إلى حساب العامل مرة أخرى.'])+
+      T.h('صرف فائض الاشتراكات للعماني')+
+      T.ul(['يُقبل الطلب من بداية يناير حتى نهاية فبراير، عن فائض العام السابق فقط، وبطلب واحد لكل عام.','يتحقق النظام من الفائض المتاح لدى نظام الاشتراكات قبل قبول الطلب، ويعيد إليه نتيجة الصرف حتى لا يُصرف الفائض مرتين.','لا يُحتسب عائد على المبلغ المصروف، ويبقى ما لم يُصرف منه في وعائه المستقل حتى تحقق أحد شروط الصرف.'])
+    },
+    {k:'الفصل 2', title:'صرف مدخرات المدخر المتوفى', body:
+      T.p('يصل الطلب المقدَّم <b>عن الغير</b> إلى قسم الادخار مع حالة المدخر من الأحوال المدنية للتحقق من واقعة الوفاة.')+
+      T.st(['يتحقق الموظف من إعلام الوراثة الشرعي المرفق بالطلب.','تُعرض الالتزامات المستحقة على المتوفى، ويقرر الموظف تأكيد تسويتها أو تأجيلها.','يعتمد الموظف الطلب، فيُحوَّل صافي مبلغ المدخرات إلى المحكمة المختصة.','تتولى المحكمة المختصة توزيع المبلغ على الورثة.'])+
+      T.nt('info','قيد النطاق','يخص هذا المسار المدخر العماني المتوفى. أما آلية صرف مدخرات غير العماني المتوفى فقيد الدراسة القانونية.')+
+      T.nt('tip','الربط مع طلب معاش الوفاة','عند تقديم طلب معاش الوفاة يتحقق النظام تلقائياً من وجود مدخرات للمتوفى، وينشئ طلب صرف المدخرات تلقائياً.')
+    },
+    {k:'الفصل 3', title:'التحويلات الدولية والحوالات المرتجعة', body:
+      T.p('يكون التحويل في المقام الأول إلى حساب بنكي محلي، والتحويل الدولي للحالات الاستثنائية فقط. وينتهي دور نظام الادخار عند اعتماد الطلب، ويتولى قسم المصروفات تنفيذ التحويل وتحديد سعر الصرف والرسوم.')+
+      T.st(['يتحقق النظام من أن بيانات التحويل متحقق منها وأن اسم المستفيد مطابق لاسم العامل.','يعتمد الموظف الطلب بعد التسوية الإلزامية واحتساب صافي مبلغ الصرف.','يستقبل النظام من قسم المصروفات مرجع المعاملة ونتيجة التنفيذ النهائية.'])+
+      T.h('الحوالة المرتجعة')+
+      T.ul(['قائمة مستقلة تشمل سبب الإرجاع والمبلغ والرسوم وفرق سعر الصرف والبيانات المطلوب تصحيحها وعمر الحالة وتاريخ التذكير الربع سنوي.','يُوثَّق الفرق بين المبلغ المحوَّل والمبلغ المستلم فعلياً عند ارتداد الحوالة.','تُنشأ محاولة جديدة بعد التحقق من البيانات المصححة دون حد أقصى لعدد المحاولات، بمرجع مستقل لكل محاولة.','إذا لم تتوفر بيانات تحويل صحيحة أو تعذر التحقق من الهوية، تُحال الحالة إلى معالجة يدوية موثقة مع تحديد مدة للإنجاز.'])
+    },
+    {k:'الفصل 4', title:'إدارة التوكيلات', body:
+      fig('s-del','الوكالات المسجلة على حسابات الادخار')+
+      T.tb(['الحالة الاستثنائية','المستند المطلوب'],[['وجود المدخر خارج السلطنة','وكالة موثقة من السفارة أو القنصلية العمانية.'],['تعذر الدخول الرقمي','وكالة موثقة من كاتب بالعدل.'],['فقد الأهلية','قرار الولاية أو الوصاية من الجهة القضائية.'],['المدخر قاصر','ما يثبت الولاية الشرعية.']])+
+      T.p('ويجوز للموظف تعليق أو إلغاء أي توكيل عند وجود مبرر نظامي، مع توثيق السبب وإشعار الطرفين.')
+    },
+    {k:'الفصل 5', title:'متابعة تسويات مكافأة نهاية الخدمة السابقة', body:
+      fig('s-eos','متابعة تسويات مكافأة نهاية الخدمة')+
+      T.ul(['تعرض الشاشة قرار جهة العمل ومستنده المؤيد، وإقرار التسوية السنوية وتاريخ آخر تسوية، والفاتورة وحالتها، ورد العامل.','يُسجَّل تلقائياً الإجراء الافتراضي «تم تأجيل الصرف إلى حين انتهاء عقد العمل مع العامل» لكل عامل دون قرار بنهاية يوليو 2027.'])+
+      T.nt('rule','للمتابعة فقط','تتابع الدائرة هذه القرارات دون أن تتخذ قراراً فيها، ولا تؤدي إفادة العامل بعدم صحة القرار إلى أي تبعات، وتُحفظ للتوثيق فقط دون مراجعة أو قرار من الصندوق.')
+    },
+    {k:'الفصل 6', title:'معالجة الطلبات والشكاوى', body:
+      fig('s-crm','الطلبات والشكاوى')+
+      T.fl([['fa-tags','التصنيف'],['fa-reply-all','الردود المتعددة'],['fa-arrow-up-wide-short','التصعيد التلقائي'],['fa-lock','الإغلاق المسبب'],['fa-star','قياس الرضا']])+
+      T.ul(['يحدد التصنيف الجهة المختصة ومدة الرد، والتصنيفات والمدد قابلة للتهيئة.','يُنبَّه الموظف عند اقتراب انتهاء المدة، وتُصعَّد الشكوى تلقائياً عند انقضائها.','لا تُغلق الشكوى إلا بقرار مسبب يظهر لمقدّمها.'])
+    },
+    {k:'الفصل 7', title:'التقارير ولوحات المتابعة', body:
+      fig('s-rep','التقارير والتحليلات')+
+      T.ul(['طلبات الصرف بحسب حالتها وأعمارها، ونسب الإنجاز ضمن المدد المعلنة وما تجاوزها.','الحالات الموقوفة لعدم اكتمال التسوية أو لعدم وجود حساب بنكي.'])+
+      T.nt('info','تاريخ آخر تحديث','يعرض النظام مع كل مؤشر تاريخ آخر تحديث لبياناته والفترة التي يخصها.')
+    }
+  ]
+};
+
+/* ============================ ٥. موظف دائرة بيانات المشتركين ============================ */
+BOOKS.data = {
+  label:'موظف بيانات المشتركين', tab:'بيانات المشتركين', icon:'fa-database', c:'#0f766e', cs:'#e1f3f1',
+  title:'دليل موظف دائرة بيانات المشتركين', sub:'التحقق من بيانات المشتركين وتسجيلهم، ومراجعة نتائج الشكاوى العمالية، وتعديل الأجر الأساسي، ومتابعة الغرامات.',
+  aud:'موظف دائرة بيانات المشتركين',
+  pages:()=>[
+    {k:'مقدمة', title:'مهام الدائرة', body:
+      T.p('تتولى دائرة بيانات المشتركين التحقق من بيانات المشتركين وتسجيل بياناتهم عند عدم وجود ربط إلكتروني مع بعض الجهات، ومراجعة نتائج الشكاوى العمالية المغلقة أو الأحكام القضائية المرتبطة باعتراضات الأجر، واعتماد تعديل الأجر الأساسي بأثر رجعي عند اللزوم، ومتابعة الغرامات المرتبطة بالسداد على أجور غير صحيحة وتطبيقها أو التراجع عنها.')+
+      fig('d-dash','لوحة التحكم الخاصة بموظف الصندوق')
+    },
+    {k:'الفصل 1', title:'التسجيل التشغيلي للحالات غير المرتبطة', body:
+      T.p('ما زالت بعض عقود المؤمن عليهم غير متوفرة لدى وزارة العمل، فتسجّل الدائرة بيانات هذه الحالات بعد التحقق منها.')+
+      fig('d-workers','العمال المسجلون في نظام الادخار')+
+      T.st(['يتحقق الموظف من بيانات الهوية والرقم المدني من الأحوال المدنية.','يسجل بيانات علاقة العمل وتاريخ بدئها والأجر الأساسي.','يوثق مصدر البيانات وسبب التسجيل اليدوي في السجل.'])
+    },
+    {k:'الفصل 1', title:'قواعد التسجيل', body:
+      T.p('تطبّق الدائرة القواعد الآتية عند التحقق من التسجيل أو تسجيل الحالات يدوياً:')+
+      T.tb(['القاعدة','التفصيل'],[
+        ['تاريخ بدء العلاقة','يُعتمد تاريخ استلام أو بدء العمل الوارد من وزارة العمل بداية لعلاقة العمل الخاضعة للنظام.'],
+        ['الشركاء والملاك','تُستثنى عقود العمل المسجلة لشركاء أو ملاك المنشأة في السجل التجاري نفسه، بالتحقق من وزارة التجارة والصناعة وترويج الاستثمار.'],
+        ['التسجيل بأثر رجعي','يحق للصندوق تسجيل العامل بأثر رجعي من تاريخ التحاقه إذا لم يُسجَّل خلال 30 يوماً، وتُستحق الاشتراكات عن تلك المدة.'],
+        ['من بلغ الستين','يُسجَّل العامل غير العماني الذي بلغ الستين أو تجاوزها في فرع الادخار وحده ويُحتسب اشتراكه؛ ومن كان على رأس العمل عند الإطلاق يُسجَّل بأثر رجعي من تاريخ بدء علاقة العمل.'],
+        ['الحالات غير النشطة','يتوقف احتساب الاشتراك ابتداءً من تاريخ تغيير حالة العامل في نظام وزارة العمل، ويُحتسب اشتراك ذلك الشهر بالتناسب مع أيام عمله.']])
+    },
+    {k:'الفصل 2', title:'مراجعة الاعتراضات المحالة', body:
+      T.p('بعد رفض جهة العمل للاعتراض وتقديم العامل شكوى عمالية، يحدّث العامل الطلب بنتيجة بحث الشكوى أو حكم المحكمة، فيُحال إلى الدائرة.')+
+      fig('d-obj','معالجة تظلمات الأجر الأساسي')+
+      T.st(['يطّلع الموظف على الأجر المعترض عليه والمقترح وردود الطرفين وبيانات الشكوى العمالية ونتيجتها.','يعتمد تعديل الأجر الأساسي إن تطلب الأمر، بأثر رجعي عند اللزوم.','يُشعَر العامل وجهة العمل معاً بالأجر قبل التعديل وبعده وتاريخ بدء سريانه.'])
+    },
+    {k:'الفصل 2', title:'حالات الاعتراض على الأجر المسجل', body:
+      T.ch([['تم تقديم الطلب'],['تم إشعار جهة العمل'],['قيد الرد','p'],['مقبول من جهة العمل','s'],['مقبول حكماً','s'],['مرفوض من جهة العمل','d'],['عدّلت جهة العمل الأجر أو التاريخ','p'],['بانتظار رد العامل على التعديل','p'],['أكد العامل تعديل جهة العمل','s'],['تغيير أخير من العامل — بانتظار جهة العمل','p'],['قبلت جهة العمل الرقم النهائي','s'],['رفضت جهة العمل الرقم النهائي','d'],['بانتظار نتيجة الشكوى العمالية','p'],['قيد مراجعة دائرة بيانات المشتركين','p'],['مغلق']])+
+      T.h('البيانات المحفوظة لكل طلب')+
+      T.ul(['الأجر المعترض عليه، والأجر الصحيح المقترح، وتاريخ بدء تقاضيه، والمرفقات.','نتيجة رد جهة العمل، والأجر والتاريخ المعدّلان ومرفقهما، ورد العامل وتغييره الأخير إن وجد.','بيانات الشكوى العمالية، وأثر المعالجة على الاشتراكات والغرامات.'])+
+      T.nt('info','مدة الاعتراض','تسعون يوماً من تاريخ تسجيل الأجر أو تعديله. ويُحفظ تاريخ إرسال الإشعار لأنه يفيد عند النظر في أي اعتراض متأخر.')
+    },
+    {k:'الفصل 3', title:'المبالغ الإضافية والغرامات', body:
+      T.p('يحتسب نظام الفوترة المبلغ الإضافي عند تأخر سداد الفاتورة أو عند ثبوت السداد على أجر غير حقيقي، وتتابع الدائرة الحالات الناتجة عن تعديل الأجر الأساسي بأثر رجعي.')+
+      T.kp([['8%','سنوياً على أصل المبلغ المتأخر فقط'],['بلا تراكم','لا يُحتسب مبلغ إضافي على المبلغ الإضافي'],['المدة','من تاريخ الاستحقاق حتى تاريخ السداد']])+
+      T.ch([['تم إنشاء الغرامة'],['تم تفعيل الغرامة','p'],['تم تحصيل الغرامة','s'],['تم تعليق الغرامة لسبب قهري','d']])+
+      T.nt('rule','الجهة المعنية','تُحال حالات الغرامات الناتجة عن إقرار أجر أساسي صحيح بأثر رجعي إلى دائرة بيانات المشتركين لمتابعتها وتطبيقها أو التراجع عنها.')
+    },
+    {k:'الفصل 4', title:'جاهزية البيانات قبل الإطلاق', body:
+      T.nt('info','مهمة ما قبل الإطلاق','مهام هذا الفصل مؤقتة، وتنتهي بإطلاق نظام الادخار.')+
+      T.ul(['أخذ نسخة ثابتة (Snapshot) من بيانات المشتركين ومطابقتها مع سجلات وزارة العمل.','استكمال معالجة العقود العالقة قبل إطلاق المنظومة حتى تصل كل حالة إلى وضع تعاقدي واضح.','التنسيق مع وزارة العمل طوال فترة الاستعداد لتصحيح البيانات والتحقق من تطابقها.','تحديد جهات العمل التي خفّضت الأجور، وإشعار عمالها لمراجعة أجورهم المسجلة وتأكيدها.'])+
+      T.nt('tip','مراجعة جهات العمل والعمال','تتاح لجهات العمل والعمال مراجعة الأجر الأساسي وتاريخ تقاضيه وتصحيحهما حتى 01/07/2027.')
+    }
+  ]
+};
+
+/* ============================ ٦. موظف الاستثمار والإدارة المالية ============================ */
+BOOKS.invest = {
+  label:'موظف الاستثمار', tab:'الاستثمار', icon:'fa-chart-line', c:'#1e3a5f', cs:'#e6edf6',
+  title:'دليل موظف الاستثمار والإدارة المالية', sub:'إدخال نسب العائد السنوي واعتمادها، وآلية الاحتساب والتوزيع، والإيداعات المباشرة، والفصل المالي والاحتياطيات.',
+  aud:'موظف الصندوق المسؤول عن عوائد الاستثمار، والإدارة المالية',
+  pages:()=>[
+    {k:'مقدمة', title:'المبدأ العام لاحتساب العائد', body:
+      T.p('تُعتمد نسبة عائد سنوية للسنة بعد مراعاة العائد الاستثماري الفعلي أو المقدر والحد الأدنى وخصم المصروفات الإدارية والتشغيلية ومخصصات الاحتياطيات، ثم يُوزَّع صافي العائد القابل للتوزيع على الحسابات الفردية شهراً بشهر.')+
+      T.fl([['fa-chart-line','إجمالي عائد الاستثمار'],['fa-minus','المصروفات المعتمدة'],['fa-minus','مخصصات الاحتياطيات'],['fa-equals','صافي العائد القابل للتوزيع']])+
+      T.nt('rule','الحد الأدنى السنوي 2%','الحد الأدنى لعائد الاستثمار 2% سنوياً مضمون من احتياطيات الصندوق، وهو حد أدنى لكل سنة على حدة لا ضمان تراكمي. ولا تتم تكملة العائد من الاحتياطي سنوياً، وإنما عند وجود عجز فعلي فقط، وهو ما يحدث عند صرف المدخرات.')+
+      T.kp([['31 مارس','آخر موعد لإعلان نسبة السنة السابقة'],['2%','احتساب مؤقت حتى الاعتماد'],['3 منازل','قطع دون تقريب عند القيد']])
+    },
+    {k:'الفصل 1', title:'إدخال نسبة العائد واعتمادها', body:
+      fig('i-roi','إدارة عوائد الاستثمار السنوية')+
+      T.st(['يُدخل الموظف نسبة عائد موحدة، أو نسباً مستقلة للمكونات المالية وفق قرار الصندوق.','تُمرَّر النسبة عبر دورة اعتماد متعددة المستويات.','تُعلن النسبة قبل نهاية مارس من العام اللاحق، ويُشعَر جميع المدخرين.','يُعاد الاحتساب للأرصدة غير المصروفة إذا جاءت النسبة أعلى من 2%.'])+
+      T.nt('info','المبالغ المصروفة','لا تُعاد تسوية المبالغ المصروفة قبل اعتماد النسبة النهائية.')
+    },
+    {k:'الفصل 2', title:'المعامل الشهري وأساس الاحتساب', body:
+      T.tb(['البند','القيمة'],[['المعادلة','المعامل الشهري = (1 + النسبة السنوية) ^ (1 ÷ 12) − 1'],['عند نسبة 3%','0.246627% شهرياً'],['التحقق','(1 + 0.00246627) ^ 12 = 1.030000']])+
+      T.st(['عائد الشهر = الرصيد الافتتاحي × المعامل الشهري.','الرصيد بعده = الرصيد الافتتاحي + عائد الشهر + صافي حركات الشهر.','ينتقل الرصيد إلى الشهر التالي فيكون أساس احتسابه.'])+
+      T.ul(['أثر أي حركة يبدأ من الشهر التالي لها؛ فلا يستحق إيداع ديسمبر عائداً عن السنة نفسها.','تُعامل المبالغ المصروفة وخصم الالتزامات قيماً سالبة في شهر تنفيذها.','في الصرف على أقساط يبقى الرصيد المتبقي مستثمراً ويستحق العائد.'])+
+      T.nt('tip','لماذا الجذر الثاني عشر؟','لأن القسمة المباشرة على اثني عشر تُنتج عائداً فعلياً أعلى من المعلن.')
+    },
+    {k:'الفصل 2', title:'محاكاة احتساب العائد', body:
+      T.p('تتيح شاشة محاكاة احتساب العائد تطبيق الآلية المعتمدة بأرقام مختلفة والتحقق من نتائجها.')+
+      fig('i-sim','محاكاة احتساب العائد')+
+      T.tb(['الشهر','الرصيد الافتتاحي','عائد الشهر','الحركات','الرصيد بعده'],[['يناير','1,200.000','2.960','+ 340.000','1,542.960'],['فبراير','1,542.960','3.805','+ 90.000','1,636.765'],['مارس','1,636.765','4.037','+ 270.000','1,910.802']])
+    },
+    {k:'الفصل 3', title:'الإيداعات المباشرة في حساب الادخار', body:
+      fig('i-direct','الإيداعات المباشرة')+
+      T.ul(['فائض الاشتراكات المحتسب والمحوَّل شهرياً.','صافي الاشتراكات عند فقد الجنسية أو سحبها أو إسقاطها.','نصيب العامل من البرنامج التكميلي عند إلغائه.'])+
+      T.nt('rule','يُسجَّل الإيداع المنفَّذ فقط','يُحتسب المبلغ ويُراجع في النظام المُنشئ للعملية، ويتحقق نظام الادخار من عدم سبق معالجة المرجع الفريد ومن وجود حساب ادخار نشط، فإن لم يكن موجوداً أنشأه ثم نفّذ الإيداع.')
+    },
+    {k:'الفصل 4', title:'الفصل المالي والاحتياطيات', body:
+      T.p('يظل لكل مدخر حساب شخصي موحد. وعلى مستوى الإدارة المالية تُدار الأموال من خلال حسابين ماليين رئيسيين منفصلين محاسبياً، ولكل منهما احتياطيه.')+
+      T.cd([['الحساب المالي الأول','الادخار الاختياري والتحويلات، ومنها الأرصدة الافتتاحية لتسوية مكافأة نهاية الخدمة السابقة، وله احتياطي خاص به.'],['الحساب المالي الثاني','الاشتراكات الإلزامية؛ واحتياطيه يغطي العجز في سداد الاشتراكات الشهرية، والعجز الفعلي عن الحد الأدنى للعائد 2% عند الصرف.']])+
+      T.ul(['تُقيَّد حركات الادخار في Oracle ضمن حسابات وقطاعات مستقلة داخل دفتر الأستاذ العام.','يُحتسب العائد في المسار الإلزامي على المبالغ المتوقع تحصيلها لا على ما حُصِّل فعلياً.','يُصدر الصندوق ملخصاً مالياً سنوياً معتمداً للمحفظة الاستثمارية يُتاح للمدخرين بصيغة PDF.'])
+    },
+    {k:'الفصل 4', title:'الاشتراكات غير المسددة والمطابقة', body:
+      T.h('تمويل الاشتراكات غير المسددة')+
+      T.ul(['عند صرف مدخرات عامل لم تسدد جهة عمله بعض اشتراكاته، يُصرف له كامل المستحق، ويُموَّل الجزء غير المحصَّل من احتياطي الحساب المالي الثاني.','عند تحصيل المتأخر من جهة العمل لاحقاً يُرد إلى الاحتياطي نفسه، ولا يُضاف إلى حساب العامل مرة أخرى.','تُقيَّد المبالغ الإضافية المحصَّلة عن التأخر في حساب مستقل عن أصل الاشتراك.'])+
+      T.h('المطابقة')+
+      T.ul(['يُقيد المبلغ في حساب المدخر بمجرد تأكيد جهة الدفع استلامه، وتأتي المطابقة مع الفاتورة أو حركة الإيداع في مرحلة لاحقة.','مطابقة أرصدة الحسابات الداخلية في نظام الادخار مع قيود Oracle، وإجمالي المبالغ المسددة مع المبالغ المخصصة والمصروفة.','تُعد أرصدة الادخار مع عوائدها التزامات على الصندوق في المقام الأول.'])+
+      T.nt('info','المرجع','تُفصَّل الإجراءات المالية وقواعدها في صفحة <a href="savings-financial-roadmap.html" target="_blank">الإجراءات المالية وقواعد العمل</a>.')
+    }
+  ]
+};
+
+/* =====================================================================
+   بناء الصفحات
+   ===================================================================== */
+function buildBook(id){
+  const b = BOOKS[id];
+  const tr = hasTr(id) ? I18N[LANG][id] : null;
+  b._lang = tr ? LANG : 'ar';
+  b._U = UIS[b._lang] || UIS.ar;
+  b._m = tr || b;
+  b._dir = langDir(b._lang);
+  FIGN = 0; FIGW = b._U.fig; FIGL = b._lang!=='ar' ? b._lang+'/' : '';
+  const topics = b._m.pages();
+  const pages = [{kind:'cover'},{kind:'endpaper'},{kind:'about'},{kind:'toc'}];
+  topics.forEach(p=>pages.push({kind:'topic', ...p}));
+  if(pages.length % 2 === 0) pages.push({kind:'notes'});
+  pages.push({kind:'back'});
+  let n = 0;
+  pages.forEach(p=>{ p.no = (p.kind==='cover'||p.kind==='endpaper'||p.kind==='back') ? null : ++n; });
+  b._pages = pages;
+  b._html = pages.map(p=>pageHtml(b,p));
+  b._topics = topics.length;
+}
+
+function pageHtml(b,p){
+  const U = b._U, m = b._m, at = `lang="${b._lang}" dir="${b._dir}"`;
+  if(p.kind==='cover') return `<div class="page cover" ${at}><div class="cover-art"><i class="fas ${b.icon} big"></i></div><div class="cover-band"></div><div class="cover-in"><img class="logo" src="SPF_logo_gold.svg" alt="${U.fund}"><span class="tag"><i class="fas ${b.icon}"></i> ${U.tag}</span><h1>${m.title}</h1><p>${m.sub}</p><div class="ed"><span>${U.ed}</span><span>${U.fund}</span></div></div></div>`;
+  if(p.kind==='endpaper') return `<div class="page endpaper" ${at}><div class="endpaper-in"><div style="font-weight:900;font-size:1.25rem;color:var(--c)">${U.fund}</div><div style="color:var(--muted);margin-top:4px">${U.lib}</div><div style="margin-top:14px;font-size:.95rem;color:#3c4656;font-weight:700">${m.title}</div></div></div>`;
+  if(p.kind==='back') return `<div class="page back-cover" ${at}><div class="cover-in" style="justify-content:center;text-align:center;align-items:center"><img src="SPF_logo_gold.svg" alt="" style="height:70px"><h1 style="font-size:1.7rem;margin-top:22px">${U.tag}</h1><p style="margin:0 auto 20px">${m.title}</p><div class="ed" style="width:100%"><span>${U.draft}</span><span>${U.back}</span></div></div></div>`;
+  const sec = p.kind==='topic' ? p.k : ({toc:U.toc, about:U.about, notes:U.notes})[p.kind];
+  const head = `<div class="pg-head"><span><b>${m.label}</b></span><span class="rule"></span><span>${sec}</span></div>`;
+  const foot = `<div class="pg-foot"><span>${U.footer}</span>${p.no?`<span class="n">${p.no}</span>`:''}</div>`;
+  let body = '';
+  if(p.kind==='about'){
+    body = `<span class="kicker"><i class="fas fa-book-open"></i> ${U.aboutK}</span><h2>${U.about}</h2>`+
+      T.p(m.about || U.aboutP(m.aud))+
+      T.h(U.refs)+T.ul(U.refList)+
+      T.h(U.legend)+U.legendItems.map(([k,t,h])=>T.nt(k,t,h)).join('')+
+      (U.shots && !b.noShots ? T.nt('info', '', U.shots) : '');
+  } else if(p.kind==='toc'){
+    let items = b._pages.map((q,j)=>({q,j,t:q.title})).filter(x=>x.q.kind==='topic');
+    if(b.groupToc){ const seen = new Set(); items = items.filter(x=>!seen.has(x.q.ch) && seen.add(x.q.ch)).map(x=>({...x, t:x.q.ch})); }
+    let sec0 = null;
+    body = `<span class="kicker"><i class="fas fa-list"></i> ${U.tocK}</span><h2>${U.toc}</h2><ul class="toc-list${(b.secToc||items.length>16)?' tight':''}">${items.map(({q,j,t},n)=>(b.secToc && q.ch!==sec0 ? `<li class="toc-sec">${sec0=q.ch}</li>` : '')+`<li data-goto="${j}"><span class="no">${n+1}</span><span class="t">${t}</span><span class="dots"></span><span class="pn">${q.no}</span></li>`).join('')}</ul>`;
+  } else if(p.kind==='notes'){
+    body = `<span class="kicker"><i class="fas fa-pen"></i> ${U.notes}</span><h2>${U.notes}</h2>`+Array.from({length:15},()=>`<div style="border-bottom:1px solid var(--line);height:34px"></div>`).join('');
+  } else {
+    body = `<span class="kicker">${p.k}</span><h2>${p.title}</h2>${p.body}`;
+  }
+  return `<div class="page" ${at}>${head}<div class="pg-body">${body}</div>${foot}</div>`;
+}
+
+/* =====================================================================
+   الكتاب: العرض والتقليب (الكتاب العربي: الصفحة الأولى يمين، والتقليب من اليسار إلى اليمين)
+   ===================================================================== */
+const bookEl = document.getElementById('book'), wrap = document.getElementById('wrap');
+let cur = null, idx = 0, busy = false, single = false;
+const W = 540, H = 760;
+
+function layout(){
+  single = innerWidth < 900;
+  bookEl.classList.toggle('single', single);
+  wrap.classList.toggle('single', single);
+  const bw = single ? W : W*2;
+  const top = document.querySelector('.topbar').offsetHeight;
+  document.documentElement.style.setProperty('--th', top+'px');
+  const availW = innerWidth - (single ? 24 : 170), availH = innerHeight - top - 58 - 30;
+  const s = Math.min(availW/bw, availH/H, 1.3);
+  bookEl.style.transform = `scale(${s})`;
+  wrap.style.width = (bw*s)+'px'; wrap.style.height = (H*s)+'px';
+}
+function pageAt(i, side){
+  const b = BOOKS[cur]; if(i<0 || i>=b._html.length) return '';
+  const h = b._html[i];
+  return (!single && side) ? h.replace('class="page', `class="page ${side}`) : h;
+}
+function isLtr(){ return cur && BOOKS[cur]._dir==='ltr'; }
+/* في وضع الصفحتين: الغلاف الأمامي وحده (0)، ثم صفحتان (1،2) و(3،4)…، ثم الغلاف الخلفي وحده */
+function spreadA(i){ return i===0 ? -1 : i; }
+function spreadB(i){ const n = BOOKS[cur]._html.length; return i===0 ? 0 : (i+1<n ? i+1 : -1); }
+function shiftOf(i){
+  if(single) return '';
+  const a = spreadA(i), b = spreadB(i); if(a>=0 && b>=0) return '';
+  return ((b>=0) !== isLtr()) ? 'shift-p' : 'shift-n';
+}
+function setShift(cls){ bookEl.classList.remove('shift-p','shift-n'); if(cls) bookEl.classList.add(cls); wrap.classList.toggle('closed', !!cls); }
+function render(){
+  const b = BOOKS[cur], ltr = isLtr();
+  wrap.classList.toggle('ltr', ltr); bookEl.classList.toggle('ltr', ltr);
+  document.getElementById('ctrl').setAttribute('dir', ltr ? 'ltr' : 'rtl');
+  document.querySelector('#bFirst i').className = 'fas ' + (ltr ? 'fa-angles-left' : 'fa-angles-right');
+  document.querySelector('#bPrev i').className = 'fas ' + (ltr ? 'fa-chevron-left' : 'fa-chevron-right');
+  document.querySelector('#bNext i').className = 'fas ' + (ltr ? 'fa-chevron-right' : 'fa-chevron-left');
+  const A = ltr ? 'l' : 'r', B = ltr ? 'r' : 'l';
+  bookEl.innerHTML = single ? `<div class="slot">${pageAt(idx)}</div>`
+    : `<div class="slot ${A}">${pageAt(spreadA(idx),A)}</div><div class="slot ${B}">${pageAt(spreadB(idx),B)}</div>`;
+  setShift(shiftOf(idx));
+  const n = b._html.length, step = single?1:2;
+  document.getElementById('bPrev').disabled = document.getElementById('bFirst').disabled = idx<=0;
+  document.getElementById('bNext').disabled = idx>=n-1;
+  const nums = (single ? [b._pages[idx]] : [b._pages[spreadA(idx)], b._pages[spreadB(idx)]]).filter(p=>p && p.no).map(p=>p.no);
+  const total = b._pages.filter(p=>p.no).length;
+  const U = b._U;
+  const pi = document.getElementById('pinfo');
+  pi.textContent = nums.length ? U.page(nums.join(' – '), total) : (idx===0 ? (U.openHint || UIS.ar.openHint) : U.backCover);
+  pi.classList.toggle('hint', idx===0);
+  document.getElementById('prog').style.width = Math.round(Math.min(1,(idx+step)/n)*100)+'%';
+  history.replaceState(null,'','#'+cur+'/'+idx+(b._lang!=='ar' ? '/'+b._lang : ''));
+}
+function go(dir){
+  if(busy || !cur) return;
+  const b = BOOKS[cur], n = b._html.length, step = single?1:2;
+  const to = single ? idx + dir : (dir>0 ? (idx===0 ? 1 : idx+2) : (idx===1 ? 0 : idx-2));
+  if(to<0 || to>=n) return;
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches){ idx = to; render(); return; }
+  busy = true;
+  let under, leaf, end;
+  const ltr = isLtr(), sa = ltr ? -165 : 165;
+  if(single){
+    if(dir>0){ under = `<div class="slot">${pageAt(to)}</div>`; leaf = `<div class="leaf" id="lf"><div class="face front">${pageAt(idx)}<div class="shade"></div></div></div>`; end = `transform:rotateY(${sa}deg);opacity:0`; }
+    else { under = `<div class="slot">${pageAt(idx)}</div>`; leaf = `<div class="leaf" id="lf" style="transform:rotateY(${sa}deg);opacity:0"><div class="face front">${pageAt(to)}<div class="shade"></div></div></div>`; end = 'transform:none;opacity:1'; }
+  } else {
+    /* A: الصفحة الأولى من الزوج (يمين في العربية)، B: الثانية؛ الورقة تنقلب من B إلى A عند التقدم */
+    const A = ltr ? 'l' : 'r', B = ltr ? 'r' : 'l';
+    const fromB = B==='l' ? 'from-l' : 'from-r', fromA = A==='l' ? 'from-l' : 'from-r';
+    const fwdEnd = B==='l' ? 'transform:rotateY(180deg)' : 'transform:rotateY(-180deg)';
+    const backEnd = A==='r' ? 'transform:rotateY(-180deg)' : 'transform:rotateY(180deg)';
+    if(dir>0){
+      under = `<div class="slot ${A}">${pageAt(spreadA(idx),A)}</div><div class="slot ${B}">${pageAt(spreadB(to),B)}</div>`;
+      leaf = `<div class="leaf ${fromB}" id="lf"><div class="face front">${pageAt(spreadB(idx),B)}<div class="shade"></div></div><div class="face back">${pageAt(spreadA(to),A)}</div></div>`;
+      end = fwdEnd;
+    } else {
+      under = `<div class="slot ${A}">${pageAt(spreadA(to),A)}</div><div class="slot ${B}">${pageAt(spreadB(idx),B)}</div>`;
+      leaf = `<div class="leaf ${fromA}" id="lf"><div class="face front">${pageAt(spreadA(idx),A)}<div class="shade"></div></div><div class="face back">${pageAt(spreadB(to),B)}</div></div>`;
+      end = backEnd;
+    }
+  }
+  bookEl.innerHTML = under + leaf;
+  const lf = document.getElementById('lf');
+  let fired = false;
+  const done = ()=>{ if(fired) return; fired = true; idx = to; busy = false; render(); };
+  lf.addEventListener('transitionend', e=>{ if(e.propertyName==='transform') done(); });
+  setTimeout(done, 1150);
+  requestAnimationFrame(()=>requestAnimationFrame(()=>{ lf.classList.add('turning'); lf.style.cssText = end; setShift(shiftOf(to)); }));
+}
+function jump(i){ idx = (single || i===0) ? i : (i % 2 ? i : i-1); render(); }
+const TRANSLATED = ['worker','optional','faq'];
+function syncLangSel(){
+  const sel = document.getElementById('lang');
+  sel.hidden = !(cur && TRANSLATED.includes(cur));
+  sel.value = LANG;
+}
+function openBook(id, at){
+  if(!BOOKS[id]) return showLibrary();
+  cur = id;
+  buildBook(id); syncLangSel();
+  document.getElementById('library').classList.remove('on');
+  ['stage','ctrl'].forEach(x=>document.getElementById(x).hidden=false);
+  document.documentElement.style.setProperty('--c', BOOKS[id].c);
+  document.documentElement.style.setProperty('--cs', BOOKS[id].cs);
+  layout(); setTabs(id);
+  jump(Math.max(0, Math.min(+at||0, BOOKS[id]._html.length-1)));
+  document.title = BOOKS[id]._m.title + ' — ' + BOOKS[id]._U.tag;
+}
+function showLibrary(){
+  cur = null; syncLangSel();
+  document.getElementById('library').classList.add('on');
+  ['stage','ctrl'].forEach(x=>document.getElementById(x).hidden=true);
+  setTabs('library');
+  history.replaceState(null,'','#library');
+  document.title = 'أدلة المستخدم — نظام الادخار';
+}
+function setTabs(id){ document.querySelectorAll('.tab').forEach(t=>t.setAttribute('aria-selected', t.dataset.open===id)); }
+
+/* ---------- تهيئة ---------- */
+Object.keys(BOOKS).forEach(buildBook);
+document.getElementById('tabs').innerHTML = `<button class="tab" role="tab" data-open="library"><i class="fas fa-book-bookmark"></i>المكتبة</button>` +
+  Object.keys(BOOKS).map(id=>`<button class="tab" role="tab" data-open="${id}" style="--tc:${BOOKS[id].c}"><i class="fas ${BOOKS[id].icon}"></i>${BOOKS[id].tab||BOOKS[id].label}</button>`).join('');
+const volHtml = id=>{const b=BOOKS[id]; return `<button class="vol" data-open="${id}" style="--bc:${b.c}"><div class="cv"><img src="SPF_logo_gold.svg" alt=""><i class="fas ${b.icon} bi"></i><b>${b.title}</b></div></button>`;};
+{ const ids=Object.keys(BOOKS), rest=ids.filter(i=>i!=='system'&&i!=='faq'); document.getElementById('shelf').innerHTML = [['system','faq'],rest.slice(0,3),rest.slice(3)].filter(r=>r.length).map(r=>`<div class="shelf">${r.map(volHtml).join('')}</div>`).join(''); }
+
+document.addEventListener('click', e=>{
+  const o = e.target.closest('[data-open]'); if(o){ o.dataset.open==='library' ? showLibrary() : openBook(o.dataset.open, 0); return; }
+  const t = e.target.closest('[data-goto]'); if(t){ jump(+t.dataset.goto); return; }
+  if(cur && idx===0 && e.target.closest('#book .page.cover')){ go(1); return; }
+  const z = e.target.closest('[data-zoom]'); if(z){ const lb=document.getElementById('lb'); lb.querySelector('img').src=z.dataset.zoom; lb.querySelector('p').textContent=z.dataset.cap; lb.classList.add('on'); }
+});
+document.getElementById('lb').onclick = ()=>document.getElementById('lb').classList.remove('on');
+const langSel = document.getElementById('lang');
+langSel.innerHTML = (window.LANGS||[{id:'ar',name:'العربية'}]).map(l=>`<option value="${l.id}">${l.name}</option>`).join('');
+langSel.onchange = ()=>{
+  LANG = langSel.value;
+  try { localStorage.setItem('spf-guide-lang', LANG); } catch(e) {}
+  if(cur){ const keep = idx; buildBook(cur); jump(Math.min(keep, BOOKS[cur]._html.length-1)); document.title = BOOKS[cur]._m.title + ' — ' + BOOKS[cur]._U.tag; }
+};
+document.getElementById('bNext').onclick = ()=>go(1);
+document.getElementById('bPrev').onclick = ()=>go(-1);
+document.getElementById('bFirst').onclick = ()=>jump(0);
+document.getElementById('bToc').onclick = ()=>jump(3);
+document.getElementById('zNext').onclick = ()=>go(1);
+document.getElementById('zPrev').onclick = ()=>go(-1);
+document.addEventListener('keydown', e=>{
+  if(e.key==='Escape') document.getElementById('lb').classList.remove('on');
+  if(!cur) return;
+  const f = isLtr() ? -1 : 1;
+  if(e.key==='ArrowLeft') go(f);
+  if(e.key==='ArrowRight') go(-f);
+});
+let tx = null;
+document.getElementById('stage').addEventListener('touchstart', e=>{ tx = e.touches[0].clientX; }, {passive:true});
+document.getElementById('stage').addEventListener('touchend', e=>{ if(tx===null) return; const dx = e.changedTouches[0].clientX - tx; if(Math.abs(dx)>50) go((dx>0?1:-1) * (isLtr() ? -1 : 1)); tx = null; });
+addEventListener('resize', ()=>{ if(!cur) return; const was = single; layout(); was!==single ? jump(idx) : render(); });
+const setTh = ()=>document.documentElement.style.setProperty('--th', document.querySelector('.topbar').offsetHeight+'px');
+setTh(); addEventListener('resize', setTh);
+window.UG = {BOOKS, openBook, go, jump};
+const [h0,h1,h2] = (location.hash.slice(1)||'library').split('/');
+if(h2 && (window.LANGS||[]).some(l=>l.id===h2)) LANG = h2;
+h0==='library' ? showLibrary() : openBook(h0, h1);
+</script>
+</body>
+</html>
