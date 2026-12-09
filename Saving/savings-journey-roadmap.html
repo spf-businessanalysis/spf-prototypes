@@ -30,6 +30,20 @@ p{margin:0}
 
 .wrap{max-width:1480px; margin:0 auto; padding:0 clamp(10px,1.6vw,22px)}
 
+/* الشريحة الافتتاحية */
+.cover-slide{position:relative; isolation:isolate; min-height:clamp(480px,72vh,720px); margin-top:18px; overflow:hidden; display:grid; place-items:center; padding:52px clamp(20px,5vw,72px); text-align:center; color:#fff; background:linear-gradient(145deg,#0a2f21 0%,var(--hero) 55%,#17643f 100%); border:1px solid rgba(199,169,78,.45); border-radius:24px; box-shadow:var(--shadow)}
+.cover-slide::before,.cover-slide::after{content:""; position:absolute; z-index:-1; border-radius:50%; border:1px solid rgba(255,255,255,.12)}
+.cover-slide::before{width:420px; height:420px; inset-inline-start:-130px; top:-170px; box-shadow:0 0 0 65px rgba(255,255,255,.025),0 0 0 130px rgba(255,255,255,.018)}
+.cover-slide::after{width:330px; height:330px; inset-inline-end:-105px; bottom:-155px; background:rgba(199,169,78,.06); box-shadow:0 0 0 58px rgba(199,169,78,.035)}
+.cover-content{width:min(900px,100%); display:flex; flex-direction:column; align-items:center}
+.cover-logo{width:118px; height:auto; margin-bottom:19px; filter:drop-shadow(0 7px 18px rgba(0,0,0,.24))}
+.cover-org{font-size:clamp(25px,3vw,36px); font-weight:800; line-height:1.3}
+.cover-dept{margin-top:3px; color:#f0dc9d; font-size:clamp(18px,2vw,24px); font-weight:700}
+.cover-rule{width:90px; height:3px; margin:28px 0; border-radius:3px; background:var(--gold)}
+.cover-slide h1{font-size:clamp(34px,5vw,57px); color:#fff; line-height:1.3; text-wrap:balance}
+.cover-date{display:inline-block; margin-top:22px; padding:5px 22px; color:#f7e8b8; background:rgba(255,255,255,.08); border:1px solid rgba(240,207,117,.48); border-radius:999px; font-size:clamp(17px,1.8vw,21px); font-weight:700; letter-spacing:.02em}
+@media (max-width:640px){.cover-slide{min-height:520px; padding:38px 18px}.cover-logo{width:92px}.cover-rule{margin:22px 0}}
+
 /* القسم التعريفي */
 .hero{margin-top:18px; background:var(--paper); border:1px solid var(--line); border-radius:20px; box-shadow:var(--shadow); padding:20px clamp(14px,2vw,26px) 22px}
 .hero h1{font-size:clamp(25px,3vw,33px); color:var(--hero)}
@@ -206,6 +220,17 @@ svg text{font-family:"Zain","Tahoma",sans-serif}
 </header>
 
 <div class="wrap">
+  <section class="cover-slide" aria-labelledby="cover-title">
+    <div class="cover-content">
+      <img class="cover-logo" src="SPF_logo_gold.svg" alt="شعار صندوق الحماية الاجتماعية">
+      <p class="cover-org">صندوق الحماية الاجتماعية</p>
+      <p class="cover-dept">دائرة النظم التكميلية والادخار</p>
+      <span class="cover-rule" aria-hidden="true"></span>
+      <h1 id="cover-title">ورشة تعريفية حول نظام الادخار</h1>
+      <time class="cover-date" datetime="2026-12">ديسمبر 2026</time>
+    </div>
+  </section>
+
   <section class="hero" aria-labelledby="h1">
     <div class="hero-top">
       <div>
