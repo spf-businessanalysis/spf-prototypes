@@ -121,6 +121,7 @@
     .showcase-tab[data-tone="inspection"] { --tab-accent: var(--plum); }
     .showcase-tab[data-tone="collection"] { --tab-accent: #b06a2c; }
     .showcase-tab[data-tone="housing"] { --tab-accent: #2f7d6b; }
+    .showcase-tab[data-tone="tajawob"] { --tab-accent: #a2455b; }
     .showcase-tab:hover { border-color: color-mix(in srgb, var(--tab-accent) 45%, var(--border)); transform: translateX(-3px); }
     .showcase-tab[aria-selected="true"] { border-color: var(--tab-accent); color: var(--ink); background: color-mix(in srgb, var(--tab-accent) 8%, white); }
     .showcase-tab[aria-selected="true"]::after { position: absolute; inset-inline-start: 0; inset-block-end: 0; width: 100%; height: 3px; background: var(--tab-accent); content: ""; transform-origin: right; animation: tab-progress 5s linear; }
@@ -129,7 +130,8 @@
     .showcase-tab[aria-selected="true"] .tab-number { color: white; background: var(--tab-accent); }
     .tab-copy strong, .tab-copy span { display: block; }
     .tab-copy strong { font-size: 13px; }
-    .tab-copy span { margin-top: 2px; color: var(--muted); font-size: 9px; }
+    .tab-copy span { margin-top: 2px; color: var(--muted); font-size: 9px; line-height: 1.5;
+      display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
 
     .showcase-stage { min-width: 0; }
     .showcase-panel { height: 100%; }
@@ -140,8 +142,8 @@
       --panel-art: #a9d9c7;
       position: relative;
       display: grid;
-      grid-template-columns: minmax(0, 1.35fr) minmax(235px, .65fr);
-      min-height: 336px;
+      grid-template-columns: minmax(0, 1.5fr) minmax(150px, .5fr);
+      min-height: 0;
       height: 100%;
       overflow: hidden;
       border-radius: 22px;
@@ -155,11 +157,14 @@
     .feature-card[data-tone="inspection"] { --panel-start: #463752; --panel-end: #765f8e; --panel-art: #ddcfea; }
     .feature-card[data-tone="collection"] { --panel-start: #5a3315; --panel-end: #b06a2c; --panel-art: #f4d9bd; }
     .feature-card[data-tone="housing"] { --panel-start: #14453b; --panel-end: #2f7d6b; --panel-art: #bfe6da; }
+    .feature-card[data-tone="tajawob"] { --panel-start: #45202c; --panel-end: #a2455b; --panel-art: #f3ccd7; }
     .feature-card::after { position: absolute; inset-block-start: -170px; inset-inline-start: -120px; width: 430px; height: 430px; border: 1px solid rgba(255,255,255,.12); border-radius: 50%; box-shadow: 0 0 0 60px rgba(255,255,255,.025), 0 0 0 120px rgba(255,255,255,.02); content: ""; }
     .feature-content { position: relative; z-index: 1; display: flex; flex-direction: column; align-items: flex-start; padding: clamp(28px, 5vw, 48px); }
     .feature-owner { display: inline-flex; margin-bottom: 10px; padding: 4px 9px; border: 1px solid rgba(255,255,255,.2); border-radius: 999px; color: rgba(255,255,255,.78); background: rgba(255,255,255,.07); font-size: 9px; font-weight: 600; }
-    .feature-content h2 { max-width: 650px; font-size: clamp(25px, 4vw, 38px); line-height: 1.45; }
-    .feature-content p { max-width: 680px; margin-top: 10px; color: rgba(255,255,255,.8); font-size: 13px; }
+    .feature-content h2 { max-width: 100%; font-size: clamp(22px, 2.6vw, 34px); line-height: 1.35;
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .feature-content p { max-width: 100%; margin-top: 10px; color: rgba(255,255,255,.8); font-size: 13px; line-height: 1.7;
+      display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
     .open-action { display: inline-flex; align-items: center; gap: 9px; margin-top: auto; padding-top: 30px; color: white; font-size: 12px; font-weight: 700; }
     .open-action i { display: grid; width: 31px; height: 31px; place-items: center; border-radius: 50%; color: var(--panel-start); background: white; font-style: normal; transition: transform .18s ease; }
     .feature-card:hover .open-action i { transform: translateX(-4px); }
@@ -174,7 +179,7 @@
     @media (max-width: 900px) {
       .intro { grid-template-columns: 1fr; }
       .showcase { grid-template-columns: 1fr; }
-      .showcase-tabs { grid-template-columns: repeat(5, minmax(140px, 1fr)); overflow-x: auto; padding-bottom: 5px; }
+      .showcase-tabs { grid-template-columns: repeat(3, minmax(0, 1fr)); }
       .showcase-tab { min-height: 72px; }
     }
     @media (max-width: 620px) {
@@ -185,9 +190,24 @@
       .intro { gap: 22px; margin-bottom: 28px; }
       .showcase-heading { align-items: start; flex-direction: column; gap: 3px; }
       .showcase-tabs { grid-template-columns: repeat(2, minmax(0, 1fr)); overflow: visible; }
-      .feature-card { grid-template-columns: 1fr; min-height: 360px; border-radius: 18px; }
+      .feature-card { grid-template-columns: 1fr; min-height: 220px; border-radius: 18px; }
       .feature-visual { display: none; }
       .footer-inner { flex-direction: column; gap: 3px; }
+    }
+    /* ≥901px: الشريط الأيمن (01-03) | البطاقة | الشريط الأيسر (04-06) */
+    @media (min-width: 901px) {
+      .showcase { grid-template-columns: 270px minmax(0, 1fr) 270px; column-gap: 14px; row-gap: 10px;
+        grid-template-rows: repeat(3, 104px); align-content: start; }
+      .showcase-tabs { display: contents; }
+      .showcase-tab:nth-child(-n+3) { grid-column: 1; }
+      .showcase-tab:nth-child(n+4) { grid-column: 3; }
+      .showcase-tab { min-height: 0; height: 104px; }
+      .feature-content { padding: 26px 30px; }
+      .showcase-tab:nth-child(1), .showcase-tab:nth-child(4) { grid-row: 1; }
+      .showcase-tab:nth-child(2), .showcase-tab:nth-child(5) { grid-row: 2; }
+      .showcase-tab:nth-child(3), .showcase-tab:nth-child(6) { grid-row: 3; }
+      .showcase-tab:nth-child(n+4):hover { transform: translateX(3px); }
+      .showcase-stage { grid-column: 2; grid-row: 1 / 4; }
     }
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after { scroll-behavior: auto !important; transition: none !important; }
@@ -222,7 +242,7 @@
     </div>
 
     <section class="showcase" aria-label="الأنظمة والنماذج المتاحة">
-      <div class="showcase-tabs" role="tablist" aria-label="اختيار النظام" aria-orientation="vertical">
+      <div class="showcase-tabs" role="tablist" aria-label="اختيار النظام">
         <button class="showcase-tab" id="tab-saving" type="button" role="tab" aria-selected="false" aria-controls="panel-saving"  data-tone="saving">
           <span class="tab-number">01</span><span class="tab-copy"><strong>نظام الادخار</strong><span>دائرة النظم التكميلية والادخار</span></span>
         </button>
@@ -238,41 +258,51 @@
         <button class="showcase-tab" id="tab-housing" type="button" role="tab" aria-selected="false" tabindex="-1" aria-controls="panel-housing" data-tone="housing">
           <span class="tab-number">05</span><span class="tab-copy"><strong>الإسكان الاجتماعي</strong><span>دائرة السياسات</span></span>
         </button>
+        <button class="showcase-tab" id="tab-tajawob" type="button" role="tab" aria-selected="false" tabindex="-1" aria-controls="panel-tajawob" data-tone="tajawob">
+          <span class="tab-number">06</span><span class="tab-copy"><strong>منصة تجاوب</strong><span>للذكاء وتحسين الخدمات</span></span>
+        </button>
       </div>
 
       <div class="showcase-stage">
         <div class="showcase-panel" id="panel-saving" role="tabpanel" aria-labelledby="tab-saving">
           <a class="feature-card" href="Saving/01-dashboard.html" data-tone="saving">
-            <div class="feature-content"><span class="feature-owner">دائرة النظم التكميلية والادخار</span><h2>نظام الادخار</h2><p>إدارة مساهمات وتحويلات نظام الادخار للمؤمن عليهم، ومتابعة العمليات والحسابات المرتبطة بها ضمن تجربة رقمية موحدة.</p><span class="open-action">استعراض النظام <i aria-hidden="true">←</i></span></div>
+            <div class="feature-content"><span class="feature-owner">دائرة النظم التكميلية والادخار</span><h2>نظام الادخار</h2><p>إدارة مساهمات نظام الادخار وتحويلاته، ومتابعة العمليات والحسابات المرتبطة به.</p><span class="open-action">استعراض النظام <i aria-hidden="true">←</i></span></div>
             <div class="feature-visual" aria-hidden="true"><svg viewBox="0 0 200 200"><rect x="26" y="34" width="148" height="122" rx="16"/><path d="M50 156v14M150 156v14"/><circle cx="96" cy="95" r="34"/><circle cx="96" cy="95" r="11"/><path d="M96 61v13M96 116v13M62 95h13M117 95h13M148 74v42"/></svg></div>
           </a>
         </div>
 
         <div class="showcase-panel" id="panel-injuries" role="tabpanel" aria-labelledby="tab-injuries" hidden>
           <a class="feature-card" href="Directorate-WorkInjuries/index.html" data-tone="injuries">
-            <div class="feature-content"><span class="feature-owner">مديرية إصابات العمل والأمراض المهنية والشؤون الطبية</span><h2>إصابات العمل</h2><p>إدارة إصابات العمل والأمراض المهنية واللجان الطبية، وربط مراحل التسجيل والدراسة والقرار والمتابعة.</p><span class="open-action">استعراض النظام <i aria-hidden="true">←</i></span></div>
+            <div class="feature-content"><span class="feature-owner">مديرية إصابات العمل والأمراض المهنية والشؤون الطبية</span><h2>إصابات العمل</h2><p>إدارة إصابات العمل والأمراض المهنية واللجان الطبية، ومتابعة قراراتها.</p><span class="open-action">استعراض النظام <i aria-hidden="true">←</i></span></div>
             <div class="feature-visual" aria-hidden="true"><svg viewBox="0 0 200 200"><rect x="28" y="50" width="144" height="122" rx="18"/><path d="M68 50V30h64v20M72 105h56M100 77v56"/></svg></div>
           </a>
         </div>
 
         <div class="showcase-panel" id="panel-inspection" role="tabpanel" aria-labelledby="tab-inspection" hidden>
           <a class="feature-card" href="Inspection/index.html" data-tone="inspection">
-            <div class="feature-content"><span class="feature-owner">دائرة التفتيش</span><h2>نظام التفتيش</h2><p>إدارة الزيارات والشكاوى والاعتراضات وطلبات الخدمات، ومتابعة الإجراءات والنتائج ضمن مسارات مترابطة.</p><span class="open-action">استعراض النظام <i aria-hidden="true">←</i></span></div>
+            <div class="feature-content"><span class="feature-owner">دائرة التفتيش</span><h2>نظام التفتيش</h2><p>إدارة الزيارات والشكاوى والاعتراضات، ومتابعة إجراءاتها ونتائجها.</p><span class="open-action">استعراض النظام <i aria-hidden="true">←</i></span></div>
             <div class="feature-visual" aria-hidden="true"><svg viewBox="0 0 200 200"><circle cx="84" cy="82" r="48"/><path d="m120 118 50 50M68 82l13 13 27-31"/></svg></div>
           </a>
         </div>
 
         <div class="showcase-panel" id="panel-collection" role="tabpanel" aria-labelledby="tab-collection" hidden>
           <a class="feature-card" href="Collection-Methods/collection-framework-v4.html" data-tone="collection">
-            <div class="feature-content"><span class="feature-owner">دائرة الاشتراكات</span><h2>إطار رفع كفاءة آليات التحصيل</h2><p>إطار عملي لدائرة الاشتراكات ينظم معالجة المتأخرات، وتصنيف جهات العمل، والتصعيد والحظر التدريجي، ومتابعة نتائج التحسين.</p><span class="open-action">استعراض الإطار <i aria-hidden="true">←</i></span></div>
+            <div class="feature-content"><span class="feature-owner">دائرة الاشتراكات</span><h2>رفع كفاءة التحصيل</h2><p>إطار ينظّم معالجة المتأخرات وتصنيف جهات العمل والتصعيد التدريجي.</p><span class="open-action">استعراض الإطار <i aria-hidden="true">←</i></span></div>
             <div class="feature-visual" aria-hidden="true"><svg viewBox="0 0 200 200"><rect x="34" y="22" width="132" height="156" rx="22"/><path d="M66 62h68M66 88h40M66 138l24-27 18 15 30-38"/><circle cx="66" cy="138" r="7" fill="currentColor" stroke="none"/><circle cx="90" cy="111" r="7" fill="currentColor" stroke="none"/><circle cx="108" cy="126" r="7" fill="currentColor" stroke="none"/><circle cx="138" cy="88" r="7" fill="currentColor" stroke="none"/></svg></div>
           </a>
         </div>
 
         <div class="showcase-panel" id="panel-housing" role="tabpanel" aria-labelledby="tab-housing" hidden>
           <a class="feature-card" href="Social-Housing/social-housing-v1.html" data-tone="housing">
-            <div class="feature-content"><span class="feature-owner">دائرة السياسات</span><h2>الإسكان الاجتماعي</h2><p>مرئيات تحليل الأعمال بشأن نقل ملف الإسكان الاجتماعي إلى الصندوق، وتحويل مقترح السياسات إلى حالة عمل قابلة للتنفيذ.</p><span class="open-action">استعراض المرئيات <i aria-hidden="true">←</i></span></div>
+            <div class="feature-content"><span class="feature-owner">دائرة السياسات</span><h2>الإسكان الاجتماعي</h2><p>مرئيات تحليل الأعمال بشأن نقل ملف الإسكان الاجتماعي إلى الصندوق.</p><span class="open-action">استعراض المرئيات <i aria-hidden="true">←</i></span></div>
             <div class="feature-visual" aria-hidden="true"><svg viewBox="0 0 200 200"><path d="M30 92 100 38l70 54"/><path d="M48 86v74h104V86"/><path d="M84 160v-42h32v42"/><path d="M64 104h20M116 104h20"/></svg></div>
+          </a>
+        </div>
+
+        <div class="showcase-panel" id="panel-tajawob" role="tabpanel" aria-labelledby="tab-tajawob" hidden>
+          <a class="feature-card" href="tajawob/index.html" data-tone="tajawob">
+            <div class="feature-content"><span class="feature-owner">تحليل طلبات المستفيدين وتحسين الخدمات</span><h2>منصة تجاوب</h2><p>تحليل طلبات المستفيدين بالذكاء الاصطناعي لاستخراج المشكلات وأسبابها وفرص التحسين.</p><span class="open-action">استعراض المنصة <i aria-hidden="true">←</i></span></div>
+            <div class="feature-visual" aria-hidden="true"><svg viewBox="0 0 200 200"><rect x="26" y="34" width="148" height="104" rx="26"/><path d="M72 138v28l30-28"/><path d="M100 66l10 20 20 10-20 10-10 20-10-20-20-10 20-10z"/></svg></div>
           </a>
         </div>
       </div>
