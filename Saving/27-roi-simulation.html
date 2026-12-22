@@ -441,8 +441,9 @@
         }
 
         /* دفتر السنة: مساران متوازيان، لكل منهما رصيده ومعامله.
-           في كل شهر يُحتسب العائد على الرصيد الافتتاحي (المرحّل من الشهر السابق)،
-           ثم يُضاف إيداع الشهر فيبدأ استحقاقه من الشهر التالي — الطريقة 1 في وثيقة المتطلبات. */
+           في كل شهر يُحتسب العائد على وعاء العائد IBal = OBal − W، أي الرصيد الافتتاحي
+           (المرحّل من الشهر السابق) بعد خصم المبالغ المصروفة خلال الشهر، ثم يُضاف إيداع الشهر
+           فيبدأ استحقاقه من الشهر التالي — المنهجية الاكتوارية المعتمدة ٥.١. */
         function buildLedger() {
             var R = annualRates(), C = carryParts();
             var mand = mandMonthly();
@@ -450,20 +451,23 @@
             var balM = C.m, balV = C.v;
             var rows = [], gM = 0, gV = 0, depM = 0, depV = 0;
             for (var m = 1; m <= 12; m++) {
-                var opt = TX.filter(function (t) { return t.m === m; })
-                            .reduce(function (a, t) { return a + (t.kind === 'in' ? 1 : -1) * t.amount; }, 0);
-                /* يبدأ استحقاق الإيداع من الشهر التالي، فيُحتسب عائد الشهر
-                   على الرصيد الافتتاحي وحده، ثم يُضاف إيداع الشهر بعده. */
+                var txs = TX.filter(function (t) { return t.m === m; });
+                var optIn  = txs.reduce(function (a, t) { return a + (t.kind === 'in'  ? t.amount : 0); }, 0);
+                var optOut = txs.reduce(function (a, t) { return a + (t.kind === 'out' ? t.amount : 0); }, 0);
+                var opt = optIn - optOut;
+                /* وعاء العائد = الرصيد الافتتاحي ناقص المبالغ المصروفة خلال الشهر (IBal = OBal − W).
+                   فالإيداع D لا يدخل وعاء شهره ويبدأ أثره من الشهر التالي، أما الصرف W فيُخصم
+                   من وعاء شهره نفسه بغض النظر عن تاريخه داخل الشهر — المنهجية الاكتوارية ٥.١. */
                 var openM = balM, openV = balV;
                 var mandM = mandFor(m);
-                var baseM = openM, baseV = openV;
+                var baseM = openM, baseV = openV - optOut;
                 var gainM = baseM * fM, gainV = baseV * fV;
-                balM = openM + gainM + mandM; balV = openV + gainV + opt;
+                balM = openM + gainM + mandM; balV = openV - optOut + gainV + optIn;
                 gM += gainM; gV += gainV; depM += mandM; depV += opt;
                 rows.push({
                     m: m, days: mandDays(m), partial: isPartial(m),
-                    M: { open: openM, dep: mandM, base: baseM, gain: gainM, close: balM },
-                    V: { open: openV, dep: opt, base: baseV, gain: gainV, close: balV },
+                    M: { open: openM, dep: mandM, wd: 0, base: baseM, gain: gainM, close: balM },
+                    V: { open: openV, dep: optIn, wd: optOut, base: baseV, gain: gainV, close: balV },
                     open: openM + openV, mand: mandM, opt: opt, dep: mandM + opt,
                     base: baseM + baseV, gain: gainM + gainV, close: balM + balV
                 });
@@ -548,10 +552,11 @@
                 + "<div class=\"mc-row base\"" + tip((m === 1
                     ? "رصيد مرحّل من العام السابق: "
                     : "رصيد نهاية " + MONTHS[i - 1] + " منقولًا إلى " + name + ": ")
-                    + omr(LR.open) + " ر.ع — وهو وحده أساس احتساب عائد هذا الشهر")
+                    + omr(LR.open) + " ر.ع — ومنه تُخصم المبالغ المصروفة خلال الشهر ليتكوَّن وعاء احتساب العائد")
                   + "><span class=\"mc-lbl\">" + prev + "</span>"
                   + "<span class=\"mc-val\">" + omr(LR.open) + "</span></div>"
-                + "<div class=\"mc-row gain\"" + tip(omr(LR.open) + " × " + L.factorM.toFixed(8) + " = " + omr(LR.gain) + " ر.ع") + ">"
+                + "<div class=\"mc-row gain\"" + tip("وعاء العائد " + omr(LR.base) + " (الرصيد الافتتاحي " + omr(LR.open)
+                    + (LR.wd ? " ناقص المصروف " + omr(LR.wd) : "") + ") × " + L.factorM.toFixed(8) + " = " + omr(LR.gain) + " ر.ع") + ">"
                   + "<span class=\"mc-lbl\">عائد الشهر</span>"
                   + "<span class=\"mc-val\">" + omr(LR.gain) + "</span></div>"
                 + "<div class=\"mc-row late\"" + tip("إلزامي " + omr(LR.mand) + " + اختياري " + omr(LR.opt)
@@ -578,10 +583,10 @@
                 + "<div class=\"mc-row head\"><span class=\"mc-lbl\"></span>"
                     + "<span class=\"mc-val m\">إلزامي</span><span class=\"mc-val v\">اختياري</span></div>"
                 + line("base", prev, LR.M.open, LR.V.open,
-                    "رصيد كل مسار عند بداية " + name + " — وهو وحده أساس احتساب عائد الشهر، ولا يختلط مسار بالآخر")
+                    "رصيد كل مسار عند بداية " + name + " — ومنه تُخصم المبالغ المصروفة خلال الشهر ليتكوَّن وعاء الاحتساب، ولا يختلط مسار بالآخر")
                 + line("gain", "العائد", LR.M.gain, LR.V.gain,
-                    "إلزامي: " + omr(LR.M.open) + " × " + L.factorM.toFixed(8) + " = " + omr(LR.M.gain)
-                    + "  |  اختياري: " + omr(LR.V.open) + " × " + L.factorV.toFixed(8) + " = " + omr(LR.V.gain))
+                    "إلزامي: " + omr(LR.M.base) + " × " + L.factorM.toFixed(8) + " = " + omr(LR.M.gain)
+                    + "  |  اختياري: " + omr(LR.V.base) + (LR.V.wd ? " (بعد خصم المصروف " + omr(LR.V.wd) + ")" : "") + " × " + L.factorV.toFixed(8) + " = " + omr(LR.V.gain))
                 + line("late", "+ مودَع", LR.M.dep, LR.V.dep,
                     "إيداع " + name + ": إلزامي " + omr(LR.M.dep) + " واختياري " + omr(LR.V.dep) + " — " + startsTxt(i))
                 + line("tot", "الرصيد بعده", LR.M.close, LR.V.close,
@@ -716,10 +721,11 @@
         /* القاعدة المعتمدة لبدء استحقاق العائد على الحركات */
         function startRuleNote() {
             return '<span class="fb-note rule has-tip" data-bs-toggle="tooltip" title="'
-                + esc('إيداع أو سحب أي شهر يبدأ أثره من أول الشهر التالي، فلا يدخل في أساس احتساب عائد شهره. '
-                      + 'وعليه لا يستحق إيداع ديسمبر عائدًا عن السنة نفسها، ويبدأ احتسابه من يناير التالي. '
-                      + 'وهذا موافق للطريقة الأولى في وثيقة متطلبات الأعمال.') + '">'
-                + '<i class="fas fa-forward"></i> الإيداع يبدأ عائده من الشهر التالي</span>';
+                + esc('الإيداع والسحب لا يُعاملان معاملة واحدة: إيداع الشهر لا يدخل وعاء احتساب عائد شهره ويبدأ أثره من أول الشهر التالي، '
+                      + 'فلا يستحق إيداع ديسمبر عائدًا عن السنة نفسها ويبدأ احتسابه من يناير التالي. '
+                      + 'أما المبلغ المصروف فيُخصم من وعاء احتساب عائد شهره نفسه بغض النظر عن تاريخه داخل الشهر، '
+                      + 'فلا يستحق المدخر عائدًا على مبلغ خرج من حسابه. وهذا موافق للمنهجية الاكتوارية المعتمدة (٥.١) وللمرفق رقم (1) من الدليل الاسترشادي.') + '">'
+                + '<i class="fas fa-forward"></i> الإيداع من الشهر التالي · الصرف من شهره</span>';
         }
 
         function renderFactorBar(L) {
