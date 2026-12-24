@@ -1,0 +1,1898 @@
+﻿────────────────────────────────────────────────────────────────────────
+النقطة 1: مدة المائة والثمانين شهرًا 
+────────────────────────────────────────────────────────────────────────
+■ خلفية المسألة: المادة 143 بند (3) من القانون تجعل من حالات الاستحقاق: "سداد اشتراكات أو إيداعات شهرية مدة لا تقل عن (180) مائة وثمانين شهرًا".
+■ ما ورد في الوثيقة الاكتوارية النهائية: احتساب ال 180 شهرا يكون من بداية أول عملية ايداع بغض النظر عن انتظام الايداعات الشهرية بعد ذلك وهذا يتطلب توضيح لأنه يتعارض مع نص الماده القانونية
+■ شرح الفارق وأثره
+   1. الأثر على حجم الفئة المستحقة: بالأشهر المنقضية يصبح كل من مضى على أول إيداع له خمس عشرة سنة مستحقًا، ولو لم يودع بعدها شيئًا.
+   2. الأثر على العامل غير العماني وهو على رأس عمله: المراجعة القانونية تشير إلى أن الاستحقاق يصبح قائمًا أثناء العمل. وهذا يفتح بابًا لصرف المدخرات الإلزامية دون انتهاء علاقة العمل، وهو خلاف الفلسفة التي بُني عليها النظام بوصفه بديلًا عن مكافأة
+      نهاية الخدمة.
+■ القرار المطلوب
+المسألة انتقلت من خلاف بين الوثائق إلى قرار مجلس إدارة، استنادًا إلى الفقرة الأخيرة من المادة 143: "ويجوز بقرار من المجلس إضافة أو تعديل حالات الاستحقاق، على أن يبين القرار أسس وضوابط الاستحقاق".
+وينبغي عند العرض على المجلس التنبيه إلى الأثر الثاني أعلاه (الاستحقاق أثناء العمل).
+────────────────────────────────────────────────────────────────────────
+النقطة 3: الدورية ربع السنوية للدفعات: تم تضمين هذا الخيار ضمن الخيارات المتاحة
+────────────────────────────────────────────────────────────────────────
+────────────────────────────────────────────────────────────────────────
+النقطة 4: موعد أول دفعة ومعادلات القسط
+────────────────────────────────────────────────────────────────────────
+■ خلفية المسألة
+نُفِّذ بالأمس تعديل على القاعدة BR-DIS-01A يجعل القسط الأول يُصرف عند اعتماد الطلب لا في الشهر التالي له، وأُسند ذلك إلى "البند 6.6" من المنهجية الاكتوارية.
+
+■ ما في الوثيقة الاكتوارية النهائية
+لا يوجد بند 6.6 إطلاقًا. فأقسام البند السادس هي:
+   6.1 متى يستحق المدخر
+   6.2 قبل الاستحقاق
+   6.3 فائض الاشتراكات
+   6.4 مبلغ الاستحقاق
+   6.5 كيف تُصرف الأموال
+وينتهي البند السادس عند 6.5.
+
+وقد حُذفت عبارة "annuity-due" وعبارة "الدفعة الأولى عند الاستحقاق" وجميع المعادلات. وحلّ محلها في جدول ترتيبات الصرف: "Payment commencement | START MONTH AND YEAR" أي أن المدخر هو من يحدد شهر وسنة بدء الصرف.
+وأُحيلت المعادلات إلى مورد خارجي، بالنص:
+   "The detailed payment options, calculation methodology, mathematical formulas and programming specifications CAN BE PRODUCED BY AI ENGINE LIKE CHAT GPT — Programmed Withdrawal Calculator."
+
+■ ما في وثيقة متطلبات الأعمال
+القاعدة BR-DIS-01A بعد التعديل:
+   "عند اعتماد الصرف على أقساط، يُحدَّد عدد الأقساط مسبقًا، ويُقسَّم المبلغ المعتمد بالتساوي عليها، ويُصرف القسط الأول في بداية مدة الصرف أي عند اعتماد الطلب، لا في الشهر التالي له، فتقع كل دفعة في أول فترتها وفق المنهجية الاكتوارية المعتمدة (البند 6.6)، ولا يجوز أن تقل قيمة القسط عن الحد الأدنى الشهري المحدد في إعدادات النظام."
+
+■ شرح الفارق وأثره
+   1. الإحالة إلى "البند 6.6" صارت تشير إلى بند غير موجود في الوثيقة النهائية. فيجب تصحيحها أو حذفها.
+   2. مبدأ "القسط الأول عند الاعتماد" لم يعد له سند. فالوثيقة النهائية تجعل تاريخ البدء من اختيار المدخر، وهو مفهوم ثالث مختلف عن "الشهر التالي للاعتماد" وعن "عند الاستحقاق".
+   3. معادلات احتساب القسط حُذفت. وقد كانت هي الأساس الذي قارنّا به القسمة بالتساوي. فالآن لا توجد في الوثيقة الاكتوارية معادلة صريحة لاحتساب قيمة القسط، وإنما إحالة إلى أداة ذكاء اصطناعي.
+ويترتب على الأثر الثالث أن القرار الذي اتخذتموه بالإبقاء على القسمة بالتساوي صار أقل تعارضًا مع الوثيقة الاكتوارية، لأن البديل المحدد الذي كانت تعرضه لم يعد موجودًا فيها.
+
+■ القرار المطلوب
+   أ. تصحيح الإحالة في BR-DIS-01A.
+   ب. تحديد موعد بدء الصرف: عند الاعتماد، أم في الشهر التالي، أم بتاريخ يختاره المدخر كما في الوثيقة النهائية.
+   ج. التنبيه على إحالة المعادلات إلى أداة ذكاء اصطناعي، فهي لا تصلح سندًا لبناء محرك مالي (انظر القسم السادس).
+────────────────────────────────────────────────────────────────────────
+النقطة 5: ضمان التراكم - توقيت الفحص وتصحيح أرقام المثال
+────────────────────────────────────────────────────────────────────────
+
+■ خلفية المسألة
+ضمان التراكم (G) هو القاعدة التي نُفِّذت في وثيقة متطلبات الأعمال تحت القاعدتين BR-DIS-12 و BR-DIS-13، ومفادها أن العامل غير العماني يستحق الأعلى بين رصيده الفعلي وقيمة الضمان المحتسبة على كل الاشتراكات المستحقة على جهة العمل - سُددت أم لم تُسدَّد - بعائد 2٪ سنويًا، ويغطي الاحتياطي الثاني الفرق.
+
+■ الفارق الأول: توقيت الاحتساب
+ما ورد في الوثيقة الاكتوارية النهائية (البند 6.4):
+   "The accumulation guarantee shall be CALCULATED AT THE END OF EACH CALENDAR YEAR AND RECALCULATED AT ENTITLEMENT."
+وفي مؤشرات شاشة المدخر:
+   "Accumulation guarantee | The latest calculated accumulation guarantee (G), THE CALCULATION DATE and any applicable estimated guarantee top-up from Reserve 2."
+ما كان في النسخة السابقة:
+   "G is CHECKED ONCE, AT ENTITLEMENT."
+ما في وثيقة متطلبات الأعمال (BR-DIS-12):
+   "ويُجرى هذا الفحص مرة واحدة عند الاستحقاق لا شهريًا"
+
+الشرح والأثر:
+تحوّل الضمان من رقم يُحتسب مرة واحدة عند الصرف إلى قيمة تُحتسب في نهاية كل سنة ميلادية وتُعرض للمدخر مع تاريخ احتسابها، ثم يُعاد احتسابها عند الاستحقاق. وهذا يستلزم:
+   - تعديل BR-DIS-12 لتغيير دورية الفحص.
+   - إضافة دورة سنوية لاحتساب الضمان لكل عامل غير عماني.
+   - إضافة مؤشر في شاشة المدخر يعرض القيمة وتاريخها والتكملة المقدرة.
+
+■ الفارق الثاني: تصحيح أرقام المثال
+المثال في الوثيقة النهائية:
+   "Example: C = OMR 90 each month of 2028 (n = 12), March never paid, r2(2028) = 3%.
+      CBal2: 11 contributions paid, at 3%  =  1,002.748
+      G: 12 contributions due, at 2%       =  1,089.859
+      Ent2 = max(CBal2, G)                 =  1,089.859
+      Top-up from Reserve 2                =     87.111"
+
+والمثال في النسخة السابقة كان:
+      G                                    =  1,089.864
+      Top-up from Reserve 2                =     87.116
+
+الشرح والتحقق:
+ولهذا التحقق أثر على البند المؤجّل الخاص بالقطع عند المنزلة الثالثة: فالوثيقة الاكتوارية تقطع في كل مواضعها، ومثالها الآن يثبت ذلك عدديًا. فإذا أُريد لوثيقة متطلبات الأعمال أن تتوافق مع الوثيقة الاكتوارية لزم تصحيح المثال التطبيقي فيها ليستعمل القطع لا التقريب.
+
+■ الفارق الثالث: الصيغة الرياضية
+الوثيقة النهائية تورد الصيغة الأساسية:
+   G = مجموع [ C(i) × (1.02)^((n-i)/12) ]  من i = 1 إلى n
+ثم تورد صيغة ثانية معدَّلة لحالة الخصومات (انظر النقطة 21):
+   G = مجموع [ C(i) × (1.02)^((n-1)/12) - W(i) × (1.02)^((n-1)/12) ]
+ملاحظة: الصيغة الثانية كما وردت في الوثيقة تستعمل الأس (n-1) بدل (n-i)، وهو على الأرجح خطأ مطبعي، لأن الأس يجب أن يعتمد على رقم الشهر i لا أن يكون ثابتًا. ويُستحسن التنبيه عليه.
+
+والوثيقة تؤكد أن الاحتساب الفعلي يكون شهرًا بشهر:
+   "The actual calculation shall be performed month by month using the same calculation and rounding methodology as the account balance."
+وهو ما نُفِّذ في BR-DIS-13.
+
+■ القرار المطلوب
+   أ. تعديل BR-DIS-12 بتغيير دورية الفحص إلى: نهاية كل سنة ميلادية مع إعادة الاحتساب عند الاستحقاق.
+   ب. إضافة مؤشر الضمان وتاريخ احتسابه إلى متطلبات الشاشات.
+   ج. النظر في تصحيح المثال التطبيقي للقطع (البند المؤجّل سابقًا).
+   د. التنبيه على الخطأ المطبعي في الصيغة الثانية.
+════════════════════════════════════════════════════════════════════════
+   القسم الثاني: تغيير جوهري في بنية الحسابات  (النقاط 6 - 11)
+════════════════════════════════════════════════════════════════════════
+────────────────────────────────────────────────────────────────────────
+النقطة 6: تحويل الحساب الثاني إلى الحساب الأول عند الاستحقاق
+────────────────────────────────────────────────────────────────────────
+■ المفهوم الجديد
+في النسخة السابقة كان الحسابان يبقيان قائمين، ويُصرف للعامل مجموع
+رصيديهما. أما في النسخة النهائية فقد تغيّر المسار كليًا: الحساب
+الثاني لا يُصرف منه مباشرة، وإنما يُحوَّل رصيده المستحق إلى الحساب
+الأول، ثم يُصرف للعامل من الحساب الأول وحده.
+
+
+■ النص الحرفي (البند 3.3)
+
+   "Upon satisfaction of the applicable entitlement conditions and
+    receipt of the required employer approval, THE AMOUNT AT
+    ENTITLEMENT FROM ACCOUNT 2, INCLUDING ANY APPLICABLE ACCUMULATION
+    GUARANTEE TOP-UP, SHALL BE TRANSFERRED TO ACCOUNT 1."
+
+وفي البند 6.4:
+
+   "However, the process of paying CBal2(m, y) is different since it
+    requires employer approval. After the employer approves the
+    payment, the amount at entitlement from Account 2 shall be
+    transferred to Account 1, AND THE BENEFICIARY WILL HAVE ONLY ONE
+    ACCOUNT FROM WHICH TO WITHDRAW."
+
+وتفصيل خطوات التحويل في البند 6.4:
+
+   "- The Account 2 balance shall be calculated, including the
+      applicable investment return for the month in which the transfer
+      takes place.
+    - The accumulation guarantee shall be calculated for the
+      corresponding period.
+    - The amount at entitlement shall be determined as the higher of
+      the Account 2 balance and the accumulation guarantee.
+    - Any required accumulation guarantee top-up shall be financed
+      from Reserve 2.
+    - The amount at entitlement from Account 2 shall be transferred
+      to Account 1.
+    - THE ACCOUNT 2 SAVINGS BALANCE SHALL BECOME ZERO FOLLOWING THE
+      TRANSFER.
+    - The transferred amount shall earn the applicable Account 1
+      investment return from the following month.
+    - Investment returns shall not be credited twice for the same
+      month."
+
+
+■ معالجة العائد في شهر التحويل
+
+النص الحرفي (البند 5.5):
+
+   "- The eligible savings balance transferred from Account 2 shall
+      earn the applicable Account 2 investment return (r2) FOR THE
+      MONTH IN WHICH THE TRANSFER TAKES PLACE.
+    - The investment return for the transfer month shall be calculated
+      and credited at the time of transfer.
+    - The transferred amount shall earn the applicable Account 1
+      investment return (r1) FROM THE FOLLOWING MONTH.
+    - The transferred amount shall NOT earn investment returns from
+      BOTH ACCOUNTS FOR THE SAME MONTH.
+    - Investment returns already included in the accumulation
+      guarantee shall not be credited twice.
+    - The transferred amount shall be EXCLUDED FROM THE ANNUAL
+      VOLUNTARY DEPOSIT LIMITS.
+    - The original source and calculation history of the transferred
+      savings shall be retained."
+
+والمثال التوضيحي في الوثيقة: إذا تم التحويل في 15 يوليو:
+
+      يونيو            ->  عائد الحساب الثاني (r2)
+      يوليو (شهر التحويل) ->  عائد الحساب الثاني (r2)
+      أغسطس فما بعده     ->  عائد الحساب الأول (r1)
+
+الشرح:
+القاعدة مصمَّمة لمنع أمرين: انقطاع العائد في شهر التحويل، وازدواج
+العائد بحساب عائد الحسابين معًا عن الشهر نفسه. فشهر التحويل يُنسب
+بأكمله للحساب الثاني، والشهر التالي فصاعدًا للحساب الأول.
+
+
+■ ما في وثيقة متطلبات الأعمال
+
+لا يرد فيها هذا المفهوم إطلاقًا. فالحسابان عندها وعاءان ماليان على
+مستوى الصندوق مع حساب شخصي موحد للمدخر، والصرف يتم من الرصيد المستحق
+مباشرة دون تحويل بينهما.
+
+
+■ شرح الأثر
+
+هذا تغيير معماري كامل يمسّ:
+   - تصميم الحسابات وبنية البيانات (حساب يصير رصيده صفرًا مع بقاء
+     سجلاته).
+   - القيود المحاسبية والفصل بين الحسابين الماليين.
+   - شاشات الصرف ومسار الطلب.
+   - سجل المعاملات (يجب حفظ المصدر الأصلي وتاريخ الاحتساب).
+   - محرك احتساب العائد (نسبة مختلفة لشهر التحويل).
+   - استبعاد المبلغ المحوَّل من الحد السنوي للإيداعات الاختيارية.
+
+وهو أكبر فارق في هذا الحصر من حيث حجم العمل المترتب عليه.
+
+
+■ القرار المطلوب
+
+اعتماد آلية التحويل وإدراجها في وثيقة متطلبات الأعمال، أم الإبقاء على
+الآلية الحالية. ويُنبَّه إلى أن اعتمادها يترتب عليه إعادة نظر في عدة
+قواعد قائمة.
+
+
+────────────────────────────────────────────────────────────────────────
+النقطة 7: موافقة جهة العمل شرطًا للصرف من الحساب الثاني
+────────────────────────────────────────────────────────────────────────
+
+■ المفهوم
+
+الوثيقة النهائية تجعل موافقة جهة العمل شرطًا لازمًا قبل صرف أو تحويل
+رصيد الحساب الثاني. وهذا يختلف عن "الإفادة بالمطالبات" الواردة في
+وثيقة متطلبات الأعمال.
+
+
+■ النص الحرفي (البند 2.4)
+
+   "Where employer approval is required for payment from Account 2,
+    APPROVAL SHALL BE OBTAINED FROM THE MEMBER'S LAST EMPLOYER.
+
+    Upon termination of employment, A PREVIOUS EMPLOYER MAY BE
+    PERMITTED TO SUBMIT ANY OUTSTANDING FINANCIAL CLAIMS AGAINST THE
+    WORKER THROUGH THE ELECTRONIC SYSTEM BEFORE THE WORKER MOVES TO
+    ANOTHER EMPLOYER.
+
+    The mechanism for submitting, verifying and settling such claims,
+    including the applicable time limits and the treatment of disputed
+    claims, shall be established in accordance with the applicable
+    legal provisions and approved procedures.
+
+    they cover the following cases:
+    - The employer does not respond to the settlement request: after
+      certain time, it should be automatically paid.
+    - The employer has ceased operations or become insolvent:
+      automatically paid.
+    - The member has multiple employers: Approval from all employers
+    - A previous employer has outstanding claims against the worker:
+      after payment, previous employer should go to the legal
+      procedures.
+    - The worker disputes a financial claim: should be settle by the
+      current procedures.
+    - Death or permanent disability of the worker: To agree with
+      Ministry of labour how to deal with it in case there is claim
+      from the employer.
+    - The worker has already left Oman: to be paid after finishing all
+      the procedures of settling the case."
+
+
+■ ما في وثيقة متطلبات الأعمال
+
+   "عند انتقال طلب صرف العامل غير العماني إلى المعالجة في أي من
+    المسارين، يُحال الطلب أولًا إلى جهة العمل لتفيد بأي مستحقات غير
+    مسددة لها على العامل، مع إرفاق ما يثبتها، وتصبح حالة الطلب
+    بانتظار رد جهة العمل على المستحقات.
+
+    لجهة العمل مهلة 10 أيام عمل للرد، وهي مدة مقترحة قابلة للتهيئة من
+    إعدادات النظام. ويجوز لجهة العمل أن تفيد بعدم وجود مستحقات.
+
+    إذا انقضت المهلة دون رد، يكمل الموظف المختص معالجة الطلب
+    بالمعلومات المتاحة."
+
+
+■ شرح الفارق وأثره
+
+   1. الفرق بين "إفادة" و"موافقة": في وثيقة المتطلبات جهة العمل تُدلي
+      بمعلومة ثم يتخذ الموظف القرار. وفي الوثيقة الاكتوارية موافقة
+      جهة العمل ركن في الإجراء، والصرف موقوف عليها.
+
+   2. تعدد جهات العمل: الوثيقة الاكتوارية تشترط موافقة الجميع، وهو
+      ما يعني أن تعطّل جهة واحدة يوقف الصرف.
+
+   3. المطالبات قبل الانتقال: مسار زمني جديد تمامًا - جهة العمل
+      السابقة تُقدّم مطالباتها إلكترونيًا قبل انتقال العامل إلى جهة
+      عمل أخرى، لا عند الصرف. وهذا يعني واجهة ومسارًا جديدين يعملان
+      عند انتهاء كل علاقة عمل لا عند طلب الصرف.
+
+   4. المطالبات بعد الصرف: الوثيقة الاكتوارية تقرر في حالة مطالبات
+      جهة العمل السابقة أن يُدفع للعامل أولًا ثم تلجأ جهة العمل
+      للإجراءات القانونية. وهذا عكس ما في وثيقة المتطلبات التي تُدرج
+      مبلغ التسوية ضمن الالتزامات قبل احتساب صافي مبلغ الصرف.
+
+   5. حالات الوفاة والعجز: مُعلَّقة على اتفاق مع وزارة العمل، أي أنها
+      غير محسومة بعد.
+
+   6. صياغة الحالات السبع في الوثيقة الاكتوارية صياغة مسوَّدة
+      (عبارات مثل "after certain time" و"should be" و"To agree with")
+      ولا تحدد مدة الرد ولا الضوابط. فهي بيان نوايا لا قاعدة جاهزة.
+
+
+■ القرار المطلوب
+
+   أ. هل تُعتمد "الموافقة" بدل "الإفادة"؟ وهو قرار سياسات لا تفصيل
+      فني، لأنه ينقل سلطة إيقاف الصرف إلى جهة العمل.
+   ب. تحديد مدة الرد قبل الدفع التلقائي.
+   ج. حسم ترتيب المطالبة مع الصرف: قبل الصرف أم بعده.
+   د. استكمال حالات الوفاة والعجز مع وزارة العمل.
+
+
+────────────────────────────────────────────────────────────────────────
+النقطة 8: جميع المدفوعات من الحساب الأول ولا سحب مباشر من الثاني
+────────────────────────────────────────────────────────────────────────
+
+■ النص الحرفي
+
+في البند 3.3:
+   "ALL PAYMENTS TO MEMBERS SHALL BE MADE FROM ACCOUNT 1."
+
+وفي جدول مقارنة الحسابين (البند 3.1)، صف "Withdrawals":
+   الحساب الأول: "Permitted subject to applicable entitlement and
+                  withdrawal conditions"
+   الحساب الثاني: "NO DIRECT WITHDRAWALS BY THE MEMBER. The amount at
+                  entitlement shall be transferred to Account 1
+                  following the required employer approval."
+
+وفي البند 6.5:
+   "All payments shall be made from Account 1."
+
+وفي المنهجية الفنية (البند 10.3) رقم 14:
+   "Payment account | Make all payments to members from Account 1,
+    following the transfer of the amount at entitlement from Account 2,
+    where applicable."
+
+
+■ ما في وثيقة متطلبات الأعمال
+
+لا تميّز وجهة الصرف بين الحسابين، والصرف يكون لكامل الرصيد المستحق.
+
+
+■ شرح الأثر - وأثر مهم على قائمة النقاش السابقة
+
+هذا البند يُسقط تلقائيًا البند رقم 6 من قائمة النقاش التي أُعدّت
+للمختصين (ترتيب السحب التناسبي من الحسابين). ذلك أن السؤال كان: من أي
+الحسابين تُخصم الدفعة الدورية؟ وقد صار الجواب: لا يوجد سحب من
+حسابين أصلًا، بل تحويل من الثاني إلى الأول ثم صرف من الأول وحده.
+
+فالبند 6 من قائمة النقاش يُحذف، ويحل محله بند التحويل (النقطة 6 من
+هذا الحصر).
+
+
+■ القرار المطلوب
+
+مرتبط بالنقطة 6. فاعتماد آلية التحويل يستلزم اعتماد هذا الحكم معه.
+
+
+────────────────────────────────────────────────────────────────────────
+النقطة 9: حالة إتاحة السحب على مستوى الحساب
+────────────────────────────────────────────────────────────────────────
+
+■ المفهوم
+
+بدل فحص الأهلية لحظةَ تقديم الطلب، تجعل الوثيقة النهائية للحساب
+الأول حالة دائمة ظاهرة: متاح للسحب أو غير متاح للسحب.
+
+
+■ النص الحرفي (البند 3.4)
+
+   "Account 1 shall have one of the following withdrawal statuses:
+    - AVAILABLE FOR WITHDRAWAL: The applicable entitlement conditions
+      have been satisfied.
+    - NOT AVAILABLE FOR WITHDRAWAL: The applicable entitlement
+      conditions have not been satisfied or are no longer satisfied.
+
+    Withdrawal availability shall be determined AT THE ACCOUNT LEVEL,
+    subject to any specific statutory withdrawal conditions or
+    permitted uses applicable to particular sources of savings.
+
+    Where Account 1 is available for withdrawal, ANY ADDITIONAL
+    VOLUNTARY DEPOSITS credited to the account SHALL ALSO BE AVAILABLE
+    for withdrawal.
+
+    For non-Omani members, upon returning to employment, Account 1
+    shall BECOME UNAVAILABLE for withdrawal, and any ongoing regular
+    payments shall be AUTOMATICALLY SUSPENDED, unless the member
+    continues to satisfy another applicable entitlement condition.
+
+    For Omani members, returning to employment shall not, by itself,
+    affect an entitlement previously established."
+
+وفي مؤشرات الشاشة:
+   "Available savings | The amount currently available for withdrawal
+    and the amount not yet available for withdrawal."
+
+
+■ ما في وثيقة متطلبات الأعمال
+
+لا يرد فيها هذا المفهوم. والأهلية تُفحص عند تقديم الطلب، ويعرض
+النظام للمدخر الشروط المنطبقة على حالته وسبب عدم الأهلية عند تعذر
+التقديم.
+
+
+■ شرح الفارق وأثره
+
+   1. فرق في التصميم: حالة محفوظة على الحساب تتغير بالأحداث، مقابل
+      فحص لحظي عند الطلب. والأولى تستلزم محرك حالات يتفاعل مع تحديثات
+      وزارة العمل وغيرها.
+
+   2. فرق في العرض: المدخر يرى دائمًا كم من رصيده متاح وكم غير متاح،
+      لا عند تقديم الطلب فقط.
+
+   3. حكم جديد: الإيداعات الجديدة في حساب متاح للسحب تكون هي أيضًا
+      متاحة. وهذا يعني أن المدخر المستحق يمكنه الإيداع والسحب فورًا،
+      وهو ما قد يستدعي ضوابط.
+
+   4. الإيقاف التلقائي للدفعات عند عودة غير العماني للعمل - وهو حكم
+      غير موجود في وثيقة المتطلبات.
+
+
+■ القرار المطلوب
+
+اعتماد مفهوم حالة إتاحة السحب وإدراجه، أم الاكتفاء بالفحص اللحظي.
+وإن اعتُمد، لزم تحديد الأحداث التي تغيّر الحالة ومصادرها.
+
+
+────────────────────────────────────────────────────────────────────────
+النقطة 10: إعادة تفعيل الحساب الثاني وإعادة الضمان من الصفر
+────────────────────────────────────────────────────────────────────────
+
+■ النص الحرفي (البند 6.4 - Reactivation of Account 2)
+
+   "Where a non-Omani member returns to employment following the
+    settlement and transfer of his Account 2 savings to Account 1,
+    ACCOUNT 2 SHALL BE REACTIVATED.
+
+    THE ACCUMULATION GUARANTEE SHALL RESTART FROM ZERO and shall cover
+    ONLY MANDATORY CONTRIBUTIONS DUE IN RESPECT OF THE NEW ACCUMULATION
+    PERIOD.
+
+    Previously settled contributions and accumulation guarantee top-ups
+    SHALL NOT BE INCLUDED AGAIN in the calculation of G.
+
+    The system shall RETAIN THE HISTORICAL contribution, entitlement,
+    guarantee and transfer records FOR EACH ACCUMULATION PERIOD."
+
+وفي البند 3.5:
+   "Where a non-Omani member returns to employment subject to mandatory
+    participation, Account 2 shall be reactivated for future mandatory
+    employer contributions."
+
+
+■ ما في وثيقة متطلبات الأعمال
+
+لا يرد فيها. والقاعدة BR-DIS-12 المنفَّذة تحتسب الضمان على "كامل مدة
+الشمول" دون تمييز فترات تراكم متعددة.
+
+
+■ شرح الأثر
+
+   1. ثغرة في القاعدة المنفَّذة: من عاد إلى العمل بعد أن صُرفت
+      مدخراته وتُلقّى تكملة ضمان، ستُحتسب له - بالقاعدة الحالية -
+      اشتراكات الفترة السابقة مرة أخرى ضمن الضمان، فيحصل على التكملة
+      مرتين عن المدة نفسها.
+
+   2. يستلزم مفهومًا جديدًا في بنية البيانات: "فترة تراكم"
+      (accumulation period)، لكل فترة سجلّ اشتراكات واستحقاق وضمان
+      وتحويل مستقل.
+
+   3. مرتبط بالنقطة 6: لا معنى لإعادة التفعيل إلا إذا اعتُمدت آلية
+      التحويل وتصفير الحساب الثاني.
+
+
+■ القرار المطلوب
+
+إضافة قاعدة إعادة تفعيل الحساب الثاني وإعادة الضمان من الصفر، وهي
+ضرورية لسلامة القاعدة المنفَّذة في البند 5 حتى لو لم تُعتمد بقية
+آلية التحويل.
+
+
+────────────────────────────────────────────────────────────────────────
+النقطة 11: استثناء السحب في شهر التحويل (فصل نوعي المسحوبات)
+────────────────────────────────────────────────────────────────────────
+
+■ خلفية المسألة
+
+نُفِّذ في وثيقة متطلبات الأعمال أن وعاء احتساب العائد الشهري هو
+الرصيد الافتتاحي ناقص المبالغ المصروفة خلال الشهر، بصرف النظر عن
+تاريخ صرفها. وهذه قاعدة عامة واحدة.
+
+لكن آلية التحويل الجديدة تُنشئ حالة لم تكن موجودة: مبلغ يدخل الحساب
+الأول في منتصف الشهر (محوَّلًا من الحساب الثاني) ثم يسحبه المدخر في
+الشهر نفسه. فلو طُبِّقت القاعدة العامة لخُصم هذا المبلغ من وعاء
+احتساب العائد، مع أنه لم يكن أصلًا في الرصيد الافتتاحي.
+
+
+■ النص الحرفي (البند 5.1)
+
+   "The following additional rules shall apply:
+    - Amounts withdrawn from the opening balance shall not earn
+      investment returns for the month of withdrawal, regardless of the
+      withdrawal date.
+    - Internal transfers from Account 2 to Account 1 shall be treated
+      separately from ordinary withdrawals, in accordance with
+      Section 5.5.
+    - HOWEVER, THERE IS AN EXCEPTION for withdrawals from amounts
+      transferred from Account 2 during the same month.
+
+    For programming purposes, the system must distinguish between:
+      Wo : Withdrawals from the opening balance.
+      WT : Withdrawals from amounts transferred from Account 2 during
+           the current month.
+
+    The formula for Account 1 would therefore become:
+      CBal = OBal - Wo - WT + I + D
+      I(m, y) = [OBal(m, y) - Wo(m, y)] x [(1 + r(y))^(1/12) - 1]
+
+    This ensures that withdrawing an amount transferred during the same
+    month does not incorrectly reduce the investment return on the
+    existing opening balance."
+
+ويتكرر في البند 6.4:
+
+   "Amounts transferred from Account 2 to Account 1 upon entitlement
+    MAY BE WITHDRAWN DURING THE SAME MONTH, notwithstanding the
+    withdrawal restriction specified in Section 5.1. Withdrawals
+    attributable to the transferred amount shall not reduce the opening
+    balance of Account 1 eligible for investment returns."
+
+وفي المنهجية الفنية (البند 10.3) رقم 15:
+
+   "Same-month withdrawals | Allow amounts transferred from Account 2
+    upon entitlement to be withdrawn during the same month, without
+    reducing the Account 1 opening balance eligible for investment
+    returns."
+
+
+■ ما في وثيقة متطلبات الأعمال
+
+القواعد BR-INV-03 و BR-INV-07 و BR-INV-10 المعدَّلة حديثًا تقرر قاعدة
+واحدة لا استثناء فيها: المصروف يُخصم من وعاء احتساب عائد شهره.
+
+
+■ شرح الأثر بمثال
+
+   مدخر رصيده الافتتاحي في يوليو 10,000 ريال في الحساب الأول.
+   وفي 15 يوليو حُوِّل إليه 20,000 ريال من الحساب الثاني.
+   وفي 20 يوليو سحب 20,000 ريال (المبلغ المحوَّل).
+
+   بالقاعدة الحالية في وثيقة المتطلبات:
+      وعاء العائد = 10,000 - 20,000 = سالب 10,000  -> نتيجة خاطئة.
+      أو إن حُسب الصفر، ضاع على المدخر عائد رصيده الأصلي 10,000.
+
+   بالاستثناء في الوثيقة الاكتوارية:
+      وعاء العائد = 10,000 - 0 = 10,000  (لأن المسحوب من النوع الثاني)
+      فيحصل المدخر على عائد رصيده الأصلي كاملًا.
+
+فالاستثناء ضروري وليس تفصيلًا، وبدونه تُنتج القاعدة نتيجة خاطئة أو
+ظالمة في كل حالة تحويل وسحب في الشهر نفسه - وهي الحالة الأكثر شيوعًا
+عند انتهاء خدمة العامل غير العماني.
+
+
+■ القرار المطلوب
+
+إن اعتُمدت آلية التحويل (النقطة 6) لزم حتمًا إدراج هذا الاستثناء
+وتعديل القواعد الثلاث وشاشة محاكاة احتساب العائد لتمييز نوعي
+المسحوبات.
+
+
+════════════════════════════════════════════════════════════════════════
+   القسم الثالث: أحكام جديدة غير واردة في وثيقة متطلبات الأعمال
+   (النقاط 12 - 26)
+════════════════════════════════════════════════════════════════════════
+
+
+────────────────────────────────────────────────────────────────────────
+النقطة 12: سن التسجيل الاختياري
+────────────────────────────────────────────────────────────────────────
+
+■ النص الحرفي (البند 2.1)
+
+   "Participation in the Provident Scheme is voluntary for ALL OMANIS
+    FROM BIRTH, including workers registered with the Fund,
+    self-employed persons and other Omanis who wish to register,
+    subject to formal approval of the registration conditions."
+
+وفي قائمة القرارات المطلوبة (البند 10.1) رقم 1:
+
+   "Minimum age for voluntary registration | ALLOW VOLUNTARY
+    REGISTRATION FOR OMANI MEMBERS FROM BIRTH, including registration
+    and deposits by parents or legal guardians on behalf of minors.
+    NEED BOARD OF DIRECTORS APPROVAL: NEXT MEETING |
+    Law, Art. 136; Reg, Art. 96"
+
+وفي المراجعة القانونية:
+
+   "Law, Art. 136 | ... | APPROVAL REQUIRED | 2 | Obtain Board approval
+    for voluntary registration of Omanis from birth."
+
+
+■ ما في وثيقة متطلبات الأعمال
+
+ثلاثة مواضع تقرر سن الخامسة عشرة:
+
+   القاعدة BR-REG-12:
+      "يسمح بالتسجيل في نظام الادخار الاختياري لمن بلغ عمره خمس عشرة
+       سنة فأكثر، محسوبة في تاريخ تقديم طلب التسجيل، مع استيفاء بقية
+       شروط الفئة المشمولة."  (المرجع: قرار عمل)
+
+   المتطلب FR-03:
+      "يجب أن يدعم النظام التسجيل في الادخار الاختياري لمن بلغ عمره
+       خمس عشرة سنة فأكثر من الفئات المشمولة قانونًا، وأن يتحقق من
+       العمر في تاريخ تقديم الطلب قبل استكمال التسجيل."
+
+   ومعيار قبول في قصة مستخدم:
+      "يتحقق النظام من أن عمر طالب التسجيل خمس عشرة سنة فأكثر في
+       تاريخ تقديم الطلب، ويمنع استكمال التسجيل إذا لم يستوفِ هذا
+       الشرط."
+
+
+■ شرح الفارق
+
+تعارض مباشر: وثيقة المتطلبات تمنع من دون الخامسة عشرة، والوثيقة
+الاكتوارية تتيح من الميلاد.
+
+وكلا الموقفين غير منصوص عليه في القانون ولا في اللائحة - فالمادة 136
+تحدد الفئات ولا تذكر سنًّا، والمادة 96 تتناول آلية التسجيل. ولهذا
+صنّفت وثيقة المتطلبات قاعدتها "قرار عمل"، وصنّفت الوثيقة الاكتوارية
+مقترحها "يحتاج موافقة مجلس الإدارة في اجتماعه القادم".
+
+
+■ القرار المطلوب
+
+عرض المسألة على المجلس. فإن أُقرّ التسجيل من الميلاد لزم:
+   - إلغاء شرط الخامسة عشرة من القاعدة والمتطلب وقصة المستخدم.
+   - إضافة مسار تسجيل القاصرين (انظر النقطة 13).
+
+
+────────────────────────────────────────────────────────────────────────
+النقطة 13: تسجيل القاصرين وإدارة حساباتهم
+────────────────────────────────────────────────────────────────────────
+
+■ النص الحرفي (البند 2.3)
+
+   "Registration and account management for minors shall be undertaken
+    by THEIR PARENTS OR LEGAL GUARDIANS, in accordance with the
+    applicable rules."
+
+ويُكمّله ما ورد في قائمة القرارات: "including registration and
+deposits by parents or legal guardians on behalf of minors".
+
+
+■ ما في وثيقة متطلبات الأعمال
+
+يرد الولي والوصي في حالتين فقط، وكلتاهما مختلفة عن هذه:
+
+   الأولى - فقد الأهلية:
+      "فقد الأهلية: صدور حكم بفقد المدخر لأهليته، فيتولى حسابه الولي
+       أو الوصي. المستند: قرار الولاية أو الوصاية الصادر من الجهة
+       القضائية المختصة."
+
+   الثانية - الوارث القاصر عند صرف مدخرات متوفى:
+      "FR-146: يجب أن يتيح النظام تسجيل صفة المستلم عن الوارث القاصر
+       أو المحجور عليه ومستند الولاية أو الوصاية، وأن يُسجَّل الصرف
+       باسم الوارث نفسه."
+
+فلا يرد تسجيل قاصر بوصفه مدخرًا أصليًا.
+
+
+■ شرح الأثر
+
+إن أُقرّ التسجيل من الميلاد لزم مسار كامل جديد:
+   - تقديم طلب التسجيل من الوالد أو الوصي مع إثبات الصفة.
+   - إدارة الحساب والإيداع نيابةً عن القاصر.
+   - ضوابط السحب قبل البلوغ (هل يجوز للولي السحب؟).
+   - انتقال إدارة الحساب إلى المدخر عند بلوغه.
+   - أثر ذلك على شرط وجود حساب مصرفي شخصي ورقم هاتف شخصي.
+
+والوثيقة الاكتوارية تذكر المبدأ ولا تتناول هذه التفاصيل.
+
+
+■ القرار المطلوب
+
+مرتبط بالنقطة 12. وإن أُقرّ، لزم استكمال الضوابط المذكورة أعلاه.
+
+
+────────────────────────────────────────────────────────────────────────
+النقطة 14: التسجيل الاختياري لغير العمانيين خارج التغطية الإلزامية
+────────────────────────────────────────────────────────────────────────
+
+■ النص الحرفي (البند 2.2)
+
+   "NON-OMANI INDIVIDUALS WHO ARE NOT SUBJECT TO MANDATORY
+    PARTICIPATION MAY VOLUNTARILY REGISTER in the Provident Scheme,
+    PROVIDED THAT THEY ARE CLASSIFIED AS WORKERS OR SELF-EMPLOYED
+    PERSONS, subject to the approved registration conditions. Such
+    members shall have ACCOUNT 1 ONLY."
+
+وفي قائمة القرارات المطلوبة، البند الأخير (بلا رقم):
+
+   "participation of non-Omanis outside workforce | allow non-Omani
+    self-employed persons and workers outside mandatory coverage to
+    participate voluntarily should therefore be included among the
+    matters requiring Board approval. NEED BOD APPROVAL"
+
+
+■ ما في وثيقة متطلبات الأعمال
+
+القاعدة BR-REG-05:
+   "الفئات الأربع للادخار الاختياري محددة في المادة 136، ويجوز لمجلس
+    الإدارة إضافة فئات أخرى."
+
+والفئات الأربع في المادة 136 هي: العمانيون المؤمن عليهم، وجهة العمل
+التي ترغب في السداد عن العاملين لديها، والعمال غير العمانيين
+للمدخرات التي تتجاوز الحد الإلزامي، والعمانيون غير المؤمن عليهم.
+
+
+■ شرح الفارق
+
+الفئة الثالثة في المادة 136 هي "العمال غير العمانيين للمدخرات التي
+تتجاوز الحد الإلزامي" - وهي تفترض وجود حد إلزامي، أي أنها تخص من هو
+خاضع للإلزامي أصلًا.
+
+أما غير العماني غير الخاضع للإلزامي (مثل من استُثني أو من هو خارج
+نطاق التغطية) فلا تشمله الفئات الأربع. ولهذا تُدرج الوثيقة الاكتوارية
+المسألة ضمن ما يحتاج موافقة المجلس استنادًا إلى بند "ويجوز للمجلس
+إضافة فئات أخرى".
+
+
+■ القرار المطلوب
+
+عرض الفئة الجديدة على المجلس، مع تحديد الضوابط: من يُعدّ عاملًا أو
+عاملًا لحسابه الخاص من غير العمانيين، وكيف يُتحقق من الصفة.
+
+
+────────────────────────────────────────────────────────────────────────
+النقطة 15: إيداعات الغير
+────────────────────────────────────────────────────────────────────────
+
+■ النص الحرفي
+
+في البند 2.1 (العمانيون):
+   "Voluntary deposits by the member OR BY ANY THIRD-PARTY INDIVIDUAL
+    ON BEHALF OF THE MEMBER (VWD)."
+
+وفي البند 2.3 (مبادئ التسجيل العامة):
+   "VOLUNTARY DEPOSITS MADE BY THIRD PARTIES on behalf of a member
+    SHALL BE CLASSIFIED AS MEMBER VOLUNTARY DEPOSITS (VWD) and SHALL
+    COUNT TOWARDS THE MEMBER'S ANNUAL VOLUNTARY DEPOSIT LIMIT. The
+    system shall RETAIN THE RELEVANT DEPOSITOR INFORMATION."
+
+وفي جدول مصادر الإيداع (البند 5.2):
+   "Third-party deposits | Account 1 | Subject to the same rules as
+    VWD and included within the member's annual voluntary deposit
+    limit."
+
+وفي مؤشرات الشاشة:
+   "Sources of savings | Breakdown of savings by source, including
+    mandatory employer contributions, member voluntary deposits,
+    THIRD-PARTY DEPOSITS, employer voluntary deposits, transfers..."
+   "Voluntary deposits | Total member, THIRD-PARTY and employer
+    voluntary deposits during the current calendar year and since
+    joining the savings system."
+
+
+■ ما كان في النسخة الاكتوارية السابقة
+
+كانت المراجعة القانونية تسجّل:
+   "Law, Art. 139(2) | Voluntary savings by employer, insured or
+    others | Covered | 5.2 (VWD, VED) | DEPOSITS BY 'OTHERS' NOT
+    PROVIDED FOR"
+
+أي أنها كانت تُقرّ بالفجوة.
+
+وفي النسخة النهائية صار التصنيف:
+   "Law, Art. 139(2) | Voluntary deposits by members, employers and
+    OTHER PERSONS. | COVERED | 2, 5.2 | —"
+
+
+■ ما في وثيقة متطلبات الأعمال
+
+لا يوجد مسار لإيداع طرف ثالث. مصادر الإيداع ثلاثة: المدخر نفسه، وجهة
+العمل، والتحويلات التي يقيدها الصندوق.
+
+
+■ شرح الفارق وأثره
+
+نص المادة 139 بند (2) من القانون: "أي مبالغ ادخار تقوم جهة العمل أو
+المؤمن عليه أو غيرهم بسدادها للنظام لتكوين مدخرات لصالح الفئات
+المشمولة وفقًا لأحكام اللائحة". فالغير مذكور صراحةً في القانون.
+
+والوثيقة الاكتوارية النهائية سدّت الفجوة وحسمت ثلاث مسائل:
+   1. التصنيف: إيداع الغير يُصنَّف إيداع المدخر نفسه.
+   2. الحد السنوي: يُحتسب ضمن حد المدخر لا حدًّا مستقلًا.
+   3. البيانات: يُحفظ سجل المودِع.
+
+فأصبح النقص محصورًا في وثيقة متطلبات الأعمال وحدها.
+
+ملاحظة: كنتم قد أغلقتم هذا البند سابقًا بوصفه ملاحظة لا تحتاج تطرقًا،
+حين كان النقص قائمًا في الوثيقتين. والوضع تغيّر الآن.
+
+
+■ القرار المطلوب
+
+فتح مسار إيداع الغير في وثيقة متطلبات الأعمال بالضوابط الثلاثة أعلاه،
+أم الإبقاء على الوضع. ويُنتبه إلى أن للمسار أسئلة تشغيلية: هل يُشترط
+علم المدخر؟ وهل للمودِع أي حق بعد الإيداع؟ وكيف يُتحقق من هويته؟
+
+
+────────────────────────────────────────────────────────────────────────
+النقطة 16: تعدد جهات العمل
+────────────────────────────────────────────────────────────────────────
+
+■ النص الحرفي (البند 2.3)
+
+   "Where a member has MORE THAN ONE EMPLOYER, contributions and
+    deposits shall be credited to the applicable accounts, while
+    MAINTAINING SEPARATE RECORDS FOR EACH EMPLOYER, including
+    contributions due, paid and outstanding."
+
+وفي مؤشرات الشاشة:
+   "Employer contributions | Total mandatory contributions due, paid
+    and outstanding, including the number of unpaid and partially paid
+    months and the contribution payment rate. THE INFORMATION SHALL BE
+    AVAILABLE BY EMPLOYER AND EMPLOYMENT PERIOD."
+
+وفي حالات موافقة الصرف (البند 2.4):
+   "The member has multiple employers: APPROVAL FROM ALL EMPLOYERS"
+
+وفي البند 7:
+   "The system shall allow members to view the above information by
+    account, calendar year, EMPLOYMENT PERIOD and source of savings."
+
+
+■ ما في وثيقة متطلبات الأعمال
+
+لا تتناول العامل الذي لديه أكثر من جهة عمل في سياق نظام الادخار.
+(وتتناول فائض الاشتراكات الناشئ عن تعدد جهات العمل في فروع التأمين،
+وهو موضوع آخر.)
+
+
+■ شرح الأثر
+
+   1. بنية البيانات: يلزم بُعد جديد (جهة العمل × الشهر) في سجل
+      الاشتراكات، بدل سجل واحد للعامل.
+   2. الشاشات: عرض الاشتراكات بحسب جهة العمل وفترة التوظيف.
+   3. مسار الصرف: موافقة جميع جهات العمل - وهو ما يضاعف احتمال
+      التعطّل.
+   4. احتساب الضمان: إذا كانت الاشتراكات المستحقة من أكثر من جهة،
+      فكيف تُجمع في قيمة الضمان؟ الوثيقة لا تتناول ذلك صراحةً.
+
+
+■ القرار المطلوب
+
+هل تُعتمد سجلات منفصلة لكل جهة عمل؟ وهل تُشترط موافقة الجميع؟
+ويلزم حسم أثر التعدد على احتساب الضمان.
+
+
+────────────────────────────────────────────────────────────────────────
+النقطة 17: اكتساب الجنسية العمانية وفقدها
+────────────────────────────────────────────────────────────────────────
+
+■ النص الحرفي (البند 2.3)
+
+فقد الجنسية:
+   "Where an Omani member LOSES Omani nationality, Account 1 shall be
+    retained and any applicable transfer arising from the loss of
+    nationality (TLO) shall be credited to that account. Where the
+    member becomes subject to mandatory savings contributions,
+    Account 2 shall be opened for future mandatory contributions."
+
+اكتساب الجنسية:
+   "Where a non-Omani member ACQUIRES Omani nationality, the applicable
+    amount from Account 2 shall be TRANSFERRED TO ACCOUNT 1 following
+    the required employer approval, and ACCOUNT 2 SHALL BE CLOSED, BUT
+    KEPT AS RECOREDS."
+   (ملاحظة: "recoreds" خطأ مطبعي في الأصل، والمقصود records)
+
+وفي البند 2.2، ضمن مصادر الحساب الأول:
+   "Transfers from Account 2 upon acquisition of Omani nationality,
+    following the required employer approval, THIS SHOULD EARN INTEREST
+    FROM ACCOUNT 2 INVESTMENT RETURN 'r2', SO TO AVOID DISADVANTAGE OF
+    NOT EARNING INTEREST WHERE IT SHOULD."
+
+وفي البند 2.3:
+   "OUTSTANDING EMPLOYER CONTRIBUTIONS SHALL REMAIN RECORDED following
+    the transfer or closure of Account 2. SPF SHALL CONTINUE TO PURSUE
+    THEIR COLLECTION from the relevant employer, where possible."
+
+
+■ ما في وثيقة متطلبات الأعمال
+
+تتناول الفقد فقط:
+   "تشمل جميع المبالغ التي يودعها الصندوق مباشرةً في حساب المدخر:
+    فائض الاشتراكات المحتسب والمحوَّل شهريًا، وصافي الاشتراكات عند
+    فقد أو سحب أو إسقاط الجنسية، ونصيب العامل من البرنامج التكميلي
+    عند إلغائه."
+
+ولا يرد فيها حكم لحالة الاكتساب.
+
+
+■ شرح الفارق وأثره
+
+هذا يُغلق النقطة 9 من قائمة المقارنة الأولى (الدليل الاسترشادي مقابل
+وثيقة المتطلبات). فقد كان الدليل الاسترشادي يذكر "اكتساب الجنسية
+العمانية أو فقدها" وكانت وثيقة المتطلبات تتناول الفقد وحده، وكان
+رأيي أن وثيقة المتطلبات هي الصحيحة لأن النصوص لا تتناول الاكتساب.
+والآن صار للاكتساب حكم صريح في الوثيقة الاكتوارية، فانتقل الموقف.
+
+والحكم الجديد يتضمن ثلاثة عناصر:
+   1. التحويل من الحساب الثاني إلى الأول بموافقة جهة العمل.
+   2. إغلاق الحساب الثاني مع الاحتفاظ بسجلاته.
+   3. كسب المبلغ المحوَّل لعائد الحساب الثاني - والتعليل منصوص:
+      تفاديًا لحرمانه من عائد يستحقه.
+
+وعنصر رابع مهم: الاشتراكات المستحقة غير المسددة تظل مسجلة بعد إغلاق
+الحساب، ويواصل الصندوق تحصيلها من جهة العمل. وهذا يعني أن إغلاق
+الحساب لا يُسقط حق التحصيل - وهو ما يرتبط بالنقطة 19 (الاشتراكات
+المتأخرة الواردة بعد الاستحقاق).
+
+
+■ القرار المطلوب
+
+إضافة حكم اكتساب الجنسية إلى وثيقة متطلبات الأعمال. ويُلاحظ أنه
+يعتمد على آلية التحويل (النقطة 6)، فلا يُطبَّق منفردًا عنها.
+
+
+────────────────────────────────────────────────────────────────────────
+النقطة 18: السداد الجزئي للاشتراك الشهري
+────────────────────────────────────────────────────────────────────────
+
+■ النص الحرفي (البند 5.4)
+
+   "Where an employer contribution is PARTIALLY PAID, the amount
+    received shall be CREDITED TO THE MEMBER'S ACCOUNT WITHOUT WAITING
+    for the remaining amount to be paid.
+
+    The system shall maintain SEPARATE RECORDS of contributions due,
+    contributions received, outstanding contributions, DUE DATES,
+    PAYMENT DATES and applicable penalties."
+
+وفي جدول الغرامة:
+
+   "Where a contribution is partially paid, THE PENALTY AND ADDITIONAL
+    INVESTMENT RETURNS SHALL BE CALCULATED SEPARATELY FOR EACH AMOUNT
+    RECEIVED, taking into consideration its original due date and
+    actual payment date. THE ALLOCATION BETWEEN THE MEMBER AND
+    RESERVE 2 SHALL BE ADJUSTED, where necessary, FOLLOWING THE
+    ANNOUNCEMENT OF THE FINAL ANNUAL INVESTMENT RETURNS."
+
+
+■ ما في وثيقة متطلبات الأعمال
+
+تتناول السداد الجزئي للفاتورة الشهرية الموحدة:
+
+   القاعدة BR-DEP-06:
+      "يجوز سداد الفاتورة الشهرية للإلزامي بشكل جزئي، وتظل الفاتورة
+       في حالة مسددة جزئيًا حتى اكتمال سداد كامل المبلغ المستحق."
+
+   والقاعدة BR-DEP-09:
+      "عند تسوية المبالغ المحصلة على الفاتورة الشهرية الموحدة، يُسوّى
+       بند الادخار أولًا قبل بقية بنود الفاتورة."
+
+فالمستوى في وثيقة المتطلبات هو الفاتورة، وفي الوثيقة الاكتوارية هو
+الاشتراك الفردي للعامل الواحد عن الشهر الواحد.
+
+
+■ شرح الفارق وأثره
+
+   1. مستوى التتبّع: الوثيقة الاكتوارية تتطلب تتبّع كل دفعة جزئية
+      بتاريخ استحقاقها وتاريخ سدادها الفعلي على مستوى العامل والشهر،
+      لا على مستوى الفاتورة.
+
+   2. احتساب الغرامة: لكل مبلغ مستلم غرامته الخاصة بحسب مدة تأخره،
+      فالدفعة التي سُددت بعد شهرين غرامتها غير التي سُددت بعد خمسة.
+
+   3. إعادة ضبط التوزيع: توزيع الغرامة بين المدخر والاحتياطي الثاني
+      يُعاد ضبطه بعد إعلان النسبة السنوية النهائية - لأن حصة المدخر
+      تعتمد على العائد الفعلي الذي تُنتجه إعادة الحسبة، وهو غير معلوم
+      قبل الإعلان.
+
+   4. القيد الفوري: المبلغ المستلم يُقيَّد فورًا دون انتظار الباقي،
+      فلا يُحرم العامل من عائد ما وصل.
+
+
+■ القرار المطلوب
+
+مرتبط بالبند 1 من قائمة النقاش (طريقة احتساب الغرامة ووجهتها). فإن
+حُسم ذلك لزم إضافة قواعد السداد الجزئي على مستوى الاشتراك الفردي.
+
+
+────────────────────────────────────────────────────────────────────────
+النقطة 19: الاشتراكات المتأخرة الواردة بعد الاستحقاق
+────────────────────────────────────────────────────────────────────────
+
+■ النص الحرفي (البند 5.4)
+
+   "Late contributions received after entitlement
+    The following treatment shall apply:
+
+    BEFORE ENTITLEMENT | Credit the contribution retrospectively to
+    Account 2 and recalculate the affected monthly balances.
+
+    AFTER ENTITLEMENT BUT BEFORE TRANSFER TO ACCOUNT 1 | Recalculate
+    Account 2 and REASSESS THE APPLICABLE ACCUMULATION GUARANTEE
+    TOP-UP.
+
+    AFTER TRANSFER TO ACCOUNT 1 | RECONCILE the contribution and
+    applicable investment returns AGAINST ANY AMOUNTS PREVIOUSLY
+    FINANCED BY RESERVE 2. Any additional entitlement shall be credited
+    to Account 1."
+
+ويُتبعه:
+
+   "Amounts recovered in respect of contributions previously financed
+    by Reserve 2 shall be ALLOCATED TO RESERVE 2 to the extent of the
+    amounts previously financed.
+
+    The system shall ensure that contributions, investment returns and
+    accumulation guarantee top-ups are NOT CREDITED MORE THAN ONCE.
+
+    SPF shall continue to follow up outstanding employer contributions,
+    where possible, REGARDLESS OF WHETHER THE MEMBER'S SAVINGS HAVE
+    BEEN TRANSFERRED OR WITHDRAWN."
+
+
+■ ما في وثيقة متطلبات الأعمال
+
+لا تتناول هذه الحالة إطلاقًا. والقاعدة BR-INV-06 المعدَّلة حديثًا
+تتناول قيد الاشتراك المتأخر في شهر استحقاقه وإعادة الحسبة، لكنها
+تفترض ضمنًا أن ذلك يقع قبل الاستحقاق.
+
+
+■ شرح الأثر بمثال
+
+عامل انتهت خدمته وصُرفت مدخراته، وكان لجهة عمله ثلاثة أشهر غير
+مسددة، فغطّى الاحتياطي الثاني الفرق عبر ضمان التراكم بمبلغ 250 ريالًا.
+ثم سددت جهة العمل الاشتراكات الثلاثة بعد سنة.
+
+   - من استفاد؟ العامل أخذ حقه كاملًا عبر الضمان. فالمبلغ المسدد
+     لاحقًا يجب أن يعود إلى الاحتياطي الثاني بمقدار ما موّله، لا أن
+     يُضاف إلى العامل مرة أخرى.
+   - وإن زاد المحصَّل عما موّله الاحتياطي (مثلًا لأن العائد الفعلي
+     كان أعلى من 2٪)، فالزائد استحقاق إضافي يُقيَّد للعامل في
+     الحساب الأول.
+
+وهذا هو جوهر حكم "المطابقة" (reconcile) الوارد في الحالة الثالثة.
+وبدونه إما أن يُحرم الاحتياطي من استرداد ما موّله، أو أن يُحرم العامل
+من فرق يستحقه.
+
+
+■ القرار المطلوب
+
+إضافة الحالات الثلاث إلى وثيقة متطلبات الأعمال. وهي مكمّل ضروري
+للقاعدة BR-DIS-12 المنفَّذة، إذ لا تكتمل آلية الضمان بدون آلية
+الاسترداد.
+
+
+────────────────────────────────────────────────────────────────────────
+النقطة 20: استرداد ما موّله الاحتياطي الثاني
+────────────────────────────────────────────────────────────────────────
+
+■ النص الحرفي
+
+في البند 5.4 (كما ورد أعلاه):
+   "Amounts recovered in respect of contributions previously financed
+    by Reserve 2 shall be allocated to Reserve 2 to the extent of the
+    amounts previously financed."
+
+وفي جدول مصادر تمويل الاحتياطيات (البند 4.2):
+   "RECOVERY OF AMOUNTS PREVIOUSLY FINANCED UNDER THE ACCUMULATION
+    GUARANTEE | Reserve 1: No | Reserve 2: Yes"
+
+
+■ ما في وثيقة متطلبات الأعمال
+
+لا يرد فيها. والقاعدة BR-GL-05 المعدَّلة حديثًا تذكر التزامات
+الاحتياطي الثاني الثلاثة ولا تذكر مصادر تمويله.
+
+
+■ شرح الأثر
+
+أدرجت الوثيقة الاكتوارية الاسترداد موردًا رسميًا من موارد الاحتياطي
+الثاني. وهذا يُكمل دورة الضمان: الاحتياطي يدفع التكملة عند الاستحقاق،
+ثم يسترد ما دفعه إذا حُصِّلت الاشتراكات لاحقًا.
+
+وبدون هذا المورد يتحمل الاحتياطي كلفة تقصير جهة العمل نهائيًا حتى لو
+سُدِّدت الاشتراكات، وهو ما يُثقل الاحتياطي ويرفع نسبة التخصيص
+المطلوبة من عائد الاستثمار - أي يخفض العائد المعلن لجميع المدخرين.
+
+
+■ القرار المطلوب
+
+إضافة مصادر تمويل الاحتياطيين إلى وثيقة متطلبات الأعمال، ومنها
+الاسترداد. وهو مرتبط بالبند 1 من قائمة النقاش (وجهة الغرامة) لأن
+الغرامات مورد آخر للاحتياطي نفسه.
+
+
+────────────────────────────────────────────────────────────────────────
+النقطة 21: تعديل الضمان عند خصم الالتزامات من الحساب الثاني
+────────────────────────────────────────────────────────────────────────
+
+■ النص الحرفي (البند 6.4)
+
+   "Where amounts are DEDUCTED FROM ACCOUNT 2 TO SETTLE OUTSTANDING
+    DEBTS TO SPF, the ACCUMULATION GUARANTEE SHALL BE ADJUSTED to
+    reflect such deductions FROM THEIR EFFECTIVE MONTH, ensuring that
+    AMOUNTS PREVIOUSLY DEDUCTED ARE NOT SUBSEQUENTLY RESTORED THROUGH
+    THE ACCUMULATION GUARANTEE."
+
+وتورد الصيغة المعدَّلة:
+   "G = مجموع [ C(i) × (1.02)^(...) - W(i) × (1.02)^(...) ]"
+
+وفي المنهجية الفنية (البند 10.3) رقم 12:
+   "Debt deductions and accumulation guarantee | Adjust the
+    accumulation guarantee to reflect applicable deductions from
+    Account 2, ensuring that amounts previously deducted are not
+    subsequently restored through the guarantee."
+
+
+■ ما في وثيقة متطلبات الأعمال
+
+القاعدة BR-DIS-12 المنفَّذة لا تتناول أثر الخصومات على قيمة الضمان.
+وهي تقارن "الرصيد المتراكم الفعلي ... بعد خصم أي مبالغ سبق صرفها"
+بقيمة الضمان - لكن قيمة الضمان نفسها لا تُخفَّض بالمخصوم.
+
+
+■ شرح الأثر بمثال - وهذه ثغرة حقيقية في القاعدة المنفَّذة
+
+عامل اشتراكاته المستحقة 12,000 ريال وسُددت كلها.
+وخُصم من حسابه الثاني 3,000 ريال لسداد التزام مستحق للصندوق.
+
+   - الرصيد المتراكم الفعلي بعد الخصم: نحو 9,200 ريال.
+   - قيمة الضمان بالقاعدة الحالية (بلا تعديل): نحو 12,500 ريال،
+     لأنها تُحتسب على كل الاشتراكات المستحقة دون طرح المخصوم.
+   - فيُصرف له الأعلى = 12,500 ريال.
+
+والنتيجة أن المدخر استرد عبر الضمان المبلغ الذي خُصم منه لسداد
+التزامه، أي أن الالتزام سُدِّد من مال الاحتياطي لا من مدخراته.
+
+وبالتعديل الوارد في الوثيقة الاكتوارية تُطرح المبالغ المخصومة من قيمة
+الضمان من شهر الخصم، فلا يعود المخصوم.
+
+
+■ القرار المطلوب
+
+إضافة هذا التعديل إلى BR-DIS-12 و BR-DIS-13. وهو - في تقديري - أعجل
+ما في هذا القسم، لأنه يصحّح ثغرة في قاعدة منفَّذة بالفعل وذات أثر
+مالي مباشر.
+
+ويتصل به البند 23 أدناه: إن كان الخصم يبدأ من الرصيد الاختياري (الحساب
+الأول) كما تقرر وثيقة المتطلبات، قلّ احتمال الخصم من الحساب الثاني
+وقلّ أثر الثغرة - لكنها تبقى قائمة عند عدم كفاية الحساب الأول.
+
+
+────────────────────────────────────────────────────────────────────────
+النقطة 22: عوائد فائض الاشتراكات المصروف
+────────────────────────────────────────────────────────────────────────
+
+■ النص الحرفي (البند 6.3)
+
+   "TC shall be held as a SEPARATE SUB-BALANCE inside Account 1. Its
+    interest shall be calculated as for the rest of the account but
+    SEPARATELY IDENTIFIED and paid only if an Article 143 entitlement
+    case applies.
+
+    If the member withdraws TC at year-end, he receives the transferred
+    amount without return.
+
+    THE ACCUMULATED INVESTMENT RETURNS ATTRIBUTABLE TO THE WITHDRAWN TC
+    SHALL BE ALLOCATED TO RESERVE 1, subject to confirmation of the
+    applicable financial and accounting treatment.
+
+    Where the member chooses to retain TC, the amount and its
+    accumulated investment returns shall continue to earn the
+    applicable Account 1 investment return.
+
+    TC shall not count towards the annual voluntary deposit limit."
+
+وفي المنهجية الفنية (البند 10.3) رقم 10:
+   "Investment returns on withdrawn TC | Allocate the accumulated
+    investment returns attributable to TC withdrawn without investment
+    returns TO RESERVE 1, SUBJECT TO CONFIRMATION of the applicable
+    financial and accounting treatment."
+
+وفي المراجعة القانونية:
+   "Reg, Art. 110 | ... | CONFIRMATION REQUIRED | 6.3 | Confirm the
+    financial and accounting treatment of the investment returns
+    attributable to withdrawn surplus contributions, including their
+    proposed allocation to Reserve 1."
+
+
+■ ما في وثيقة متطلبات الأعمال
+
+عُدِّلت حديثًا (القاعدة BR-SUR-06):
+   "وعاء الفائض والعائد المحتجز: يُحفظ فائض الاشتراكات في وعاء فرعي
+    مستقل داخل الحساب الأول... ويُحتسب العائد على رصيد الوعاء شهريًا
+    كبقية الحساب، غير أنه يُحتجز ولا يدخل الرصيد المتاح للصرف: فإن
+    صُرف الفائض عبر مساره دون توافر شرط استحقاق سقط العائد المحتجز
+    وأخذ المدخر أصل المبلغ المحوَّل وحده؛ وإن صُرف بناءً على أحد
+    شروط الاستحقاق أُفرج عن العائد المحتجز وصُرف معه."
+
+
+■ شرح الفارق
+
+الآلية متطابقة في الوثيقتين. والفارق في عنصر واحد: وثيقة المتطلبات
+تقول "سقط العائد المحتجز" ولا تبيّن وجهته، والوثيقة الاكتوارية تحدد
+الوجهة: الاحتياطي الأول.
+
+وهذا يُكمل القاعدة محاسبيًا، إذ لا يصح أن يكون لمبلغ محتسب وجهة
+مجهولة.
+
+وتُقرّ الوثيقة الاكتوارية بأن المعالجة "تحتاج تأكيدًا" من الناحيتين
+المالية والمحاسبية.
+
+
+■ القرار المطلوب
+
+إضافة وجهة العائد الساقط (الاحتياطي الأول) إلى BR-SUR-06 بعد تأكيد
+المعالجة المحاسبية.
+
+
+────────────────────────────────────────────────────────────────────────
+النقطة 23: سداد الالتزامات من أي من الحسابين
+────────────────────────────────────────────────────────────────────────
+
+■ النص الحرفي (البند 6.2)
+
+   "Outstanding debts to SPF may be settled from the savings in
+    ACCOUNT 1 OR ACCOUNT 2, subject to the applicable procedures."
+
+
+■ ما في وثيقة متطلبات الأعمال
+
+القاعدة BR-OBL-02:
+   "يبدأ السداد أو الخصم من الرصيد الاختياري، ثم يُستخدم الرصيد
+    الإلزامي لتغطية المتبقي عند عدم كفاية الاختياري، ويُحفظ مقدار
+    الخصم من كل وعاء بصورة مستقلة."
+
+
+■ شرح الفارق
+
+لا تعارض في الجوهر، فالوثيقة الاكتوارية تجيز السداد من أي منهما،
+ووثيقة المتطلبات ترتّب الأولوية. ووثيقة المتطلبات هنا أكثر تحديدًا.
+
+لكن الترتيب يتفاعل مع النقطة 21: الخصم من الحساب الثاني يخفض قيمة
+الضمان (بالتعديل المقترح)، فتقديم الحساب الأول يخدم مصلحة العامل
+ويقلل تعقيد احتساب الضمان. فالترتيب الوارد في وثيقة المتطلبات له
+مبرر فني إضافي لم يكن ظاهرًا من قبل.
+
+
+■ القرار المطلوب
+
+الإبقاء على ترتيب وثيقة المتطلبات، مع التنبيه عليه في الوثيقة
+الاكتوارية بوصفه الترتيب المعتمد.
+
+
+────────────────────────────────────────────────────────────────────────
+النقطة 24: مصادر تمويل الاحتياطيين
+────────────────────────────────────────────────────────────────────────
+
+■ النص الحرفي (البند 4.2)
+
+جدول مصادر التمويل:
+
+   المصدر                                    | احتياطي 1 | احتياطي 2
+   ------------------------------------------|-----------|----------
+   التخصيص من عائد استثمار الحساب المعني      |   نعم     |   نعم
+   عائد استثمار الاحتياطي نفسه                |   نعم     |   نعم
+   الهبات والتبرعات                           |   نعم     |   نعم
+   القروض من فروع التأمين الأخرى              |   نعم     |   نعم
+   صافي غرامات التأخر                         |   لا      |   نعم
+   استرداد ما سبق تمويله تحت ضمان التراكم      |   لا      |   نعم
+
+وغرض كل احتياطي (البند 4.1):
+
+   "Reserve 1 | Finance any shortfall required to meet the minimum
+    annual investment return guarantee applicable to Account 1.
+
+    Reserve 2 | Finance any shortfall required to meet the minimum
+    annual investment return guarantee applicable to Account 2 AND any
+    additional amounts payable under the ACCUMULATION GUARANTEE (G)."
+
+
+■ ما في وثيقة متطلبات الأعمال
+
+القاعدة BR-GL-05 المعدَّلة حديثًا تذكر التزامات الاحتياطي الثاني
+الثلاثة (تكملة العائد إلى 2٪، وتكملة الضمان، وعائد إعادة حسبة
+الاشتراكات المتأخرة) ولا تذكر مصادر التمويل.
+
+
+■ شرح الأثر - اتصاله بالبند 1 من قائمة النقاش
+
+هذا الجدول يحسم - من الناحية الاكتوارية - أحد شقّي البند 1 من قائمة
+النقاش المعروضة على المختصين: وجهة الغرامة.
+
+فالوثيقة الاكتوارية تُثبت "صافي غرامات التأخر" موردًا للاحتياطي
+الثاني. وهذا هو الخيار الأول من الخيارين اللذين عُرضا عليكم:
+   الخيار الأول: الغرامة تؤول إلى احتياطي نظام الادخار.
+   الخيار الثاني: الغرامة تؤول إلى موارد الصندوق العامة.
+
+ويُلاحظ أن لفظ "صافي" (net) يعني - في منطق الوثيقة الاكتوارية -
+الغرامة بعد اقتطاع حصة المدخر. وقد سبق أن أشرتم إلى عدم دقة هذا
+الوصف، وأن ما يأخذه العامل عائد على اشتراكاته لا نصيب من جزاء. وعلى
+وصفكم يكون المعنى: الغرامة كاملة تدخل الاحتياطي، ومنه يُدفع عائد
+إعادة الحسبة. والنتيجة المالية واحدة.
+
+كما يُلاحظ أن المادة 103 من اللائحة لم تذكر الغرامات ضمن مصادر
+الاحتياطي، وإنما أجازت "أي مصادر أخرى يحددها المجلس" - فتوجيهها
+إلى الاحتياطي يحتاج قرار مجلس.
+
+
+■ القرار المطلوب
+
+إضافة جدول مصادر التمويل إلى وثيقة متطلبات الأعمال، بعد حسم البند 1
+من قائمة النقاش، ومع مراعاة تصحيح وصف "صافي الغرامات".
+
+
+────────────────────────────────────────────────────────────────────────
+النقطة 25: الوفاة أثناء فترة الصرف الدوري
+────────────────────────────────────────────────────────────────────────
+
+■ النص الحرفي (البند 6.5)
+
+   "Death during the payment period
+    Where the member DIES DURING THE PAYMENT PERIOD, regular payments
+    shall CEASE, and the remaining savings balance shall be paid to the
+    legal heirs in accordance with the applicable provisions of the Law.
+    Where there are no legal heirs, the remaining savings shall go to
+    the savings system."
+
+
+■ ما في وثيقة متطلبات الأعمال
+
+تتناول صرف مدخرات المتوفى تفصيلًا وافيًا: إعلام الوراثة، والتحقق
+الإلكتروني من المجلس الأعلى للقضاء، وحساب بنكي لكل وارث، والصرف
+باسم الوارث نفسه. لكنها لا تتناول حالة من كان يتلقى دفعات دورية
+وتوفي أثناءها.
+
+
+■ شرح الأثر
+
+الأسئلة التي يتركها الغياب:
+   - هل يتوقف ترتيب الصرف فورًا أم يستمر حتى تسوية الوراثة؟
+   - هل يستمر احتساب العائد على الرصيد المتبقي خلال فترة التسوية؟
+   - هل يُصرف الرصيد للورثة دفعة واحدة أم يجوز استمرار الدفعات لهم؟
+     (الوثيقة الاكتوارية تقرر الدفع للورثة ولا تجيز استمرار الدفعات.)
+
+وهي حالة متوقعة الحدوث، خصوصًا مع خيار الصرف حتى سن معينة أو على
+مدى سنوات طويلة.
+
+
+■ القرار المطلوب
+
+إضافة الحكم إلى وثيقة متطلبات الأعمال مع استكمال الأسئلة الثلاثة.
+
+
+────────────────────────────────────────────────────────────────────────
+النقطة 26: ترتيبات الصرف الموسّعة وإعادة احتساب الإسقاطات
+────────────────────────────────────────────────────────────────────────
+
+■ النص الحرفي (البند 6.5)
+
+التعديل والإيقاف والاستئناف:
+   "The member may MODIFY, SUSPEND OR RESUME the payment arrangement,
+    subject to the applicable entitlement and withdrawal conditions.
+    The member may also make ADDITIONAL LUMP-SUM WITHDRAWALS OR
+    VOLUNTARY DEPOSITS DURING THE PAYMENT PERIOD."
+
+الدفعة الأخيرة:
+   "Where the remaining available savings balance is LESS THAN THE
+    SCHEDULED PAYMENT, THE REMAINING AVAILABLE BALANCE SHALL BE PAID AS
+    THE FINAL PAYMENT. Regular payments shall automatically terminate
+    when the available savings balance is exhausted."
+
+الإيقاف عند العودة للعمل:
+   "Where a non-Omani member returns to employment and no longer
+    satisfies any of the applicable entitlement conditions, regular
+    payments shall be AUTOMATICALLY SUSPENDED. Upon subsequent
+    entitlement, the member may resume the previous payment arrangement
+    or select a new arrangement."
+
+إعادة احتساب الإسقاطات:
+   "The projected payment amount or payment duration shall be
+    AUTOMATICALLY UPDATED, as applicable, following:
+    - Announcement of the annual investment return.
+    - Additional voluntary deposits or transfers.
+    - Additional lump-sum withdrawals.
+    - Adjustments to the savings balance.
+    - Changes to the selected payment arrangements.
+    - Suspension or resumption of regular payments."
+
+والحكم الحاكم:
+   "CHANGES TO PROJECTED RESULTS SHALL NOT AUTOMATICALLY CHANGE THE
+    ACTUAL PAYMENT AMOUNT OR PAYMENT ARRANGEMENT. ANY SUCH CHANGES
+    SHALL REQUIRE THE MEMBER'S APPROVAL, EXCEPT FOR previously agreed
+    annual payment increases, suspension of payments due to loss of
+    entitlement, or exhaustion of savings."
+
+
+■ ما في وثيقة متطلبات الأعمال
+
+القسمة بالتساوي على عدد الأقساط، مع دفعة التسوية الأخيرة المضافة
+حديثًا (BR-DIS-01B). ولا يرد فيها:
+   - تعديل الترتيب أو إيقافه أو استئنافه بطلب المدخر.
+   - السحب أو الإيداع أثناء فترة الصرف.
+   - إعادة احتساب الإسقاطات ومحفزاتها الستة.
+   - مبدأ "لا تتغير الدفعة الفعلية إلا بموافقة المدخر".
+
+
+■ شرح الفارق وأثره
+
+   1. "الدفعة الأخيرة عند نقص الرصيد" في الوثيقة الاكتوارية تشبه في
+      أثرها "دفعة التسوية الأخيرة" المنفَّذة في وثيقة المتطلبات، لكن
+      المنطق مختلف: الأولى تنشأ من كون الرصيد أقل من الدفعة المقررة،
+      والثانية تنشأ من كون القسمة بالتساوي تترك رصيدًا. والنتيجة
+      متقاربة والآلية مختلفة.
+
+   2. مبدأ "موافقة المدخر" مبدأ حوكمة مهم: النظام يُحدِّث الإسقاطات
+      تلقائيًا لكنه لا يغيّر ما يُصرف فعلًا إلا بموافقة، مع ثلاثة
+      استثناءات منصوصة. وهذا غير موجود في وثيقة المتطلبات.
+
+   3. السحب والإيداع أثناء فترة الصرف يستلزم إعادة احتساب مستمرة،
+      وهو ما لا تستوعبه القسمة بالتساوي الثابتة.
+
+
+■ القرار المطلوب
+
+مرتبط بالبند 3 من قائمة النقاش (خيارات الصرف الموقوفة على قرار
+المجلس). وإن أُقرّت الخيارات لزم إدراج هذه الأحكام معها.
+
+
+════════════════════════════════════════════════════════════════════════
+   القسم الرابع: ما حُذف من الوثيقة الاكتوارية  (النقطتان 27 - 28)
+════════════════════════════════════════════════════════════════════════
+
+
+────────────────────────────────────────────────────────────────────────
+النقطة 27: معادلة اشتقاق نسبة العائد السنوي
+────────────────────────────────────────────────────────────────────────
+
+■ ما كان في النسخة السابقة (الملحق أ)
+
+كان الملحق يبيّن خطوات اشتقاق النسبة المعلنة:
+
+   "- Measure the actual return on the savings assets for the calendar
+      year, as reported by the Investment team.
+    - Deduct the costs of running the fund: investment fees (managers
+      and custodians) and administration expenses.
+    - Deduct the transfer to the reserve for that account.
+    - Apply the 2% minimum.
+    - Announce the result for each account by the end of the first
+      quarter of the following year."
+
+والمعادلة الصريحة:
+
+   "r1 = max(2%, actual return - investment fees - admin expenses
+             - transfer to Reserve 1)
+    r2 = max(2%, actual return - investment fees - admin expenses
+             - transfer to Reserve 2)"
+
+ومثال رقمي: عائد فعلي 6.0٪، أتعاب استثمار 0.5٪، مصروفات إدارية 0.3٪،
+تخصيص للاحتياطي 1.0٪، فتكون r2 = 4.2٪.
+
+
+■ ما في النسخة النهائية
+
+حُذف الملحق بالكامل ولم يُستبدل به نص. ولا توجد في الوثيقة النهائية
+معادلة صريحة لاشتقاق النسبة المعلنة.
+
+
+■ ما في وثيقة متطلبات الأعمال
+
+تورد التسلسل المالي:
+   "إجمالي عائد الاستثمار - المصروفات الإدارية والتشغيلية المعتمدة
+    - مخصصات الاحتياطيات = صافي العائد القابل للتوزيع."
+
+
+■ شرح الأثر
+
+وثيقة متطلبات الأعمال صارت أكثر تفصيلًا من الوثيقة الاكتوارية في هذه
+النقطة. ولا تعارض بينهما، لكن يُنتبه إلى أمرين:
+   1. السند الذي كان يدعم تسلسل وثيقة المتطلبات لم يعد قائمًا في
+      الوثيقة النهائية.
+   2. وثيقة المتطلبات لا تفصل "أتعاب الاستثمار" عن "المصروفات
+      الإدارية"، بينما كانت النسخة السابقة تفصلهما. وهذا يؤثر على
+      تصميم القيود المحاسبية.
+
+
+■ القرار المطلوب
+
+الإبقاء على تسلسل وثيقة المتطلبات، مع التنبيه على معِدّة الوثيقة
+الاكتوارية لإعادة إدراج المعادلة أو تأكيد الاكتفاء بما في وثيقة
+المتطلبات.
+
+
+────────────────────────────────────────────────────────────────────────
+النقطة 28: معادلات الاحتياطيات ومستوياتها المستهدفة
+────────────────────────────────────────────────────────────────────────
+
+■ ما كان في النسخة السابقة (الملحق ب)
+
+كان الملحق يتضمن:
+   - حركة الاحتياطي السنوية خطوة بخطوة.
+   - معادلة التعرض: Exposure2 = مجموع max(0, G - CBal2)
+   - معادلة المستوى المستهدف: Target = Exposure + k × مجموع الأرصدة
+   - معادلة التخصيص: Transfer = max(0, min(tau × Assets,
+                     Target - Reserve, (net return - 2%) × Assets))
+   - قاعدة عدم التخصيص في السنوات الضعيفة.
+   - مثال رقمي كامل بالملايين.
+   - جدول بما يجب أن يقرره المجلس (tau و k ومصادر التمويل).
+
+
+■ ما في النسخة النهائية (البند 4.3)
+
+حُذف الملحق، وحلّ محله:
+
+   "The METHODOLOGY for funding and managing the reserves, including
+    the allocation of investment returns, target reserve levels and
+    reserve adequacy requirements, SHALL BE DEVELOPED based on the
+    relevant assessments and SUBMITTED FOR THE REQUIRED APPROVALS.
+
+    THE METHODOLOGY SHALL BE FINALISED BEFORE THE ANNOUNCEMENT OF THE
+    FIRST ANNUAL INVESTMENT RETURNS FOR 2027, EXPECTED BY THE END OF
+    MARCH 2028.
+
+    Thereafter, the methodology and adequacy of the reserves shall be
+    reviewed periodically."
+
+
+■ شرح الأثر
+
+تأجيل صريح بمهلة محددة: نهاية مارس 2028. ويعني ذلك أن تفاصيل
+الاحتياطيات - نسب التخصيص والمستويات المستهدفة وهوامش الأمان - لن
+تكون متاحة قبل ذلك التاريخ.
+
+وأثره على العمل:
+   - كل ما يعتمد على نسب التخصيص لا يمكن تثبيته الآن.
+   - لكن ما يعتمد على وجود الاحتياطي والتزاماته (مثل ضمان التراكم)
+     يمكن تثبيته، لأن الالتزامات محددة والمصادر محددة وإن لم تُحدد
+     النسب.
+   - يُستحسن تصميم النظام بحيث تكون نسب التخصيص قابلة للتهيئة دون
+     تعديل برمجي.
+
+
+■ القرار المطلوب
+
+أخذ المهلة (مارس 2028) في الحسبان عند جدولة ما يعتمد على
+الاحتياطيات، وتوثيق أن النسب قابلة للتهيئة.
+
+
+════════════════════════════════════════════════════════════════════════
+   القسم الخامس: أقسام جديدة بالكامل - توسعة نطاق لا اختلاف
+   (النقاط 29 - 31)
+════════════════════════════════════════════════════════════════════════
+
+
+────────────────────────────────────────────────────────────────────────
+النقطة 29: شاشات ومؤشرات المدخر
+────────────────────────────────────────────────────────────────────────
+
+■ ما ورد في الوثيقة الاكتوارية (البند 7)
+
+نحو عشرين مؤشرًا مفصّلًا، أبرزها:
+
+   - إجمالي المدخرات، قابلًا للتفصيل إلى الحسابين.
+   - المتاح للسحب وغير المتاح للسحب.
+   - كشف حساب شهري لكل حساب يعرض: الرصيد الافتتاحي، والمصروف،
+     والعائد، والمودَع، والرصيد الختامي - لكل شهر منذ الانضمام.
+   - كشف حساب سنوي لكل حساب.
+   - تفصيل المدخرات بحسب المصدر (اشتراكات إلزامية، إيداعات المدخر،
+     إيداعات الغير، إيداعات جهة العمل، التحويلات، العوائد، تكملات
+     الضمان).
+   - العوائد المكتسبة منذ الانضمام وخلال السنة الحالية لكل حساب.
+   - النسب السنوية التاريخية مع التمييز بين المعلنة والمؤقتة.
+   - المتوسط السنوي للعائد منذ النشأة ولفترات مختارة (3 و5 و10 سنوات)
+     محسوبًا بالطريقة الهندسية لا الحسابية. والنص الحرفي:
+        "using the GEOMETRIC AVERAGE of the credited annual investment
+         returns, RATHER THAN THE SIMPLE ARITHMETIC AVERAGE."
+   - اشتراكات جهة العمل: المستحق والمسدد والمتبقي وعدد الأشهر غير
+     المسددة والمسددة جزئيًا ونسبة السداد - بحسب كل جهة عمل وفترة.
+   - الإيداعات الاختيارية والحد المتبقي لكل من المدخر وجهة العمل.
+   - التحويلات بمصدرها وتاريخها ومبلغها.
+   - ضمان التراكم: آخر قيمة محتسبة وتاريخ احتسابها والتكملة المقدرة.
+   - حالة الاستحقاق والتقدم نحوها، وعدد الأشهر المنقضية منذ أول
+     اشتراك والمتبقي حتى 180.
+   - مبلغ الاستحقاق شاملًا التكملة والمبالغ المحوَّلة أو المزمع
+     تحويلها.
+   - إجمالي المسحوبات والمدفوعات.
+   - ترتيبات الصرف الحالية والإسقاطات.
+   - الأهداف المالية وخطط الادخار والتقدم نحوها.
+   - حالة الطلبات والخدمات، ومنها موافقات جهة العمل المعلّقة.
+
+وأحكام عامة:
+   - إتاحة العرض بحسب الحساب والسنة وفترة التوظيف ومصدر الادخار.
+   - تحميل الكشوف وسجل المعاملات.
+   - التمييز الواضح بين الأرصدة الفعلية والعوائد المؤقتة والمبالغ
+     المقدرة والإسقاطات.
+   - إظهار الأرصدة المعاد احتسابها في الكشوف.
+
+
+■ ما في وثيقة متطلبات الأعمال
+
+لديها لوحات متابعة للموظفين والمديريات، ومتطلبات تقارير، وسجل
+معاملات، وكشف حساب يعرض الرصيد الافتتاحي والختامي للفترة. لكنها لا
+تتضمن هذا المستوى من مؤشرات المدخر، ولا يرد فيها المتوسط الهندسي
+إطلاقًا.
+
+
+■ شرح الأثر
+
+   1. المتوسط الهندسي مسألة فنية مهمة: المتوسط الحسابي للعوائد
+      يُظهر أداءً أعلى من الواقع عند تذبذب العوائد. فالتنصيص على
+      الهندسي حماية للمدخر من انطباع مضلل. وغيابه عن وثيقة المتطلبات
+      قد يؤدي إلى عرض رقم خاطئ.
+
+   2. عرض البيانات بحسب جهة العمل وفترة التوظيف مرتبط بالنقطة 16.
+
+   3. المؤشرات المرتبطة بالضمان والتحويل مرتبطة بالنقاط 5 و6.
+
+
+■ القرار المطلوب
+
+تحديد ما يُدرج من هذه المؤشرات في وثيقة متطلبات الأعمال. وأقل ما
+ينبغي إدراجه: المتوسط الهندسي، ومؤشر الضمان، ومؤشر الأشهر نحو 180،
+والتمييز بين العوائد المعلنة والمؤقتة.
+
+
+────────────────────────────────────────────────────────────────────────
+النقطة 30: أدوات التخطيط المالي  *** أكبر توسعة نطاق ***
+────────────────────────────────────────────────────────────────────────
+
+■ ما ورد في الوثيقة الاكتوارية (البند 8)
+
+قسم كامل من نحو 150 سطرًا، يقرر أداتين:
+
+   - أداة بسيطة: مدخلات محدودة وافتراضات قياسية.
+   - أداة متقدمة: تشمل كل ما في البسيطة وتزيد عليها.
+
+وأربعة أهداف مالية:
+   1. تكوين مبلغ مقطوع عند سن أو تاريخ معين (شراء منزل، بدء مشروع،
+      استثمار، احتياجات مستقبلية).
+   2. التقاعد المبكر أو الدخل المؤقت - والمثال الوارد: مدخرة ترغب في
+      التقاعد عند 45 وتخطط لدخل شهري حتى سن التقاعد النظامي 55.
+   3. دخل تقاعدي تكميلي من سن إلى سن.
+   4. نمو عام للمدخرات دون هدف محدد.
+
+ومدخلات الأداة البسيطة: المبلغ المستهدف أو الدخل المرغوب، والسن أو
+التاريخ المستهدف، وسنّا بداية الدخل ونهايته، والإيداعات الشهرية
+المتوقعة، والإيداعات المقطوعة الإضافية، ونسبة العائد المتوقعة
+(افتراضيًا 5٪ وأدنى قيمة قابلة للاختيار 2٪).
+
+والأداة المتقدمة تضيف:
+   - افتراضات نمو الأجور وتغيّر الوظيفة وتواريخ بدء الاشتراك ووقفه.
+   - ترتيبات إيداع شهرية وربع سنوية وسنوية ومقطوعة ومختلطة، مع زيادة
+     سنوية وتعليق مؤقت ومبالغ مختلفة لفترات مختلفة.
+   - افتراض معدل تضخم، وعرض القيم الاسمية والحقيقية.
+   - نسب عائد مختلفة لفترة التراكم وفترة الصرف، ومختلفة بين السنوات.
+   - تحليل سيناريوهات ومقارنتها.
+   - أهداف مالية متعددة في آن واحد، مع ضمان عدم احتساب المدخرات
+     نفسها أكثر من مرة. والنص الحرفي:
+        "The combined assessment shall ensure that THE SAME SAVINGS ARE
+         NOT COUNTED MORE THAN ONCE when determining whether the
+         financial objectives can be achieved."
+   - عرض المعاش النظامي المتوقع مع الدخل التكميلي وإجمالي دخل التقاعد.
+   - حفظ الخطة ومتابعتها وتحديثها، والإيداع الدوري التلقائي.
+   - إسقاطات شهرية وسنوية تفصيلية قابلة للتحميل.
+
+وجدول مقارنة بين الأداتين يتضمن 22 خاصية.
+
+
+■ ما في وثيقة متطلبات الأعمال
+
+غير موجودة إطلاقًا. فحصتُ الوثيقة فلم أجد: التخطيط المالي، ولا
+التضخم، ولا الأهداف الادخارية، ولا خطة ادخار، ولا تحليل سيناريوهات
+بهذا المعنى.
+
+
+■ شرح الأثر
+
+هذه أكبر توسعة نطاق في الوثيقة الاكتوارية النهائية. وهي ليست اختلافًا
+في حكم، وإنما منظومة وظيفية كاملة غير مشمولة في وثيقة متطلبات الأعمال.
+
+وأثرها على العمل كبير: محرك إسقاطات، وواجهات تفاعلية، وحفظ خطط،
+وتنبيهات انحراف عن الخطة، وتكامل مع بيانات المعاش النظامي.
+
+وتُنبّه الوثيقة إلى أن المنهجية التفصيلية والحاسبات التفاعلية
+والمعادلات والمواصفات البرمجية "ستُقدَّم في مورد داعم" اسمه:
+   "SPF Provident Scheme - Financial Planning Calculators and
+    Technical Specifications"
+وهو مورد غير مرفق. كما ترد عبارة "Use AI to produce it" ورابط نموذج
+استرشادي.
+
+
+■ القرار المطلوب
+
+   أ. هل تدخل أدوات التخطيط المالي ضمن نطاق المشروع الحالي أم مرحلة
+      لاحقة؟ وهو قرار نطاق وموازنة لا قرار فني.
+   ب. إن دخلت، يلزم طلب المورد الداعم المذكور قبل الشروع، لأن
+      الوثيقة لا تتضمن معادلاته.
+
+
+────────────────────────────────────────────────────────────────────────
+النقطة 31: الإشعارات
+────────────────────────────────────────────────────────────────────────
+
+■ ما ورد في الوثيقة الاكتوارية (البند 9)
+
+إشعارات المدخر - نحو 18 فئة، منها:
+   - التسجيل وتغيّر الوظيفة والأجر ومبلغ الاشتراك وحالة العضوية،
+     وفتح الحسابات وإعادة تفعيلها.
+   - استلام الاشتراكات، وغير المسدد والمسدد جزئيًا والمتأخر.
+   - استلام الإيداعات، والإيداعات غير الناجحة، والحدود السنوية،
+     والإيداعات التلقائية القادمة والمكتملة وغير الناجحة.
+   - التحويلات المستلمة وتغيّر حالة طلبات التحويل، ومنها التحويل من
+     الحساب الثاني إلى الأول.
+   - إعلان العوائد السنوية وإعادة احتساب المؤقتة وتوفر الكشوف.
+   - تغيّر ضمان التراكم والتكملة المنطبقة.
+   - تحقق شروط الاستحقاق وخيارات السحب والمواعيد، واقتراب تواريخ
+     الاستحقاق، وإتاحة المدخرات للسحب أو عدم إتاحتها.
+   - حالة الطلبات، ومنها موافقات جهة العمل المعلّقة.
+   - المدفوعات القادمة والمكتملة وغير الناجحة والزيادات السنوية.
+   - تغيّر الإسقاطات واقتراب نفاد المدخرات واكتمال الدفعة الأخيرة.
+   - التقدم نحو الأهداف المالية والانحراف عن الخطة.
+   - تغيّر التشريعات والخدمات الإلكترونية.
+   - تغيّر البيانات الشخصية والمصرفية وأمن الحساب.
+   - الخصومات من المدخرات لسداد الالتزامات مع بيان المبلغ والسبب
+     والرصيد المتبقي.
+   - التعديلات بأثر رجعي ونتائجها.
+   - طريقة تسوية مكافأة نهاية الخدمة السابقة المسجلة.
+   - الاعتراض على الأجر ونتيجته.
+   - تذكير بالموعد السنوي لسحب فائض الاشتراكات.
+   - مطالبات جهة العمل المالية ونتيجة تسويتها.
+
+إشعارات جهة العمل - نحو 12 فئة، منها:
+   - تسجيل العمال المشمولين وتغيّر حالاتهم.
+   - مبالغ الاشتراكات ومواعيد السداد والمدفوعات القادمة.
+   - غير المسدد والمسدد جزئيًا والمتأخر وغراماته.
+   - التغييرات بأثر رجعي في الأجور والاشتراكات.
+   - طلبات الموافقة على تسوية مدخرات العمال والموافقات المعلّقة
+     ومواعيدها.
+   - توفر كشوف الاشتراكات وتقارير المطابقة.
+
+والتصنيف والتسليم:
+   - التصنيف بحسب الأهمية والعجلة: معلوماتية، تأكيد عملية، تذكير،
+     تتطلب إجراءً، مهمة أو عاجلة، أمنية.
+   - القنوات: البوابة والتطبيق والرسائل النصية والبريد الإلكتروني.
+   - بالعربية والإنجليزية، مع سجل إشعارات متاح للمدخر.
+   - تفضيلات يديرها المدخر، مع استثناء الإشعارات الإلزامية
+     والأمنية والنظامية.
+   - حفظ سجل بالإشعارات الصادرة وتاريخها وقناتها وحالة تسليمها
+     والإجراء المطلوب.
+   - تذكيرات قبل انتهاء المدد.
+
+وجدول مقترح يربط كل تصنيف بمثال وقناة مقترحة.
+
+
+■ ما في وثيقة متطلبات الأعمال
+
+لديها قسم إشعارات أضيق نطاقًا يغطي: إشعار اعتماد نسبة العائد،
+وإشعارات الاعتراض على الأجر، وإشعارات التحويل الدولي، وإشعار إيقاف
+الطلب بانتظار التسوية، وغيرها. ولا يشمل تصنيف الأهمية ولا القنوات
+ولا تفضيلات المدخر ولا سجل الإشعارات بهذا التفصيل، ولا إشعارات جهة
+العمل بهذا الشمول.
+
+
+■ شرح الأثر
+
+توسعة نطاق لا اختلاف حكم. وأثرها تصميمي: محرك إشعارات بتصنيف وقنوات
+وتفضيلات وسجل، بدل إشعارات مبعثرة مرتبطة بكل خدمة على حدة.
+
+وتُحيل الوثيقة التفاصيل إلى مواصفات منفصلة:
+   "The detailed notification types, triggering events, recipients,
+    delivery channels, timing, frequency, priority and notification
+    templates SHALL BE MAINTAINED SEPARATELY as part of the IT system
+    specifications."
+
+
+■ القرار المطلوب
+
+تحديد ما يُدرج في وثيقة متطلبات الأعمال من هذا القسم، وما يُؤجَّل
+إلى مواصفات النظام التقنية.
+
+
+════════════════════════════════════════════════════════════════════════
+   القسم السادس: ملاحظات على الوثيقة الاكتوارية نفسها
+   (ليست اختلافات، لكنها تستدعي التنبيه قبل اعتمادها مرجعًا رسميًا)
+════════════════════════════════════════════════════════════════════════
+
+
+1. عنوان الوثيقة ورابط في صدرها
+
+   العنوان الظاهر في أول الوثيقة:
+      "Difference between Business Analysis and Actuarial Doc"
+   ويليه مباشرة رابط محادثة على موقع ChatGPT:
+      "https://chatgpt.com/c/6b297ebb-7dec-83ed-8f09-470244f49857"
+
+   وهما أثر عمل داخلي لا ينبغي بقاؤه في نسخة نهائية تُعتمد مرجعًا.
+
+
+2. إحالة المعادلات إلى أداة ذكاء اصطناعي
+
+   في البند 6.5:
+      "The detailed payment options, calculation methodology,
+       mathematical formulas and programming specifications CAN BE
+       PRODUCED BY AI ENGINE LIKE CHAT GPT - Programmed Withdrawal
+       Calculator."
+
+   وفي البند 8.6 بعد جدول المقارنة:
+      "Use AI to produce it"
+      "Sample for just Guidance and does not have to be the same."
+      "https://spf-financial-planning-tools.sam-albusaidi.chatgpt.site"
+
+   وهذه إحالة لا تصلح سندًا لبناء محرك مالي، خصوصًا أن المعادلات التي
+   كانت موجودة في النسخة السابقة قد حُذفت ولم يحل محلها نص. فالوثيقة
+   النهائية - في مسألة احتساب الدفعات - أقل تحديدًا من سابقتها.
+
+
+3. جدول ناقص
+
+   جدول "السياسات والآليات المطلوب تطويرها" (البند 10.2) يتضمن بندًا
+   واحدًا (تسوية مكافأة نهاية الخدمة السابقة) وصفًّا ثانيًا فارغًا
+   تمامًا.
+
+
+4. ترقيم مختل
+
+   قائمة القرارات المطلوبة (البند 10.1) تقفز من البند 6 إلى البند 8،
+   فلا يوجد بند 7. والبند الأخير في الجدول (مشاركة غير العمانيين خارج
+   قوة العمل) بلا رقم.
+
+
+5. أخطاء مطبعية
+
+   - "whether or not it was paid.n"  (البند 6.4)
+   - "Account 2 shall be closed, but kept as recoreds"  (البند 2.3)
+   - صياغة الحالات السبع لموافقة جهة العمل صياغة مسوَّدة: "they cover
+     the following cases" بحرف صغير، وعبارات مثل "after certain time"
+     و"should be settle by the current procedures".
+
+
+6. تصنيف الفائض حالةَ استحقاق
+
+   أُدرج صف "Surplus contributions (TC)" ضمن جدول حالات الاستحقاق في
+   البند 6.1، مع أن المادة 110 من اللائحة تجعله مسار صرف خاصًّا لا
+   حالة من حالات المادة 143 - وهو ما تقوله الوثيقة نفسها في البند 6.3
+   وما تقرره وثيقة متطلبات الأعمال صراحةً بقولها إن صرف الفائض "حالة
+   صرف خاصة لها ضوابطها المستقلة" وإنه "لا يُعد من شروط صرف المدخرات".
+
+
+7. خطأ في الصيغة الثانية لضمان التراكم
+
+   الصيغة المعدَّلة لحالة الخصومات تستعمل الأس (n-1) بدل (n-i):
+      G = مجموع [ C(i) × (1.02)^((n-1)/12) - W(i) × (1.02)^((n-1)/12) ]
+   والصواب أن يعتمد الأس على رقم الشهر i لا أن يكون ثابتًا، كما في
+   الصيغة الأولى. وهو على الأرجح خطأ مطبعي.
+
+
+8. ملاحظة سبق إبداؤها ولم تُعالج
+
+   عبارة "Member's share" من الغرامة ما زالت واردة في البند 5.4 وفي
+   جدول مصادر تمويل الاحتياطيات بلفظ "net penalties". وقد سبق أن
+   أُبديت ملاحظة بأن ما يأخذه العامل عائد على اشتراكاته لا نصيب من
+   جزاء، وأن المادة 141 حصرت استحقاق المدخر في الاشتراكات والإيداعات
+   وعوائدها. والنسخة النهائية لم تُعدّل الوصف.
+
+
+════════════════════════════════════════════════════════════════════════
+   خلاصة الأثر على ما سبق من قرارات
+════════════════════════════════════════════════════════════════════════
+
+يتطلب مراجعة فورية:
+   - النقطة 1  : تعديل منفَّذ بالأمس صار مخالفًا للمصدر.
+   - النقطة 4  : إحالة في قاعدة منفَّذة تشير إلى بند محذوف.
+   - النقطة 21 : ثغرة في قاعدة منفَّذة ذات أثر مالي مباشر.
+
+يُغلق تلقائيًا من قائمة النقاش المعروضة على المختصين:
+   - البند 6 (ترتيب السحب التناسبي من الحسابين) - لم يعد هناك سحب من
+     حسابين، بل تحويل ثم صرف من حساب واحد. انظر النقطة 8.
+
+يترجّح فيه قرار:
+   - البند 1 من قائمة النقاش (وجهة الغرامة) - الوثيقة النهائية تُثبت
+     الغرامات موردًا للاحتياطي الثاني. انظر النقطة 24.
+
+يُحسم ضمنًا:
+   - القطع عند المنزلة الثالثة - مثال الضمان الجديد مطابق للقطع
+     عدديًا. انظر النقطة 5.
+
+ينتقل إلى قرار مجلس إدارة:
+   - مدة الـ 180 شهرًا (النقطة 2).
+   - سن التسجيل الاختياري (النقطة 12).
+   - فئة غير العمانيين الاختيارية (النقطة 14).
+   - الدورية ربع السنوية تحتاج سندًا (النقطة 3).
+
+أكبر فارق معماري:
+   - النقاط 6 إلى 11 (تحويل الحساب الثاني إلى الأول وموافقة جهة
+     العمل وما يتفرع عنهما).
+
+أكبر توسعة نطاق:
+   - النقطة 30 (أدوات التخطيط المالي).
+
+════════════════════════════════════════════════════════════════════════
+   انتهى
+════════════════════════════════════════════════════════════════════════

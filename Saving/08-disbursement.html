@@ -295,12 +295,20 @@
                                     <label class="form-label fw-700">طريقة سداد المبلغ الكامل</label>
                                     <select class="form-select" id="paymentMethod" onchange="toggleInstallments()">
                                         <option value="full">دفعة واحدة</option>
-                                        <option value="install">أقساط شهرية أو سنوية</option>
+                                        <option value="install">دفعات دورية</option>
+                                    </select>
+                                </div>
+                                <div class="col-md-6 d-none" id="installmentFreq">
+                                    <label class="form-label fw-700">دورية الصرف</label>
+                                    <select class="form-select" id="payFrequency" onchange="toggleInstallments()">
+                                        <option value="monthly">شهرية</option>
+                                        <option value="quarterly">ربع سنوية</option>
+                                        <option value="yearly">سنوية</option>
                                     </select>
                                 </div>
                                 <div class="col-md-6 d-none" id="installmentCount">
-                                    <label class="form-label fw-700">عدد الأقساط</label>
-                                    <input type="number" class="form-control" placeholder="مثال: 12 شهر">
+                                    <label class="form-label fw-700" id="installmentCountLabel">عدد الدفعات الشهرية</label>
+                                    <input type="number" class="form-control" id="installmentCountInput" placeholder="مثال: 12 شهرًا">
                                     <div class="form-text">يُقسَّم كامل المبلغ بالتساوي، والتقسيط ليس صرفاً جزئياً.</div>
                                 </div>
                             </div>
@@ -560,9 +568,21 @@
             updateBankBlocks();
         }
 
+        /* دورية الصرف تحدد وحدة عدد الدفعات: أشهر أو أرباع أو سنوات */
+        const PAY_FREQ_UNITS = {
+            monthly:   { label: 'عدد الدفعات الشهرية',     hint: 'مثال: 12 شهرًا' },
+            quarterly: { label: 'عدد الدفعات ربع السنوية', hint: 'مثال: 8 أرباع' },
+            yearly:    { label: 'عدد الدفعات السنوية',     hint: 'مثال: 5 سنوات' }
+        };
+
         function toggleInstallments() {
-            const method = document.getElementById('paymentMethod').value;
-            document.getElementById('installmentCount').classList.toggle('d-none', method === 'full');
+            const isInstalment = document.getElementById('paymentMethod').value !== 'full';
+            document.getElementById('installmentFreq').classList.toggle('d-none', !isInstalment);
+            document.getElementById('installmentCount').classList.toggle('d-none', !isInstalment);
+            if (!isInstalment) return;
+            const unit = PAY_FREQ_UNITS[document.getElementById('payFrequency').value];
+            document.getElementById('installmentCountLabel').textContent = unit.label;
+            document.getElementById('installmentCountInput').placeholder = unit.hint;
         }
 
         const FULL_BALANCE = '1,450.000';
