@@ -624,20 +624,29 @@
         }
 
         /* ============ احتساب الغرامة ============
-           المعادلة المعتمدة:  أصل المبلغ المتأخر × النسبة السنوية × ( أيام التأخير ÷ 360 )
-           ولا تُحتسب غرامة على غرامة سابقة، فالوعاء هو الأصل وحده.
-           وشهر التأخير الكامل يعادل 30 يومًا، فيكون 30 ÷ 360 من النسبة السنوية. */
+           جميع بنود الاشتراكات تُحتسب غرامتها بالآلية والمعادلة نفسها — وهي مركّبة
+           إعمالًا للفظ «تراكميًا» في المادة 102 من اللائحة ووفق المنهجية الاكتوارية 5.4 —
+           ولا تختلف إلا في النسبة السنوية:
+                أصل المبلغ المتأخر × [ (1 + النسبة السنوية) ^ ( أيام التأخير ÷ 360 ) − 1 ]
+           ولا تُحتسب غرامة على غرامة سابقة، فالوعاء هو الأصل وحده،
+           والتركيب واقع على عامل الزمن لا على الوعاء. */
         const DAYS_BASIS = 360;
         const DAYS_PER_MONTH = 30;
 
+        function penFactor(annualRate) {
+            return (1 + annualRate / 100).toFixed(4).replace(/0+$/, '').replace(/\.$/, '');
+        }
         function penaltyOf(principal, annualRate, lateDays) {
-            return principal * annualRate / 100 * (lateDays / DAYS_BASIS);
+            return principal * (Math.pow(1 + annualRate / 100, lateDays / DAYS_BASIS) - 1);
         }
         function penaltyMonths(principal, annualRate, months) {
             return penaltyOf(principal, annualRate, months * DAYS_PER_MONTH);
         }
+        function penaltyExpr(annualRate, lateDays) {
+            return `[ (${penFactor(annualRate)}) ^ (${lateDays} يوم ÷ ${DAYS_BASIS}) − 1 ]`;
+        }
         function penaltyHow(principal, annualRate, lateDays) {
-            return `${num(principal)} × ${annualRate}٪ × (${lateDays} يوم ÷ ${DAYS_BASIS}) = ${num(penaltyOf(principal, annualRate, lateDays))} ر.ع`;
+            return `${num(principal)} × ${penaltyExpr(annualRate, lateDays)} = ${num(penaltyOf(principal, annualRate, lateDays))} ر.ع`;
         }
 
         function makeRetroLines(nat, name, oldWage, newWage, months) {
@@ -662,7 +671,7 @@
                         pen: penRate, age: months, origin: 'retro',
                         src: 'تظلّم: ' + name, worker: name, diff, months,
                         calcP: `فرق الأجر ${num(diff)} × مجموع النسب ${acc[t].rates}٪ = ${num(monthly)} شهرياً، × ${months} أشهر = ${num(acc[t].p)} ر.ع`,
-                        calcK: `${num(monthly)} × ${penRate}٪ × (${sumM * DAYS_PER_MONTH} يوم ÷ ${DAYS_BASIS}) = ${num(acc[t].k)} ر.ع — مجموع تسلسل الأشهر ${sumM} شهرًا`
+                        calcK: `${num(monthly)} × ${penaltyExpr(penRate, sumM * DAYS_PER_MONTH)} = ${num(acc[t].k)} ر.ع — مجموع تسلسل الأشهر ${sumM} شهرًا`
                     });
                 }
             });
@@ -957,7 +966,7 @@
                     h += `<tr class="${isSav ? 'pen-savings' : ''}"><td class="fw-700">${isSav ? 'الادخار الإلزامي' : 'بنود الاشتراكات العامة'}</td>
                         <td><span class="pill ${isSav ? 'pill-gold' : 'pill-g'}">${k}٪</span></td>
                         <td${tip('مجموع الأصل غير المسدد من بنود هذه الفئة')}>${money(round2(g.base))}</td>
-                        <td class="pen-formula">${num(round2(g.base))} × ${k}٪ × (${DAYS_PER_MONTH} ÷ ${DAYS_BASIS})</td>
+                        <td class="pen-formula">${num(round2(g.base))} × ${penaltyExpr(+k, DAYS_PER_MONTH)}</td>
                         <td class="fw-800 ${isSav ? 'text-gold' : 'text-spf'}"${tip(penaltyHow(round2(g.base), +k, DAYS_PER_MONTH) + ' — عن شهر تأخير واحد. والوعاء هو الأصل وحده، فلا تُحتسب غرامة على غرامة سابقة.')}>${money(round2(g.pen))}</td></tr>`;
                 });
             }
