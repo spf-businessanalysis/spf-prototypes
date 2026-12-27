@@ -12,11 +12,11 @@ The review identified:
 
 - **4 high-impact direct conflicts** that can change eligibility, account balances, investment returns, or payment processing.
 - **5 material scope gaps** where the actuarial document requires functionality or business rules that the BRD does not currently contain.
-- **3 conditional differences** that require Board, legal, financial, or accounting approval before the BRD should adopt them.
+- **2 conditional differences** that require Board, legal, financial, or accounting approval before the BRD should adopt them.
 
 ## A. Direct conflicts requiring a decision and BRD update
 
-### 3. The 180-month entitlement test is defined differently
+### 1. The 180-month entitlement test is defined differently
 
 **Priority:** Critical  
 **Type:** Statutory eligibility conflict
@@ -38,7 +38,7 @@ The actuarial rule is elapsed time; the BRD rule is the number of paid months. A
 
 Do not silently replace BR-DIS-07. Obtain a formal legal/Board decision because the actuarial document itself is internally cautious: Action Point 10.1 recommends formal Board approval, while another note says no action is needed, and Appendix A classifies the matter as `Confirmation required`. After the decision, update the eligibility rule, calculation logic, member indicator, user stories, reports and test scenarios consistently.
 
-### 4. Employer approval versus employer consultation before Account 2 payment
+### 2. Employer approval versus employer consultation before Account 2 payment
 
 **Priority:** High  
 **Type:** Workflow ownership and payment-control conflict
@@ -58,7 +58,7 @@ Do not silently replace BR-DIS-07. Obtain a formal legal/Board decision because 
 
 Decide whether the employer is an **approver** or only a **claim respondent**. If actuarial approval is adopted, define the response deadline, deemed approval, insolvent/closed employer rule, disputed claim route, death/disability rule, already-departed worker rule and which employer(s) must approve. If the BRD model is retained, the actuarial document should be corrected so it does not state that approval is mandatory.
 
-### 5. Late employer contributions received after final payment have different destinations
+### 3. Late employer contributions received after final payment have different destinations
 
 **Priority:** High  
 **Type:** Financial entitlement conflict
@@ -75,7 +75,7 @@ Decide whether the employer is an **approver** or only a **claim respondent**. I
 
 Obtain a financial/legal decision on the excess. If the actuarial rule governs, amend FR-194 and BR-DIS-14 so only the recoverable reserve-financed amount goes to Reserve 2 and any residual entitlement goes to the member's Account 1. If the BRD decision governs, amend the actuarial methodology and its technical table.
 
-### 6. Periodic payment design and mixed lump-sum/periodic payment
+### 4. Periodic payment design and mixed lump-sum/periodic payment
 
 **Priority:** High  
 **Type:** Payment product and calculation conflict
@@ -105,7 +105,7 @@ Choose between the fixed BRD instalment model and the actuarial programmed-withd
 
 ## B. Material business rules or functions missing from the BRD
 
-### 7. Third-party voluntary deposits
+### 5. Third-party voluntary deposits
 
 **Priority:** High  
 **Type:** Missing source of funds and KYC/control rules
@@ -124,7 +124,7 @@ Choose between the fixed BRD instalment model and the actuarial programmed-withd
 
 Either add third-party deposits with depositor identity, member consent/notification, AML/KYC, payment/refund, annual-limit allocation and reporting rules, or record an explicit approved exclusion and correct the actuarial document. The governing meaning of “other persons” and its deposit-limit treatment should be formally confirmed first.
 
-### 8. Allocation of the 8% late-payment penalty
+### 6. Allocation of the 8% late-payment penalty
 
 **Priority:** High  
 **Type:** Missing financial allocation rule
@@ -145,7 +145,7 @@ Either add third-party deposits with depositor identity, member consent/notifica
 
 Add an approved allocation and accounting rule, including annual true-up and the case where the member's recalculated return exceeds the penalty. This requires a Board/financial decision because directing the penalty to Reserve 2 may rely on the Board's power to approve additional reserve sources.
 
-### 9. Complete funding sources for Reserve 1 and Reserve 2
+### 7. Complete funding sources for Reserve 1 and Reserve 2
 
 **Priority:** Medium–High  
 **Type:** Missing financial governance
@@ -161,9 +161,9 @@ Add an approved allocation and accounting rule, including annual true-up and the
 
 **Required BRD change**
 
-Add the full funding-source matrix, accounting treatment, approval authority, loan policy, allocation mechanism, target reserve level and adequacy review. Keep the penalty source conditional on the decision in finding 8.
+Add the full funding-source matrix, accounting treatment, approval authority, loan policy, allocation mechanism, target reserve level and adequacy review. Keep the penalty source conditional on the decision in finding 6.
 
-### 10. Member-facing account indicators are only partly covered
+### 8. Member-facing account indicators are only partly covered
 
 **Priority:** Medium–High  
 **Type:** Missing portal/app requirements
@@ -181,9 +181,9 @@ Add the full funding-source matrix, accounting treatment, approval authority, lo
 
 **Required BRD change**
 
-Add a dedicated member-dashboard functional-requirements group and data dictionary. At minimum include the geometric average, due/paid/outstanding employer contributions, announced versus provisional returns, actual versus projected values, and the 180-month progress indicator after finding 3 is decided.
+Add a dedicated member-dashboard functional-requirements group and data dictionary. At minimum include the geometric average, due/paid/outstanding employer contributions, announced versus provisional returns, actual versus projected values, and the 180-month progress indicator after finding 1 is decided.
 
-### 11. Financial planning tools are absent
+### 9. Financial planning tools are absent
 
 **Priority:** Medium–High  
 **Type:** Major missing scope
@@ -201,9 +201,9 @@ Add a dedicated member-dashboard functional-requirements group and data dictiona
 
 Make an explicit scope decision: current release, later phase, or exclusion. If included now, add an epic with calculation requirements, data, APIs, user stories, non-functional requirements and acceptance tests. Obtain the supporting document named by the actuarial file—`SPF Provident Scheme – Financial Planning Calculators and Technical Specifications`—because the final actuarial document does not provide the required formulas.
 
-## C. Conditional differences—do not adopt without approval
+## C. Pending management decisions
 
-### 12. Voluntary registration from birth versus age 15
+### 10. Voluntary registration from birth versus age 15
 
 **Priority:** Governance decision  
 **Type:** Intentional current variance
@@ -222,7 +222,7 @@ Make an explicit scope decision: current release, later phase, or exclusion. If 
 
 The BRD should retain age 15 until a Board decision changes it. Add the decision dependency and, if approval is expected, prepare minor-account registration, guardian authority, deposit, withdrawal and handover-at-majority requirements rather than changing only the numeric setting.
 
-### 13. Voluntary participation by non-Omanis outside mandatory coverage
+### 11. Voluntary participation by non-Omanis outside mandatory coverage
 
 **Priority:** Governance decision  
 **Type:** Conditional missing population and workflow
@@ -239,24 +239,6 @@ The BRD should retain age 15 until a Board decision changes it. Add the decision
 **Required BRD treatment**
 
 Do not treat this population as approved scope yet. Record it as a Board-dependent change request. If approved, add explicit eligibility evidence, residency/employment status, Account 1-only lifecycle, contribution/deposit limits, exit rules and servicing requirements.
-
-### 14. Multiple-employer treatment
-
-**Priority:** Legal/business confirmation  
-**Type:** Population and approval conflict
-
-**Actuarial document**
-
-- Section 2.3 requires separate contribution/deposit records for each employer where a member has more than one employer.
-- Section 2.4 comments that approval would be required from all employers in a multiple-employer case.
-
-**Current BRD**
-
-- BR-DEP-12 at line 2440 states that multiple employers do not arise for the non-Omani mandatory path and limits multiple-employer treatment to Omani voluntary deposits and surplus contributions.
-
-**Required BRD treatment**
-
-Confirm the legal employment model and intended population. If mandatory non-Omani multi-employment is possible, add employer-specific liabilities, unpaid contributions, claims and approval logic. If it is not possible, narrow the actuarial wording so it does not imply this scenario.
 
 ## D. Items verified as already aligned in the current BRD
 
@@ -278,19 +260,4 @@ The following actuarial points were checked and should **not** be reported as cu
 14. Notifications, channels and delivery tracking are extensively covered in the BRD; the actuarial notification section does not create a major unresolved gap.
 15. The Article 144 late-notification return restriction is covered by BR-PEN-04.
 16. The start date for mandatory participation, 9% employer contribution, voluntary deposit minimum and annual limits, retrospective registration, investment-return announcement timing and three-decimal truncation are covered.
-
-## E. Recommended decision order
-
-1. **Obtain legal/Board confirmation on eligibility and employer control**: findings 3, 4, 12, 13 and 14.
-2. **Resolve financial ownership**: findings 5, 8 and 9.
-3. **Decide the payment product**: finding 6 and its required calculation specification.
-4. **Decide product scope**: findings 10 and 11.
-5. Update the BRD, actuarial document and detailed specifications together, then run end-to-end regression scenarios for balance, return, guarantee, entitlement, re-employment, late payment and periodic payment.
-
-## F. Important source-quality cautions
-
-- The actuarial document contains requirements, working comments and approval notes in the same file. A statement in the document is not always an approved business rule.
-- The 180-month treatment is internally inconsistent across the actuarial main text, Action Points and Appendix A. It requires a formal decision record.
-- The programmed-withdrawal section lacks approved formulas and refers to generating them using an AI engine. This is not sufficient as an implementation specification.
-- Employer approval rules are incomplete and contain unresolved comments. They need a formal workflow decision before being converted into requirements.
-- Reserve funding, minimum/target savings limits, registration from birth and voluntary non-Omani participation are explicitly approval-dependent.
+17. Multiple-employer treatment is aligned: non-Omani mandatory multi-employment is not permitted, while the BRD maintains separate employer and employment-period records for Omani voluntary deposits and surplus contributions (BR-DEP-12). The actuarial document should only be clarified so its multiple-employer wording expressly applies to Omanis and does not imply a non-Omani mandatory multi-employment scenario.
