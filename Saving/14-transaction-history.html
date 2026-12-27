@@ -63,15 +63,26 @@
             </div>
         </div>
 
+        <div class="d-flex flex-wrap gap-2 mb-3" role="tablist" aria-label="نوع السجل">
+            <button class="btn btn-sm btn-spf history-tab" data-view="transactionsView">سجل المعاملات</button>
+            <button class="btn btn-sm btn-spf-outline history-tab" data-view="monthlyView">الكشف الشهري</button>
+            <button class="btn btn-sm btn-spf-outline history-tab" data-view="annualView">الكشف السنوي</button>
+        </div>
+
+        <div id="transactionsView" class="history-view">
         <div class="filter-panel mb-4">
             <div class="row g-3 align-items-end">
-                <div class="col-md-3">
+                <div class="col-md-2">
                     <label class="form-label">الفترة من</label>
                     <input type="date" class="form-control">
                 </div>
-                <div class="col-md-3">
+                <div class="col-md-2">
                     <label class="form-label">الفترة إلى</label>
                     <input type="date" class="form-control">
+                </div>
+                <div class="col-md-2">
+                    <label class="form-label">الحساب</label>
+                    <select class="form-select"><option>الكل</option><option>الحساب الأول</option><option>الحساب الثاني</option></select>
                 </div>
                 <div class="col-md-2">
                     <label class="form-label">نوع العملية</label>
@@ -85,8 +96,9 @@
                 <div class="col-md-2">
                     <button class="btn btn-spf w-100">تصفية</button>
                 </div>
-                <div class="col-md-2">
-                    <button class="btn btn-spf-outline w-100"><i class="fas fa-file-export me-1"></i> تصدير (Excel)</button>
+                <div class="col-md-2 d-flex gap-1">
+                    <button class="btn btn-spf-outline flex-fill" aria-label="تصدير Excel">Excel</button>
+                    <button class="btn btn-spf-outline flex-fill" aria-label="تصدير PDF">PDF</button>
                 </div>
             </div>
         </div>
@@ -100,6 +112,7 @@
                             <tr>
                                 <th>التاريخ</th>
                                 <th>نوع العملية</th>
+                                <th>الحساب</th>
                                 <th>المبلغ</th>
                                 <th>المصدر / الوجهة</th>
                                 <th>رقم المرجع</th>
@@ -115,6 +128,7 @@
                                     <i class="fas fa-arrow-down text-danger me-2"></i> خصم التزام
                                     <div class="small text-muted">بطلب نظام تحصيل الالتزامات</div>
                                 </td>
+                                <td><span class="badge-status success">الأول</span></td>
                                 <td class="fw-700 text-danger">- 45.500 <img src="omr_icon.svg" class="currency-icon" alt="ر.ع"></td>
                                 <td>
                                     قسط متأخر - نظام الأمان الوظيفي
@@ -130,6 +144,7 @@
                                     <i class="fas fa-arrow-down text-danger me-2"></i> خصم التزام
                                     <div class="small text-muted">بطلب نظام تحصيل الالتزامات — خُصم ما توفر</div>
                                 </td>
+                                <td><span class="badge-status success">الأول</span></td>
                                 <td class="fw-700 text-danger">- 120.000 <img src="omr_icon.svg" class="currency-icon" alt="ر.ع"></td>
                                 <td>
                                     اشتراكات فرع كبار السن والعجز والوفاة
@@ -142,7 +157,8 @@
                             <tr class="tx-saver tx-row">
                                 <td>22/02/2026</td>
                                 <td><i class="fas fa-arrow-up text-success me-2"></i> إيداع نقدي (ذاتي)</td>
-                                <td class="fw-700">100.000 <img src="omr_icon.svg" class="currency-icon" alt="ر.ع">
+                                <td><span class="badge-status success">الأول</span></td>
+                                <td class="fw-700">100.000 <img src="omr_icon.svg" class="currency-icon" alt="ر.ع"></td>
                                 <td>عبر البوابة (البطاقة البنكية)</td>
                                 <td>#99812</td>
                                 <td><span class="badge-status success">مكتمل</span></td>
@@ -151,7 +167,8 @@
                             <tr class="tx-saver tx-row">
                                 <td>20/02/2026</td>
                                 <td><i class="fas fa-arrow-down text-danger me-2"></i> سداد التزامات</td>
-                                <td class="fw-700 text-danger">- 45.500 <img src="omr_icon.svg" class="currency-icon" alt="ر.ع">
+                                <td><span class="badge-status success">الأول</span></td>
+                                <td class="fw-700 text-danger">- 45.500 <img src="omr_icon.svg" class="currency-icon" alt="ر.ع"></td>
                                 <td>صندوق الحماية الاجتماعية</td>
                                 <td>#88120</td>
                                 <td><span class="badge-status success">مكتمل</span></td>
@@ -160,7 +177,8 @@
                             <tr class="tx-saver tx-row">
                                 <td>15/02/2026</td>
                                 <td><i class="fas fa-arrow-up text-success me-2"></i> إيداع صاحب عمل</td>
-                                <td class="fw-700">150.000 <img src="omr_icon.svg" class="currency-icon" alt="ر.ع">
+                                <td><span class="badge-status warning">الثاني</span></td>
+                                <td class="fw-700">150.000 <img src="omr_icon.svg" class="currency-icon" alt="ر.ع"></td>
                                 <td>شركة تنمية نفط عمان</td>
                                 <td>#77100</td>
                                 <td><span class="badge-status success">مكتمل</span></td>
@@ -170,7 +188,8 @@
                             <tr class="tx-employer tx-row d-none">
                                 <td>21/02/2026</td>
                                 <td><i class="fas fa-money-check-alt text-primary me-2"></i> دفعة جماعية لعدد 15 عامل</td>
-                                <td class="fw-700">1,500.000 <img src="omr_icon.svg" class="currency-icon" alt="ر.ع">
+                                <td><span class="badge-status warning">الثاني</span></td>
+                                <td class="fw-700">1,500.000 <img src="omr_icon.svg" class="currency-icon" alt="ر.ع"></td>
                                 <td>بنك مسقط - حساب الشركة</td>
                                 <td>#EMP-3321</td>
                                 <td><span class="badge-status success">مكتمل</span></td>
@@ -179,7 +198,8 @@
                             <tr class="tx-employer tx-row d-none">
                                 <td>01/02/2026</td>
                                 <td><i class="fas fa-money-check-alt text-primary me-2"></i> دفعة اشتراك شهر يناير</td>
-                                <td class="fw-700">1,200.000 <img src="omr_icon.svg" class="currency-icon" alt="ر.ع">
+                                <td><span class="badge-status warning">الثاني</span></td>
+                                <td class="fw-700">1,200.000 <img src="omr_icon.svg" class="currency-icon" alt="ر.ع"></td>
                                 <td>البنك الوطني - حساب الشركة</td>
                                 <td>#EMP-3200</td>
                                 <td><span class="badge-status success">مكتمل</span></td>
@@ -190,10 +210,45 @@
                 </div>
             </div>
         </div>
+        </div>
+
+        <div id="monthlyView" class="history-view d-none">
+            <div class="filter-panel mb-3">
+                <div class="row g-2 align-items-end">
+                    <div class="col-md-3"><label class="form-label">الحساب</label><select class="form-select"><option>الحساب الأول</option><option>الحساب الثاني</option></select></div>
+                    <div class="col-md-3"><label class="form-label">الشهر</label><input type="month" class="form-control" value="2026-10"></div>
+                    <div class="col-md-3"><label class="form-label">جهة العمل / فترة العمل</label><select class="form-select"><option>جميع الفترات</option><option>جهة العمل الحالية · 2025–الآن</option></select></div>
+                    <div class="col-md-3 d-flex gap-2"><button class="btn btn-spf flex-fill">عرض</button><button class="btn btn-spf-outline">PDF</button><button class="btn btn-spf-outline">Excel</button></div>
+                </div>
+            </div>
+            <div class="alert-spf alert-info py-2 mb-3"><i class="fas fa-circle-info"></i><div>النسخة الحالية رقم 2، أُعيد إصدارها في 05/11/2026 بعد اعتماد العائد النهائي. <a href="#">عرض النسخة السابقة</a></div></div>
+            <div class="spf-card"><div class="card-header-custom">كشف أكتوبر 2026 · الحساب الأول</div><div class="card-body"><div class="table-responsive"><table class="spf-table"><thead><tr><th>الرصيد الافتتاحي</th><th>المسحوبات</th><th>العائد</th><th>الإيداعات / التحويلات</th><th>الرصيد الختامي</th></tr></thead><tbody><tr><td>530.000 ر.ع</td><td class="text-danger">45.500 ر.ع</td><td>12.500 ر.ع <span class="badge-status success">نهائي</span></td><td>115.000 ر.ع</td><td class="fw-700">612.000 ر.ع</td></tr></tbody></table></div></div></div>
+        </div>
+
+        <div id="annualView" class="history-view d-none">
+            <div class="filter-panel mb-3"><div class="row g-2 align-items-end"><div class="col-md-4"><label class="form-label">الحساب</label><select class="form-select"><option>الحساب الأول</option><option>الحساب الثاني</option></select></div><div class="col-md-3"><label class="form-label">السنة</label><select class="form-select"><option>2026</option><option>2025</option></select></div><div class="col-md-5 d-flex gap-2"><button class="btn btn-spf flex-fill">عرض</button><button class="btn btn-spf-outline">PDF</button><button class="btn btn-spf-outline">Excel</button></div></div></div>
+            <div class="spf-card"><div class="card-header-custom">الكشف السنوي 2026 · الحساب الأول</div><div class="card-body"><div class="table-responsive"><table class="spf-table"><thead><tr><th>الرصيد الافتتاحي</th><th>الاشتراكات</th><th>الإيداعات</th><th>التحويلات</th><th>العوائد</th><th>المسحوبات</th><th>الرصيد الختامي</th></tr></thead><tbody><tr><td>310.000</td><td>—</td><td>320.000</td><td>80.000</td><td>32.000 <span class="badge-status success">نهائي</span></td><td>130.000</td><td class="fw-700">612.000 ر.ع</td></tr></tbody></table></div></div></div>
+        </div>
     </main>
 
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
     <script src="common.js"></script>
     <script src="translate.js"></script>
+    <script>
+        function showHistoryView(viewId) {
+            document.querySelectorAll('.history-view').forEach(view => view.classList.toggle('d-none', view.id !== viewId));
+            document.querySelectorAll('.history-tab').forEach(tab => {
+                const active = tab.dataset.view === viewId;
+                tab.classList.toggle('btn-spf', active);
+                tab.classList.toggle('btn-spf-outline', !active);
+            });
+        }
+        document.querySelectorAll('.history-tab').forEach(tab => tab.addEventListener('click', () => showHistoryView(tab.dataset.view)));
+        function showHashView() {
+            showHistoryView(location.hash === '#monthly' ? 'monthlyView' : location.hash === '#annual' ? 'annualView' : 'transactionsView');
+        }
+        window.addEventListener('hashchange', showHashView);
+        showHashView();
+    </script>
 </body>
 </html>

@@ -100,21 +100,21 @@
                     <div class="insight-card">
                         <div class="insight-icon green"><i class="fas fa-wallet"></i></div>
                         <div class="insight-value">1,450.000 <img src="omr_icon.svg" class="currency-icon" alt="ر.ع"></div>
-                        <div class="insight-label">إجمالي رصيد الادخار</div>
+                        <div class="insight-label">إجمالي الرصيد — الحسابان</div>
                     </div>
                 </div>
                 <div class="col-md-4">
                     <div class="insight-card">
                         <div class="insight-icon gold"><i class="fas fa-chart-line"></i></div>
                         <div class="insight-value">70.000 <img src="omr_icon.svg" class="currency-icon" alt="ر.ع"></div>
-                        <div class="insight-label">عوائد الاستثمار الموزعة</div>
+                        <div class="insight-label">العائد منذ الانضمام</div>
                     </div>
                 </div>
                 <div class="col-md-4">
                     <div class="insight-card">
                         <div class="insight-icon blue"><i class="fas fa-cloud-upload-alt"></i></div>
-                        <div class="insight-value">12</div>
-                        <div class="insight-label">إجمالي عدد الإيداعات</div>
+                        <div class="insight-value">1,380.000 <img src="omr_icon.svg" class="currency-icon" alt="ر.ع"></div>
+                        <div class="insight-label">إجمالي الإيداعات</div>
                     </div>
                 </div>
                 <div class="col-md-4">
@@ -127,15 +127,15 @@
                 <div class="col-md-4">
                     <div class="insight-card">
                         <div class="insight-icon purple"><i class="fas fa-calendar-check"></i></div>
-                        <div class="insight-value">20/02/2026</div>
-                        <div class="insight-label">تاريخ آخر إيداع</div>
+                        <div class="insight-value text-spf">متاح</div>
+                        <div class="insight-label">حالة الصرف · 01/11/2026</div>
                     </div>
                 </div>
                 <div class="col-md-4">
                     <div class="insight-card">
                         <div class="insight-icon green"><i class="fas fa-percentage"></i></div>
-                        <div class="insight-value">3.5%</div>
-                        <div class="insight-label">نسبة العائد السنوي الأخير</div>
+                        <div class="insight-value">3.5% <span class="badge bg-success fs-6">نهائي</span></div>
+                        <div class="insight-label">آخر عائد سنوي معتمد</div>
                     </div>
                 </div>
             </div>
@@ -540,20 +540,13 @@
             { name: 'إيداع جهة العمل عنك',   used: 1080.000 }
         ];
 
-        /* ضمان التراكم — حساب الاشتراكات الإلزامية للعامل غير العماني */
-        var ACC_GUARANTEE = {
-            actual: 630.000,          /* الرصيد المتراكم الفعلي */
-            guarantee: 642.480,       /* قيمة الضمان المحتسبة بـ2٪ على الاشتراكات المستحقة */
-            asOf: '31 ديسمبر 2028'    /* تاريخ تثبيت القيمة الختامية السنوية */
-        };
-
         /* رصيد المدخر مفصّلًا بمصدره */
         var SAVER_TRACKS = [
-            { name: 'الاشتراكات الإلزامية',       bal: 630.000, gain: 30.000, src: 'اشتراكات شهرية' },
-            { name: 'الرصيد الافتتاحي',            bal: 208.000, gain:  8.000, src: 'تسوية مكافأة نهاية الخدمة السابقة' },
-            { name: 'الادخار الاختياري — ذاتي',    bal: 315.000, gain: 15.000, src: 'إيداعات المدخر' },
-            { name: 'الادخار الاختياري — جهة العمل', bal: 189.000, gain:  9.000, src: 'إيداعات جهة العمل' },
-            { name: 'فائض الاشتراكات',             bal: 108.000, gain:  8.000, src: 'تحويل شهري من نظام الاشتراكات' }
+            { account: 'الحساب الثاني', name: 'الاشتراكات الإلزامية',       bal: 630.000, gain: 30.000, src: 'اشتراكات شهرية' },
+            { account: 'الحساب الثاني', name: 'الرصيد الافتتاحي',            bal: 208.000, gain:  8.000, src: 'تسوية مكافأة نهاية الخدمة السابقة' },
+            { account: 'الحساب الأول', name: 'الادخار الاختياري — ذاتي',    bal: 315.000, gain: 15.000, src: 'إيداعات المدخر' },
+            { account: 'الحساب الأول', name: 'الادخار الاختياري — جهة العمل', bal: 189.000, gain:  9.000, src: 'إيداعات جهة العمل' },
+            { account: 'الحساب الأول', name: 'فائض الاشتراكات',             bal: 108.000, gain:  8.000, src: 'تحويل شهري من نظام الاشتراكات' }
         ];
 
         /* بيانات جهة العمل */
@@ -706,6 +699,7 @@
             SAVER_TRACKS.forEach(function (t) { bSum += t.bal; gSum += t.gain; });
             var rows = SAVER_TRACKS.map(function (t) {
                 return '<tr>'
+                    + '<td><span class="st-pill ' + (t.account === 'الحساب الأول' ? 'ok' : 'warn') + '">' + t.account + '</span></td>'
                     + '<td class="fw-700">' + t.name + '</td>'
                     + '<td class="dim">' + t.src + '</td>'
                     + '<td>' + omr(t.bal) + '</td>'
@@ -713,18 +707,9 @@
                     + '<td>' + omr(t.gain) + '</td>'
                 + '</tr>';
             }).join('');
-            var foot = '<tr class="sum-row"><td class="fw-800">المجموع</td><td></td>'
+            var foot = '<tr class="sum-row"><td></td><td class="fw-800">المجموع</td><td></td>'
                 + '<td class="fw-800">' + omr(bSum) + '</td><td>100٪</td>'
                 + '<td class="fw-800">' + omr(gSum) + '</td></tr>';
-
-            var g = ACC_GUARANTEE, topUp = Math.max(0, g.guarantee - g.actual);
-            var guarNote = '<div class="cap-wrap">'
-                + '<div class="cap-title">ضمان التراكم — حساب الاشتراكات الإلزامية</div>'
-                + '<div class="cap-line"><div class="cap-head"><span>الرصيد المتراكم الفعلي</span><b>' + omr(g.actual) + ' ر.ع</b></div></div>'
-                + '<div class="cap-line"><div class="cap-head"><span>قيمة الضمان المحتسبة</span><b>' + omr(g.guarantee) + ' ر.ع</b></div></div>'
-                + '<div class="cap-line"><div class="cap-head"><span>التكملة من الاحتياطي <span class="badge bg-warning text-dark">تقديرية</span></span><b>' + omr(topUp) + ' ر.ع</b></div></div>'
-                + '<div class="cap-line"><div class="cap-head"><span>تاريخ احتساب القيمة</span><b>' + g.asOf + '</b></div></div>'
-              + '</div>';
 
             var capNote = '<div class="cap-wrap">'
                 + '<div class="cap-title">السقف السنوي — لكل مصدر إيداع على حدة</div>'
@@ -742,8 +727,26 @@
                 + 'وسقف جهة العمل يخصّك وحدك ولا يتأثر بما تودعه لغيرك من العمال. '
                 + 'والحد الأدنى للإيداع الواحد مئة ريال.</p></div>';
 
-            host.innerHTML = card('رصيدك مفصّلًا بمصدره',
-                tbl(['المسار', 'مصدر الإيداع', 'الرصيد', 'الحصة', 'العائد'], rows, foot) + guarNote + capNote);
+            var accountRows = '<tr><td class="fw-700">الحساب الأول</td><td>612.000</td><td>32.000</td><td><span class="st-pill ok">متاح للصرف</span></td></tr>'
+                + '<tr><td class="fw-700">الحساب الثاني</td><td>838.000</td><td>38.000</td><td><span class="st-pill warn">فترة تراكم نشطة</span></td></tr>';
+            var contributionBox = '<div class="basis-box mt-0">'
+                + '<div class="bb-row"><span>الاشتراكات المستحقة</span><b>720.000 ر.ع</b></div>'
+                + '<div class="bb-row"><span>المسددة</span><b>630.000 ر.ع</b></div>'
+                + '<div class="bb-row gap"><span>المتأخرة</span><b>90.000 ر.ع · شهر جزئي واحد</b></div>'
+                + '<div class="bb-row"><span>نسبة السداد</span><b>87.5٪</b></div></div>';
+            var returnRows = '<tr><td>الحساب الأول</td><td>8.000</td><td>32.000</td><td>3.5٪ <span class="st-pill ok">نهائي</span></td></tr>'
+                + '<tr><td>الحساب الثاني</td><td>10.500</td><td>38.000</td><td>2.0٪ <span class="st-pill warn">مؤقت</span></td></tr>';
+            var statementLinks = '<div class="d-flex flex-wrap gap-2 mt-3">'
+                + '<a class="btn btn-sm btn-spf" href="14-transaction-history.html#monthly">كشف شهري</a>'
+                + '<a class="btn btn-sm btn-spf-outline" href="14-transaction-history.html#annual">كشف سنوي</a>'
+                + '<a class="btn btn-sm btn-light border" href="14-transaction-history.html">سجل المعاملات</a></div>';
+
+            host.innerHTML = '<div class="row g-3 mb-3"><div class="col-lg-7">'
+                + card('ملخص الحسابين', tbl(['الحساب', 'الرصيد', 'العائد منذ الانضمام', 'الحالة'], accountRows) + statementLinks)
+                + '</div><div class="col-lg-5">' + card('الاشتراكات الإلزامية', contributionBox) + '</div></div>'
+                + '<div class="row g-3"><div class="col-lg-8">'
+                + card('رصيدك مفصّلًا بمصدره', tbl(['الحساب', 'المسار', 'مصدر الإيداع', 'الرصيد', 'الحصة', 'العائد'], rows, foot))
+                + '</div><div class="col-lg-4">' + card('العوائد حسب الحساب', tbl(['الحساب', 'السنة الحالية', 'منذ الانضمام', 'النسبة'], returnRows) + capNote) + '</div></div>';
         }
 
         /* ================= لوحة صاحب العمل ================= */
