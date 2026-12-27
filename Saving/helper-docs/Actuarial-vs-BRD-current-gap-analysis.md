@@ -1,4 +1,4 @@
-# Current gap analysis: `Actuarial Doc final.docx` vs `Saving-Full-BRD.html`
+# Current gap analysis between Actuarial document and the BRD
 
 **Review date:** 27 December 2026  
 **Actuarial source reviewed:** `Saving/helper-docs/Actuarial Doc final.docx` (last modified 23 December 2026)  
@@ -10,62 +10,11 @@ The current BRD already incorporates many actuarial rules that were missing from
 
 The review identified:
 
-- **6 high-impact direct conflicts** that can change eligibility, account balances, investment returns, or payment processing.
+- **4 high-impact direct conflicts** that can change eligibility, account balances, investment returns, or payment processing.
 - **5 material scope gaps** where the actuarial document requires functionality or business rules that the BRD does not currently contain.
 - **3 conditional differences** that require Board, legal, financial, or accounting approval before the BRD should adopt them.
 
-The most important unresolved issue is the actuarial document's two-account model. It requires Account 2 to be transferred to Account 1 before payment, while the BRD treats the two accounts mainly as financial pools under one personal account and pays the entitlement without the required inter-account transfer. Several other differences depend on this decision.
-
 ## A. Direct conflicts requiring a decision and BRD update
-
-### 1. Account 2 must be transferred to Account 1 before payment
-
-**Priority:** Critical  
-**Type:** Architecture, accounting, investment return and payment conflict
-
-**Actuarial document**
-
-- Sections 3.3, 5.5, 6.4 and 6.5 require the amount at entitlement from Account 2, including any accumulation-guarantee top-up, to be transferred to Account 1.
-- Account 2 becomes zero after the transfer.
-- Every payment to a member must be made from Account 1; direct withdrawal from Account 2 is prohibited.
-- The transferred amount earns Account 2 return in the transfer month and Account 1 return from the following month.
-- The transfer is excluded from the annual voluntary-deposit limit and retains its original source and history.
-- A withdrawal of the transferred amount in the same month must not reduce the original Account 1 opening balance used for that month's return.
-
-**Current BRD**
-
-- BR-INV-05 and the account structure at HTML lines 2261 and 2452 keep one personal account and describe Account 1 and Account 2 mainly as financial pools at Fund level.
-- There is no general entitlement transfer from Account 2 to Account 1.
-- BR-INV-07 at line 2455 deducts every withdrawal from the opening-balance return base, without the actuarial same-month transfer exception.
-
-**Required BRD change**
-
-Add a complete inter-account transfer process covering the transfer trigger, employer condition, guarantee top-up, transfer-month return, zeroing Account 2, source/history retention, deposit-limit exclusion, journal entries, reconciliation and same-month withdrawal exception. Update BR-INV-05, BR-INV-07, payment functional requirements, data requirements, Oracle mappings, transaction history, reports and acceptance criteria together.
-
-This should be treated as one architectural decision; implementing only part of it will create balance and return inconsistencies.
-
-### 2. Account availability, continuity, reactivation and accumulation periods
-
-**Priority:** Critical  
-**Type:** Account lifecycle and duplicate-guarantee risk
-
-**Actuarial document**
-
-- Section 3.4 stores an account-level status: **available for withdrawal** or **not available for withdrawal**.
-- Account 1 remains open even when its balance reaches zero unless a specific closure rule applies.
-- If a non-Omani member returns to covered employment, Account 1 becomes unavailable and periodic payments are suspended unless another entitlement condition remains satisfied.
-- Account 2 is reactivated for the new employment period.
-- The accumulation guarantee restarts from zero and covers only contributions due in the new accumulation period. Historical periods remain separately traceable.
-
-**Current BRD**
-
-- Eligibility is checked mainly when a request is submitted; no persistent withdrawal-availability state is defined.
-- FR-60 at line 1620 requires confirmation of final account closure and warns of the end of future returns, which directly conflicts with keeping Account 1 open at zero.
-- The BRD has no complete reactivation rule and no concept of separate accumulation periods for restarting the guarantee.
-
-**Required BRD change**
-
-Add account lifecycle states and event rules for entitlement, return to employment, suspension/resumption of payments and reactivation. Replace the general Account 1 closure requirement with the actuarial continuity rule. Introduce an `accumulation period` entity or equivalent data structure so previously settled contributions and guarantee top-ups cannot be counted a second time.
 
 ### 3. The 180-month entitlement test is defined differently
 
@@ -313,29 +262,30 @@ Confirm the legal employment model and intended population. If mandatory non-Oma
 
 The following actuarial points were checked and should **not** be reported as current gaps:
 
-1. The monthly balance and return formula, including deduction of ordinary withdrawals from the return base.
-2. Provisional 2% return before announcement and recalculation after the annual rate is announced.
-3. Retrospective treatment of late and partially paid employer contributions before entitlement.
-4. Annual accumulation-guarantee calculation, recalculation at entitlement and month-by-month three-decimal treatment (BR-DIS-12/13 and FR-195).
-5. Reduction of the accumulation guarantee for debt deductions from Account 2, preventing restoration of deducted debt through the guarantee.
-6. The higher-of actual Account 2 balance and accumulation guarantee, funded by Reserve 2 where required.
-7. Acquisition of Omani nationality: stop mandatory contributions, transfer Account 2 to the voluntary/transfer account, apply transfer-month return, retain records and continue collecting outstanding contributions (FR-193 and BR-REG-14).
-8. Separate treatment of surplus contributions and transfer of forfeited surplus returns to Reserve 1, subject to confirmation.
-9. Priority for settling SPF debt from the voluntary balance, then the mandatory balance (BR-OBL-02).
-10. Death during periodic payments: stop payments and route the remaining balance to the heirs, or to the savings system if there are no beneficiaries (BR-DTH-14).
-11. Quarterly payment frequency is present in both documents, although its legal basis should remain documented as a business interpretation because Article 142 expressly mentions monthly and annual instalments.
-12. Notifications, channels and delivery tracking are extensively covered in the BRD; the actuarial notification section does not create a major unresolved gap.
-13. The Article 144 late-notification return restriction is covered by BR-PEN-04.
-14. The start date for mandatory participation, 9% employer contribution, voluntary deposit minimum and annual limits, retrospective registration, investment-return announcement timing and three-decimal truncation are covered.
+1. Account 2 is transferred in full to Account 1 before payment, including any accumulation-guarantee top-up; Account 2 becomes zero, payment is made only from Account 1, transfer-month return and the same-month withdrawal exception are applied, and source/history and reconciliation data are retained (FR-188 and FR-196–201; BR-TRF-01–07).
+2. Account withdrawal availability, Account 1 continuity at zero balance, Account 2 reactivation on return to covered employment, separate accumulation periods, and restarting the accumulation guarantee from zero are covered, with prior periods retained and protected against duplicate guarantee calculation (FR-27, FR-60 and FR-202–211; BR-ACC-01–11).
+3. The monthly balance and return formula, including deduction of ordinary withdrawals from the return base.
+4. Provisional 2% return before announcement and recalculation after the annual rate is announced.
+5. Retrospective treatment of late and partially paid employer contributions before entitlement.
+6. Annual accumulation-guarantee calculation, recalculation at entitlement and month-by-month three-decimal treatment (BR-DIS-12/13 and FR-195).
+7. Reduction of the accumulation guarantee for debt deductions from Account 2, preventing restoration of deducted debt through the guarantee.
+8. The higher-of actual Account 2 balance and accumulation guarantee, funded by Reserve 2 where required.
+9. Acquisition of Omani nationality: stop mandatory contributions, transfer Account 2 to the voluntary/transfer account, apply transfer-month return, retain records and continue collecting outstanding contributions (FR-193 and BR-REG-14).
+10. Separate treatment of surplus contributions and transfer of forfeited surplus returns to Reserve 1, subject to confirmation.
+11. Priority for settling SPF debt from the voluntary balance, then the mandatory balance (BR-OBL-02).
+12. Death during periodic payments: stop payments and route the remaining balance to the heirs, or to the savings system if there are no beneficiaries (BR-DTH-14).
+13. Quarterly payment frequency is present in both documents, although its legal basis should remain documented as a business interpretation because Article 142 expressly mentions monthly and annual instalments.
+14. Notifications, channels and delivery tracking are extensively covered in the BRD; the actuarial notification section does not create a major unresolved gap.
+15. The Article 144 late-notification return restriction is covered by BR-PEN-04.
+16. The start date for mandatory participation, 9% employer contribution, voluntary deposit minimum and annual limits, retrospective registration, investment-return announcement timing and three-decimal truncation are covered.
 
 ## E. Recommended decision order
 
-1. **Decide the account architecture**: findings 1 and 2.
-2. **Obtain legal/Board confirmation on eligibility and employer control**: findings 3, 4, 12, 13 and 14.
-3. **Resolve financial ownership**: findings 5, 8 and 9.
-4. **Decide the payment product**: finding 6 and its required calculation specification.
-5. **Decide product scope**: findings 10 and 11.
-6. Update the BRD, actuarial document and detailed specifications together, then run end-to-end regression scenarios for balance, return, guarantee, entitlement, re-employment, late payment and periodic payment.
+1. **Obtain legal/Board confirmation on eligibility and employer control**: findings 3, 4, 12, 13 and 14.
+2. **Resolve financial ownership**: findings 5, 8 and 9.
+3. **Decide the payment product**: finding 6 and its required calculation specification.
+4. **Decide product scope**: findings 10 and 11.
+5. Update the BRD, actuarial document and detailed specifications together, then run end-to-end regression scenarios for balance, return, guarantee, entitlement, re-employment, late payment and periodic payment.
 
 ## F. Important source-quality cautions
 
@@ -344,4 +294,3 @@ The following actuarial points were checked and should **not** be reported as cu
 - The programmed-withdrawal section lacks approved formulas and refers to generating them using an AI engine. This is not sufficient as an implementation specification.
 - Employer approval rules are incomplete and contain unresolved comments. They need a formal workflow decision before being converted into requirements.
 - Reserve funding, minimum/target savings limits, registration from birth and voluntary non-Omani participation are explicitly approval-dependent.
-
