@@ -540,6 +540,13 @@
             { name: 'إيداع جهة العمل عنك',   used: 1080.000 }
         ];
 
+        /* ضمان التراكم — حساب الاشتراكات الإلزامية للعامل غير العماني */
+        var ACC_GUARANTEE = {
+            actual: 630.000,          /* الرصيد المتراكم الفعلي */
+            guarantee: 642.480,       /* قيمة الضمان المحتسبة بـ2٪ على الاشتراكات المستحقة */
+            asOf: '31 ديسمبر 2028'    /* تاريخ تثبيت القيمة الختامية السنوية */
+        };
+
         /* رصيد المدخر مفصّلًا بمصدره */
         var SAVER_TRACKS = [
             { name: 'الاشتراكات الإلزامية',       bal: 630.000, gain: 30.000, src: 'اشتراكات شهرية' },
@@ -710,6 +717,15 @@
                 + '<td class="fw-800">' + omr(bSum) + '</td><td>100٪</td>'
                 + '<td class="fw-800">' + omr(gSum) + '</td></tr>';
 
+            var g = ACC_GUARANTEE, topUp = Math.max(0, g.guarantee - g.actual);
+            var guarNote = '<div class="cap-wrap">'
+                + '<div class="cap-title">ضمان التراكم — حساب الاشتراكات الإلزامية</div>'
+                + '<div class="cap-line"><div class="cap-head"><span>الرصيد المتراكم الفعلي</span><b>' + omr(g.actual) + ' ر.ع</b></div></div>'
+                + '<div class="cap-line"><div class="cap-head"><span>قيمة الضمان المحتسبة</span><b>' + omr(g.guarantee) + ' ر.ع</b></div></div>'
+                + '<div class="cap-line"><div class="cap-head"><span>التكملة من الاحتياطي <span class="badge bg-warning text-dark">تقديرية</span></span><b>' + omr(topUp) + ' ر.ع</b></div></div>'
+                + '<div class="cap-line"><div class="cap-head"><span>تاريخ احتساب القيمة</span><b>' + g.asOf + '</b></div></div>'
+              + '</div>';
+
             var capNote = '<div class="cap-wrap">'
                 + '<div class="cap-title">السقف السنوي — لكل مصدر إيداع على حدة</div>'
                 + CAP_SOURCES.map(function (c) {
@@ -727,7 +743,7 @@
                 + 'والحد الأدنى للإيداع الواحد مئة ريال.</p></div>';
 
             host.innerHTML = card('رصيدك مفصّلًا بمصدره',
-                tbl(['المسار', 'مصدر الإيداع', 'الرصيد', 'الحصة', 'العائد'], rows, foot) + capNote);
+                tbl(['المسار', 'مصدر الإيداع', 'الرصيد', 'الحصة', 'العائد'], rows, foot) + guarNote + capNote);
         }
 
         /* ================= لوحة صاحب العمل ================= */
