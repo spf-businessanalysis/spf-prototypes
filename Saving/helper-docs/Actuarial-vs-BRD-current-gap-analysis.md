@@ -1,263 +1,53 @@
 # Current gap analysis between Actuarial document and the BRD
 
-**Review date:** 27 December 2026  
-**Actuarial source reviewed:** `Saving/helper-docs/Actuarial Doc final.docx` (last modified 23 December 2026)  
-**BRD source reviewed:** `Saving/Full-BRD/Saving-Full-BRD.html` (last modified 27 December 2026)
-
-## Executive conclusion
-
-The current BRD already incorporates many actuarial rules that were missing from earlier versions. However, it is **not yet fully aligned** with the final actuarial document.
-
-The review identified:
-
-- **4 high-impact direct conflicts** that can change eligibility, account balances, investment returns, or payment processing.
-- **5 material scope gaps** where the actuarial document requires functionality or business rules that the BRD does not currently contain.
-- **2 conditional differences** that require Board, legal, financial, or accounting approval before the BRD should adopt them.
-
-## A. Direct conflicts requiring a decision and BRD update
-
-### 1. The 180-month entitlement test is defined differently
-
-**Priority:** Critical  
-**Type:** Statutory eligibility conflict
-
-**Actuarial document**
-
-- Section 6.1 and Technical Methodology item 7 measure 180 months from the date of the first contribution or deposit, regardless of whether later contributions or deposits are continuous.
-- The member dashboard is also expected to show elapsed and remaining months on that basis.
-
-**Current BRD**
-
-- The entitlement text at line 600 and BR-DIS-07 at line 2477 require the member to have **paid monthly contributions or deposits for at least 180 months**.
-
-**Effect**
-
-The actuarial rule is elapsed time; the BRD rule is the number of paid months. A person who makes one deposit and then makes no deposit for 15 years could qualify under the actuarial wording but not under the BRD wording.
-
-**Required BRD change**
-
-Do not silently replace BR-DIS-07. Obtain a formal legal/Board decision because the actuarial document itself is internally cautious: Action Point 10.1 recommends formal Board approval, while another note says no action is needed, and Appendix A classifies the matter as `Confirmation required`. After the decision, update the eligibility rule, calculation logic, member indicator, user stories, reports and test scenarios consistently.
-
-### 2. Employer approval versus employer consultation before Account 2 payment
-
-**Priority:** High  
-**Type:** Workflow ownership and payment-control conflict
-
-**Actuarial document**
-
-- Sections 2.4, 3.3 and 6.4 make the last employer's approval a condition for transferring and paying Account 2.
-- The document also mentions approval from all employers in a multiple-employer case and lists special handling for no response, insolvency, disputes, death, disability and a member who has already left Oman.
-
-**Current BRD**
-
-- Lines 661–666, the related functional requirements, and BR-OBL-07A at line 2521 send the request to the employer only to declare and evidence outstanding claims.
-- The SPF employee determines the settlement amount. If the employer does not answer within the configurable 10-working-day period, processing continues using available information.
-- The BRD contains no employer approval as a legal precondition to payment.
-
-**Required BRD change**
-
-Decide whether the employer is an **approver** or only a **claim respondent**. If actuarial approval is adopted, define the response deadline, deemed approval, insolvent/closed employer rule, disputed claim route, death/disability rule, already-departed worker rule and which employer(s) must approve. If the BRD model is retained, the actuarial document should be corrected so it does not state that approval is mandatory.
-
-### 3. Late employer contributions received after final payment have different destinations
-
-**Priority:** High  
-**Type:** Financial entitlement conflict
-
-**Actuarial document**
-
-- Section 5.4, table `Late contributions received after entitlement`, states that after transfer to Account 1 the late contribution and applicable return are reconciled against amounts previously financed by Reserve 2, and **any additional entitlement is credited to Account 1**.
-
-**Current BRD**
-
-- FR-194 at line 1761 and BR-DIS-14 at line 2480 send the entire subsequently collected contribution and its return to Reserve 2 after payment, using two journal entries: the amount previously financed and any excess.
-
-**Required BRD change**
-
-Obtain a financial/legal decision on the excess. If the actuarial rule governs, amend FR-194 and BR-DIS-14 so only the recoverable reserve-financed amount goes to Reserve 2 and any residual entitlement goes to the member's Account 1. If the BRD decision governs, amend the actuarial methodology and its technical table.
-
-### 4. Periodic payment design and mixed lump-sum/periodic payment
-
-**Priority:** High  
-**Type:** Payment product and calculation conflict
-
-**Actuarial document**
-
-- Sections 1 and 6.5 allow a lump sum, regular payments, or a combination of both.
-- The member chooses the commencement month and year.
-- The member can define: payment amount, payment duration, age range, or final payment date.
-- Payments may be level or increase annually by a selected rate.
-- The member may activate automatic withdrawal and later modify, suspend or resume the arrangement.
-- Additional lump-sum withdrawals and voluntary deposits are permitted during the payment period.
-- Projections are recalculated after specified events, but the actual arrangement is not changed without member approval except for agreed annual increases, loss of entitlement or exhaustion of savings.
-- The actuarial document explicitly says programmed withdrawals are not a guaranteed lifetime pension.
-
-**Current BRD**
-
-- Line 621 prohibits choosing part of the balance and leaving the remainder in the account.
-- Lines 1416 and 1420 and BR-DIS-01/01A/01B at lines 2469–2471 require the full approved amount to be divided equally over a fixed number of monthly, quarterly or yearly payments.
-- The first payment is made on approval, rather than on a member-selected commencement date.
-- A final settlement payment distributes the remaining accumulated return.
-- There are no rules for annual increases, modifying/suspending/resuming an arrangement, extra lump-sum withdrawals, deposits during payment, or approval of projection-driven changes.
-
-**Required BRD change**
-
-Choose between the fixed BRD instalment model and the actuarial programmed-withdrawal product. If the actuarial design is adopted, replace BR-DIS-01A/01B and add the four option types, member-selected start date, annual escalation, automatic withdrawal, lifecycle controls, recalculation triggers, approval rules and the non-lifetime-pension disclosure. Do not implement the actuarial design until detailed mathematical and programming specifications are approved; section 6.5 currently says these can be produced by an AI engine and does not contain implementation-grade formulas.
-
-## B. Material business rules or functions missing from the BRD
-
-### 5. Third-party voluntary deposits
-
-**Priority:** High  
-**Type:** Missing source of funds and KYC/control rules
-
-**Actuarial document**
-
-- Sections 2.1, 2.2, 2.3 and 5.2 allow an individual third party to deposit for a member.
-- The deposit is classified as member voluntary deposit, counts against the member's annual limit and retains depositor information.
-
-**Current BRD**
-
-- BR-DEP-02/02B at lines 2420–2422 define only the member and employer as deposit sources, each with a separate limit.
-- There is no third-party deposit process, consent rule, payer identification, AML/KYC control, refund rule or reporting treatment.
-
-**Required BRD change**
-
-Either add third-party deposits with depositor identity, member consent/notification, AML/KYC, payment/refund, annual-limit allocation and reporting rules, or record an explicit approved exclusion and correct the actuarial document. The governing meaning of “other persons” and its deposit-limit treatment should be formally confirmed first.
-
-### 6. Allocation of the 8% late-payment penalty
-
-**Priority:** High  
-**Type:** Missing financial allocation rule
-
-**Actuarial document**
-
-- Section 5.4 allocates the recalculated investment return caused by the late contribution to the member.
-- The remaining penalty goes to Reserve 2: `Reserve 2 = penalty − member share`.
-- If the credited Account 2 return exceeds the penalty rate, Reserve 2 funds the difference.
-- Final annual return announcements may require adjustment of the allocation.
-
-**Current BRD**
-
-- BR-PEN-01 to 01B at lines 2531–2533 define the compound 8% formula and partial-payment treatment but do not define the member/reserve allocation.
-- BR-GL-05 at line 2555 does not identify net penalties as a Reserve 2 funding source.
-
-**Required BRD change**
-
-Add an approved allocation and accounting rule, including annual true-up and the case where the member's recalculated return exceeds the penalty. This requires a Board/financial decision because directing the penalty to Reserve 2 may rely on the Board's power to approve additional reserve sources.
-
-### 7. Complete funding sources for Reserve 1 and Reserve 2
-
-**Priority:** Medium–High  
-**Type:** Missing financial governance
-
-**Actuarial document**
-
-- Section 4.2 lists allocation from the respective account's investment return, reserve investment return, gifts/donations and loans from other insurance branches for both reserves.
-- It additionally lists net late-payment penalties and recovery of guarantee-financed amounts for Reserve 2.
-
-**Current BRD**
-
-- BR-GL-05 describes Reserve 2 obligations and the recovery source but not the complete sources for either reserve.
-
-**Required BRD change**
-
-Add the full funding-source matrix, accounting treatment, approval authority, loan policy, allocation mechanism, target reserve level and adequacy review. Keep the penalty source conditional on the decision in finding 6.
-
-### 8. Member-facing account indicators are only partly covered
-
-**Priority:** Medium–High  
-**Type:** Missing portal/app requirements
-
-**Actuarial document**
-
-- Section 7 defines approximately 20 member indicators and downloadable views.
-- Material items not fully specified in the BRD include: geometric average annual return; monthly and annual statements separately by account; contribution due/paid/outstanding by employer and employment period; elapsed/remaining period toward 180 months; available versus unavailable savings; account-transfer information; current periodic-payment arrangement and projections; and clear separation of actual, provisional, estimated and projected values.
-
-**Current BRD**
-
-- It contains extensive staff dashboards, reports, transaction history and statements.
-- FR-195 now covers the accumulation-guarantee amount, calculation date and estimated top-up.
-- It does not specify the full actuarial member dashboard, and no geometric-average return requirement was found.
-
-**Required BRD change**
-
-Add a dedicated member-dashboard functional-requirements group and data dictionary. At minimum include the geometric average, due/paid/outstanding employer contributions, announced versus provisional returns, actual versus projected values, and the 180-month progress indicator after finding 1 is decided.
-
-### 9. Financial planning tools are absent
-
-**Priority:** Medium–High  
-**Type:** Major missing scope
-
-**Actuarial document**
-
-- Section 8 requires Simple and Advanced Financial Planning Tools.
-- The functions include four objective types, required savings, future lump sums, wage growth, contribution pauses, inflation, different return assumptions, scenario comparison, multiple objectives without double-counting the same savings, statutory pension integration, saving plans, monitoring, automatic projection updates and downloadable monthly/annual projections.
-
-**Current BRD**
-
-- No equivalent financial-planning module, inflation model, savings-plan function or scenario engine is specified.
-
-**Required BRD change**
-
-Make an explicit scope decision: current release, later phase, or exclusion. If included now, add an epic with calculation requirements, data, APIs, user stories, non-functional requirements and acceptance tests. Obtain the supporting document named by the actuarial file—`SPF Provident Scheme – Financial Planning Calculators and Technical Specifications`—because the final actuarial document does not provide the required formulas.
-
-## C. Pending management decisions
-
-### 10. Voluntary registration from birth versus age 15
-
-**Priority:** Governance decision  
-**Type:** Intentional current variance
-
-**Actuarial document**
-
-- Section 2.1 proposes voluntary participation for Omanis from birth, managed by parents/legal guardians for minors.
-- Action Point 10.1 expressly says Board approval is needed.
-
-**Current BRD**
-
-- Line 1204, FR-190 at line 1757 and BR-REG-12 at line 2409 use age 15 and make it configurable after a Board decision.
-- The BRD contains a minor/guardian lifecycle rule in FR-191 but does not allow registration from birth under the current value.
-
-**Required BRD treatment**
-
-The BRD should retain age 15 until a Board decision changes it. Add the decision dependency and, if approval is expected, prepare minor-account registration, guardian authority, deposit, withdrawal and handover-at-majority requirements rather than changing only the numeric setting.
-
-### 11. Voluntary participation by non-Omanis outside mandatory coverage
-
-**Priority:** Governance decision  
-**Type:** Conditional missing population and workflow
-
-**Actuarial document**
-
-- Section 2.2 permits non-Omani workers and self-employed persons outside mandatory coverage to register voluntarily, subject to approved conditions.
-- Action Point 10.1 says Board approval is required.
-
-**Current BRD**
-
-- BR-REG-05 says the Board may add categories, but there is no detailed registration, eligibility, account, deposit, exit or payment flow for this population.
-
-**Required BRD treatment**
-
-Do not treat this population as approved scope yet. Record it as a Board-dependent change request. If approved, add explicit eligibility evidence, residency/employment status, Account 1-only lifecycle, contribution/deposit limits, exit rules and servicing requirements.
-
-## D. Items verified as already aligned in the current BRD
-
-The following actuarial points were checked and should **not** be reported as current gaps:
-
-1. Account 2 is transferred in full to Account 1 before payment, including any accumulation-guarantee top-up; Account 2 becomes zero, payment is made only from Account 1, transfer-month return and the same-month withdrawal exception are applied, and source/history and reconciliation data are retained (FR-188 and FR-196–201; BR-TRF-01–07).
-2. Account withdrawal availability, Account 1 continuity at zero balance, Account 2 reactivation on return to covered employment, separate accumulation periods, and restarting the accumulation guarantee from zero are covered, with prior periods retained and protected against duplicate guarantee calculation (FR-27, FR-60 and FR-202–211; BR-ACC-01–11).
-3. The monthly balance and return formula, including deduction of ordinary withdrawals from the return base.
-4. Provisional 2% return before announcement and recalculation after the annual rate is announced.
-5. Retrospective treatment of late and partially paid employer contributions before entitlement.
-6. Annual accumulation-guarantee calculation, recalculation at entitlement and month-by-month three-decimal treatment (BR-DIS-12/13 and FR-195).
-7. Reduction of the accumulation guarantee for debt deductions from Account 2, preventing restoration of deducted debt through the guarantee.
-8. The higher-of actual Account 2 balance and accumulation guarantee, funded by Reserve 2 where required.
-9. Acquisition of Omani nationality: stop mandatory contributions, transfer Account 2 to the voluntary/transfer account, apply transfer-month return, retain records and continue collecting outstanding contributions (FR-193 and BR-REG-14).
-10. Separate treatment of surplus contributions and transfer of forfeited surplus returns to Reserve 1, subject to confirmation.
-11. Priority for settling SPF debt from the voluntary balance, then the mandatory balance (BR-OBL-02).
-12. Death during periodic payments: stop payments and route the remaining balance to the heirs, or to the savings system if there are no beneficiaries (BR-DTH-14).
-13. Quarterly payment frequency is present in both documents, although its legal basis should remain documented as a business interpretation because Article 142 expressly mentions monthly and annual instalments.
-14. Notifications, channels and delivery tracking are extensively covered in the BRD; the actuarial notification section does not create a major unresolved gap.
-15. The Article 144 late-notification return restriction is covered by BR-PEN-04.
-16. The start date for mandatory participation, 9% employer contribution, voluntary deposit minimum and annual limits, retrospective registration, investment-return announcement timing and three-decimal truncation are covered.
-17. Multiple-employer treatment is aligned: non-Omani mandatory multi-employment is not permitted, while the BRD maintains separate employer and employment-period records for Omani voluntary deposits and surplus contributions (BR-DEP-12). The actuarial document should only be clarified so its multiple-employer wording expressly applies to Omanis and does not imply a non-Omani mandatory multi-employment scenario.
+**Review updated:** 28 December 2026
+
+**Actuarial source:** `Saving/helper-docs/Actuarial Doc final.docx`
+
+**BRD source:** `Saving/Full-BRD/Saving-Full-BRD.html`
+
+## Current conclusion
+
+The 17 reviewed points have management decisions. The approved decisions are now reflected in the BRD and impacted prototypes. Points 7 and 9 remain deferred and were not added as current-release requirements.
+
+## Decisions applied
+
+1. **180-month test:** Count 180 calendar months from the first contribution or deposit, regardless of continuity. Show elapsed and remaining months.
+2. **Employer role before Account 2 payment:** Send an informational notification only. No claim, response, approval, waiting period or blocking status is required.
+3. **Late contributions after payment:** If final withdrawal is not complete, Reserve 2 recovers the financed amount and any excess goes to Account 1. If final withdrawal is complete, the whole amount goes to Reserve 2, with separate recovery and excess entries where applicable.
+4. **Payment plan:** Allow lump sum, periodic payments, or an initial lump sum followed by periodic payments. The bank account comes from Malaa only. The member may amend the plan later subject to rules. A plan may be defined by number of payments or payment amount. Actual returns are settled in the final payment. No annual escalation was adopted.
+5. **Third-party deposits:** Excluded. Voluntary deposits are accepted only from the member or the employer for the member.
+6. **8% late-payment amount:** The original late contribution and recalculated return go to the member. The full 8% additional amount goes to Reserve 2.
+7. **Reserve funding sources:** Deferred. No new requirement was added.
+8. **Member indicators:** Existing indicators were retained and the 180-month progress and current payment-plan information were added. Geometric return and all member/employer guarantee values or status were excluded.
+9. **Financial-planning tools:** Deferred. No new module was added.
+10. **Voluntary registration age:** Keep the configurable current value of 15 years.
+11. **Non-Omanis outside mandatory coverage:** Allow voluntary registration after checking the Ministry of Labour occupation code or commercial-registration evidence. Account 1 only.
+12. **Acquisition of Omani nationality:** Use transaction code `TRF-NAT-A2-A1` for the Account 2 to Account 1 transfer.
+13. **Non-Omani cancellation check:** Query active employment-cancellation requests. An active matching request allows immediate submission and processing. Add a KPI for paid requests where cancellation later completed versus not completed.
+14. **Accumulation guarantee visibility:** Internal only. Do not show the guarantee value, status or reserve top-up to the member or employer. Show only the final approved entitlement.
+15. **Minimum instalment:** Configurable, with an initial value of OMR 100.
+16. **Death payments:** Pay an adult heir directly to the bank account returned by Malaa. Transfer a minor heir's share to the competent court using Supreme Judicial Council data.
+17. **Voluntary exit:** There is no voluntary-exit service. A member may stop deposits without an exit request. The exit screen, navigation item, user story and operating rules were removed.
+
+## Items verified as already aligned in the current BRD
+
+1. Account 2 is transferred to Account 1 before payment, including the applicable guarantee top-up. Account 2 becomes zero and payment is made from Account 1.
+2. Account availability, Account 1 continuity at zero balance, Account 2 reactivation after return to covered work, separate accumulation periods and a fresh guarantee period are covered.
+3. Monthly balance and return calculation, including ordinary withdrawals from the return base.
+4. Provisional 2% return and recalculation after the annual rate is announced.
+5. Retrospective processing of late and partially paid contributions before entitlement.
+6. Annual guarantee calculation and recalculation at entitlement.
+7. Reduction of the guarantee for debt deductions from Account 2.
+8. Higher-of actual Account 2 balance and guarantee, funded by Reserve 2 when needed.
+9. Separate treatment of surplus contributions and retained surplus returns.
+10. SPF debt is settled from the voluntary balance before the mandatory balance.
+11. Death during periodic payments stops future payments and routes the remaining balance through the death-payment process.
+12. Quarterly payment frequency is supported.
+13. Notifications, channels and delivery tracking are covered.
+14. Multiple-employer treatment applies to Omanis through surplus or optional deposits. The actuarial document should state this scope explicitly.
+
+## Pending management decisions
+
+- Detailed sources and governance for Reserve 1 and Reserve 2.
+- Financial-planning tools and their implementation phase.

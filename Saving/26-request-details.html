@@ -151,6 +151,7 @@
                                 <div class="mb-2"><span>البنك:</span> <strong>بنك مسقط</strong></div>
                                 <div class="mb-2"><span>رقم الحساب:</span> <strong>0412********9876</strong></div>
                                 <div class="mb-2"><span>الايبان:</span> <strong>OM67BMUS0000...</strong></div>
+                                <div class="small text-muted">المصدر: ملاءة — لا يوجد إدخال يدوي</div>
                             </div>
 
                             <div id="intlDetails" class="d-none">
@@ -168,6 +169,13 @@
                         </div>
                     </div>
 
+                    <div class="row g-2 small bg-light rounded p-3 mb-4">
+                        <div class="col-md-3"><span class="text-muted d-block">خطة الصرف</span><strong>دفعة أولى + دفعات شهرية</strong></div>
+                        <div class="col-md-3"><span class="text-muted d-block">الدفعة الأولى</span><strong>500.000 ر.ع</strong></div>
+                        <div class="col-md-3"><span class="text-muted d-block">تعريف الخطة</span><strong>12 دفعة · متوقع</strong></div>
+                        <div class="col-md-3"><span class="text-muted d-block">مدة 180 شهراً</span><strong>180 من 180 · مكتملة</strong></div>
+                    </div>
+
                     <h6 class="fw-800 text-spf mb-3">التحقق من الأهلية (System Check)</h6>
                     <div class="list-group mb-4">
                         <div class="list-group-item d-flex justify-content-between align-items-center">
@@ -183,8 +191,8 @@
                             <i class="fas fa-exclamation-triangle text-warning" title="يوجد قسط متأخر"></i>
                         </div>
                         <div class="list-group-item d-flex justify-content-between align-items-center intl-check d-none">
-                            <span>حالة العامل في وزارة العمل (تحديث يومي)</span>
-                            <span class="small fw-700 text-success">ملغي — 12/08/2026 <i class="fas fa-check-circle ms-1"></i></span>
+                            <span>طلب إلغاء علاقة العمل لدى وزارة العمل</span>
+                            <span class="small fw-700 text-success">نشط — يسمح بالمعالجة فوراً <i class="fas fa-check-circle ms-1"></i></span>
                         </div>
                         <div class="list-group-item d-flex justify-content-between align-items-center intl-check d-none">
                             <span>تطابق اسم المستفيد مع اسم العامل المسجل</span>
@@ -236,8 +244,7 @@
                         <div class="alert-spf alert-info mb-3">
                             <i class="fas fa-circle-info"></i>
                             <div>
-                                طابِق كل وريث مع ما ورد في الإعلام، وعدّل النصيب عند الاختلاف. ولا تُستكمل المعالجة
-                                ما لم يكن لكل وريث <strong>حساب بنكي نشط</strong> مستعلَم من ملاءة.
+                                طابِق الورثة مع بيانات المجلس الأعلى للقضاء. يُصرف نصيب البالغ إلى حسابه في ملاءة، ويُحوّل نصيب القاصر إلى المحكمة المختصة.
                             </div>
                         </div>
                         <div class="tbl-scroll mb-2">
@@ -249,7 +256,7 @@
                                         <th>صلة القرابة</th>
                                         <th>النصيب</th>
                                         <th>المبلغ المستحق</th>
-                                        <th>الحساب البنكي (ملاءة)</th>
+                                        <th>وجهة الصرف</th>
                                         <th id="heirMatchCol">مطابق للإعلام</th>
                                     </tr>
                                 </thead>
@@ -324,30 +331,16 @@
 
                     <div class="spf-card mb-4 d-none" id="employerDues">
                         <div class="card-header-custom d-flex justify-content-between align-items-center">
-                            <span>رد جهة العمل: مستحقات لم تُسوَّ مع العامل</span>
-                            <span class="badge-status warning">أقرّت جهة العمل بوجود مستحقات</span>
+                            <span>إشعار جهة العمل</span>
+                            <span class="badge-status success">تم الإرسال</span>
                         </div>
                         <div class="card-body">
-                            <p class="small text-muted mb-3">عُرض الطلب على جهة العمل لتحديد ما إذا كانت هناك مستحقات لم تُسوَّ مع العامل قبل صرف مدخراته. مهلة الرد <strong>10 أيام عمل</strong> (قيمة قابلة للتهيئة)، وإذا لم ترد جهة العمل يستكمل الموظف المعالجة بالبيانات المتاحة.</p>
-                            <div class="row g-3 small mb-3">
+                            <p class="small text-muted mb-3">أُرسل إشعار معلوماتي فقط. لا يُطلب رد أو مطالبة أو موافقة من جهة العمل، ولا يوقف الإشعار معالجة الصرف.</p>
+                            <div class="row g-3 small">
                                 <div class="col-md-3"><div class="text-muted">جهة العمل</div><div class="fw-700">شركة أوكيو (OQ)</div></div>
-                                <div class="col-md-3"><div class="text-muted">تاريخ الرد</div><div class="fw-700">18/02/2026</div></div>
-                                <div class="col-md-3"><div class="text-muted">المبلغ الذي أقرّت به جهة العمل</div><div class="fw-800 text-spf-dark">420.000 ر.ع</div></div>
-                                <div class="col-md-3"><div class="text-muted">ما يثبت صحة الادعاء</div><div><a href="#" class="fw-700" onclick="viewDoc('إقرار_المستحقات_غير_المسواة.pdf');return false"><i class="fas fa-paperclip me-1"></i>إقرار المستحقات</a></div></div>
-                                <div class="col-12"><div class="text-muted">وصف المستحقات</div><div class="fw-700">سلفة على الراتب لم تُسترد بالكامل.</div></div>
-                            </div>
-                            <div class="row g-3 border-top pt-3">
-                                <div class="col-md-4">
-                                    <label class="form-label fw-700" for="duesAmount">مبلغ التسوية الذي يقرره الموظف</label>
-                                    <div class="input-group"><input class="form-control" id="duesAmount" value="420.000"><span class="input-group-text">ر.ع</span></div>
-                                </div>
-                                <div class="col-md-5">
-                                    <label class="form-label fw-700" for="duesReason">مبرر القرار</label>
-                                    <input class="form-control" id="duesReason" placeholder="المبرر إلزامي ويظهر في سجل الطلب">
-                                </div>
-                                <div class="col-md-3 d-flex align-items-end">
-                                    <button class="btn btn-spf w-100" onclick="applyDuesDecision()">اعتماد مبلغ التسوية</button>
-                                </div>
+                                <div class="col-md-3"><div class="text-muted">تاريخ الإرسال</div><div class="fw-700">18/02/2026</div></div>
+                                <div class="col-md-3"><div class="text-muted">مرجع الإشعار</div><div class="fw-700">NTF-2026-00814</div></div>
+                                <div class="col-md-3"><div class="text-muted">أثره على الطلب</div><div class="fw-700 text-success">لا يوقف المعالجة</div></div>
                             </div>
                         </div>
                     </div>
@@ -488,7 +481,7 @@
             { name: 'سالم بن أحمد الحبسي', id: '22119988', rel: 'ابن', share: '1/2', ratio: 0.5, iban: 'OM70 BMUS 0012 3456 7890 01', bank: 'بنك مسقط' },
             { name: 'مريم بنت أحمد الحبسية', id: '22119989', rel: 'ابنة', share: '1/4', ratio: 0.25, iban: 'OM18 NBOM 0098 7654 3210 44', bank: 'البنك الوطني العُماني' },
             { name: 'فاطمة بنت سعيد العامرية', id: '11002233', rel: 'زوجة', share: '1/8', ratio: 0.125, iban: '', bank: '' },
-            { name: 'أحمد بن علي الحبسي', id: '33445511', rel: 'ابن', share: '1/8', ratio: 0.125, iban: 'OM55 BDOF 0055 4433 2211 09', bank: 'بنك ظفار' }
+            { name: 'أحمد بن علي الحبسي', id: '33445511', rel: 'ابن قاصر', share: '1/8', ratio: 0.125, iban: '', bank: '', minor: true }
         ];
 
         function renderHeirs() {
@@ -497,14 +490,16 @@
             var missing = 0;
             var editable = ROLE === 'staff';
             body.innerHTML = HEIRS.map(function (h, i) {
-                if (!h.iban) missing++;
-                var acct = h.iban
+                if (!h.iban && !h.minor) missing++;
+                var acct = h.minor
+                    ? '<div class="fw-700 text-spf">المحكمة المختصة</div><div class="small text-muted">وفق بيانات المجلس الأعلى للقضاء</div>'
+                    : h.iban
                     ? '<div class="fw-700">' + h.bank + '</div><div class="small text-muted">' + h.iban + '</div>'
                     : '<span class="badge-status rejected">لا يوجد حساب نشط</span>';
                 var share = editable
                     ? '<input type="text" value="' + h.share + '" onchange="setShare(' + i + ', this.value)">'
                     : '<span class="fw-700">' + h.share + '</span>';
-                return '<tr class="' + (h.iban ? '' : 'row-block') + '">' +
+                return '<tr class="' + (h.iban || h.minor ? '' : 'row-block') + '">' +
                     '<td class="fw-700">' + h.name + '</td>' +
                     '<td>' + h.id + '</td>' +
                     '<td>' + h.rel + '</td>' +
@@ -583,12 +578,6 @@
             document.getElementById('obligSettled').textContent = omr(settled);
             document.getElementById('obligDeferred').textContent = omr(total - settled);
             document.getElementById('netAfterOblig').textContent = omr(DISB_TOTAL + 75 - settled);
-        }
-
-        function applyDuesDecision() {
-            var reason = document.getElementById('duesReason').value.trim();
-            if (!reason) { spf.showError('يرجى إدخال مبرر قرار مبلغ التسوية.'); return; }
-            spf.showSuccess('تم اعتماد مبلغ التسوية ' + document.getElementById('duesAmount').value + ' ر.ع بناءً على إقرار جهة العمل ومرفقاتها، وسيُخصم من مبلغ الصرف قبل احتساب الصافي.');
         }
 
         function applySettlementDecision() {

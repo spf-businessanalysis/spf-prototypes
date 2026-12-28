@@ -48,7 +48,6 @@
 - `10-disbursement-processing.html`: معالجة طلبات الصرف
 - `11-optional-saving-inquiries.html`: تمهيد حول النظام وتجميع الاستفسارات
 - `12-surplus-transfers.html`: تحويلات فائض الاشتراكات
-- `13-exit-system.html`: الخروج من النظام
 - `14-transaction-history.html`: سجل المعاملات والإيصالات
 - `15-reports.html`: التقارير والتحليلات الإحصائية
 

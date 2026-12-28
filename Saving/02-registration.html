@@ -43,8 +43,8 @@
                 <div class="col-md-4">
                     <div class="category-card" onclick="showForm('non-omani')">
                         <div class="cat-icon"><i class="fas fa-globe"></i></div>
-                        <div class="cat-title">عامل غير عماني</div>
-                        <div class="cat-desc">العمال غير العمانيين للمدخرات التي تتجاوز الحد الإلزامي</div>
+                        <div class="cat-title">غير عماني غير خاضع للإلزامي</div>
+                        <div class="cat-desc">التسجيل الاختياري بعد التحقق من المهنة أو السجل التجاري</div>
                     </div>
                 </div>
                 <div class="col-md-4">
@@ -118,6 +118,15 @@
                                 <label class="form-label">رقم هاتف إضافي 2</label>
                                 <input type="text" class="form-control" placeholder="أدخل رقم هاتف ثالث (اختياري)">
                             </div>
+                        </div>
+
+                        <div class="alert alert-info d-none" id="nonOmaniEligibility">
+                            <div class="fw-700 mb-2">التحقق من أهلية غير العماني</div>
+                            <div class="row g-2">
+                                <div class="col-md-6"><input class="form-control bg-white" value="رمز المهنة — وزارة العمل" readonly></div>
+                                <div class="col-md-6"><input class="form-control bg-white" value="مستند السجل التجاري عند الحاجة" readonly></div>
+                            </div>
+                            <small>عند نجاح التحقق يُنشأ الحساب الأول فقط.</small>
                         </div>
 
                         <hr>
@@ -482,6 +491,7 @@
             // Reset visibility
             document.querySelectorAll('.field-insured').forEach(el => el.classList.add('d-none'));
             document.querySelectorAll('.field-non-insured').forEach(el => el.classList.add('d-none'));
+            document.getElementById('nonOmaniEligibility').classList.add('d-none');
 
             if (category === 'omani-insured') {
                 document.getElementById('categoryLabel').innerText = 'عماني مؤمن عليه';
@@ -489,13 +499,15 @@
                 document.getElementById('fullName').value = 'أحمد بن سالم البوسعيدي';
                 document.getElementById('nationality').value = 'عماني';
             } else if (category === 'non-omani') {
-                document.getElementById('categoryLabel').innerText = 'عامل غير عماني';
+                document.getElementById('categoryLabel').innerText = 'غير عماني غير خاضع للإلزامي';
                 document.querySelectorAll('.field-insured').forEach(el => el.classList.remove('d-none'));
+                document.getElementById('nonOmaniEligibility').classList.remove('d-none');
                 document.getElementById('fullName').value = 'مايكل جوردان';
                 document.getElementById('nationality').value = 'أمريكي';
             } else {
                 document.getElementById('categoryLabel').innerText = 'عماني غير مؤمن عليه';
                 document.querySelectorAll('.field-non-insured').forEach(el => el.classList.remove('d-none'));
+                document.getElementById('nonOmaniEligibility').classList.add('d-none');
                 document.getElementById('fullName').value = 'خالد بن محمد الراسبي';
                 document.getElementById('nationality').value = 'عماني';
                 document.getElementById('civilId').value = '88776655';

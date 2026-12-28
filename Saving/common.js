@@ -105,7 +105,6 @@ function initLayout() {
             <li class="nav-saver"><a href="16-delegation.html" id="link-16"><i class="fas fa-user-shield"></i> الوكالات</a></li>
             <li class="nav-saver"><a href="17-international-transfer.html" id="link-17"><i class="fas fa-globe"></i> بيانات التحويل الدولي</a></li>
             <li class="nav-saver"><a href="08-disbursement_v2.html" id="link-08"><i class="fas fa-money-check-alt"></i> طلبات الصرف (المدخر)</a></li>
-            <li class="nav-saver"><a href="13-exit-system.html" id="link-13"><i class="fas fa-circle-pause"></i> الخروج من الادخار الاختياري</a></li>
             <li class="nav-staff"><a href="10-disbursement-processing.html" id="link-10"><i class="fas fa-tasks"></i> معالجة طلبات الصرف</a></li>
             <li class="nav-staff"><a href="26-request-details.html" id="link-26"><i class="fas fa-file-circle-check"></i> تفاصيل طلب الصرف</a></li>
 

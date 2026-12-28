@@ -93,7 +93,6 @@
         requested: ['طلب العامل مراجعته', 'warning']
     };
     var REQ_STATUS = {
-        new: ['بانتظار رد جهة العمل', 'pending'],
         accepted: ['قبلته جهة العمل', 'success'],
         amended: ['اقترحت جهة العمل قيمة أخرى', 'warning'],
         agreed: ['وافق العامل على القيمة المقترحة', 'info'],

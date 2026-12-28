@@ -180,8 +180,7 @@
                                 <div class="alert-spf alert-info mb-4">
                                     <i class="fas fa-circle-info"></i>
                                     <div>
-                                        مدخرات المتوفى <strong>تركة</strong> تؤول إلى الورثة الشرعيين، ولا تُصرف إلا بموجب إعلام وراثة شرعي.
-                                        ويُصرف نصيب كل وريث على <strong>حسابه البنكي هو</strong>.
+                                        مدخرات المتوفى <strong>تركة</strong>. يُصرف نصيب الوارث البالغ إلى حسابه البنكي، ويُحوّل نصيب القاصر إلى المحكمة المختصة.
                                     </div>
                                 </div>
 
@@ -304,14 +303,15 @@
                             </div>
 
                             <div class="row g-3 mb-4" id="payoutRow">
-                                <div class="col-md-6">
-                                    <label class="form-label fw-700">طريقة سداد المبلغ الكامل</label>
+                                <div class="col-md-4">
+                                    <label class="form-label fw-700">طريقة الصرف</label>
                                     <select class="form-select" id="paymentMethod" onchange="toggleInstallments()">
                                         <option value="full">دفعة واحدة</option>
                                         <option value="install">دفعات دورية</option>
+                                        <option value="mixed">دفعة أولى + دفعات دورية</option>
                                     </select>
                                 </div>
-                                <div class="col-md-6 d-none" id="installmentFreq">
+                                <div class="col-md-4 d-none" id="installmentFreq">
                                     <label class="form-label fw-700">دورية الصرف</label>
                                     <select class="form-select" id="payFrequency" onchange="toggleInstallments()">
                                         <option value="monthly">شهرية</option>
@@ -319,10 +319,32 @@
                                         <option value="yearly">سنوية</option>
                                     </select>
                                 </div>
-                                <div class="col-md-6 d-none" id="installmentCount">
-                                    <label class="form-label fw-700" id="installmentCountLabel">عدد الدفعات الشهرية</label>
-                                    <input type="number" class="form-control" id="installmentCountInput" placeholder="مثال: 12 شهرًا">
-                                    <div class="form-text">يُقسَّم كامل المبلغ بالتساوي، والتقسيط ليس صرفاً جزئياً. ويستمر احتساب العوائد على المبالغ التي تبقى في الحساب إلى حين صرفها.</div>
+                                <div class="col-md-4 d-none" id="installmentStart">
+                                    <label class="form-label fw-700">تاريخ أول دفعة</label>
+                                    <input type="date" class="form-control" value="2027-01-01">
+                                </div>
+                                <div class="col-md-4 d-none" id="planBasisBlock">
+                                    <label class="form-label fw-700">تحديد الخطة حسب</label>
+                                    <select class="form-select" id="planBasis" onchange="toggleInstallments()">
+                                        <option value="count">عدد الدفعات</option>
+                                        <option value="amount">قيمة الدفعة</option>
+                                    </select>
+                                </div>
+                                <div class="col-md-4 d-none" id="installmentCount">
+                                    <label class="form-label fw-700" id="installmentCountLabel">عدد الدفعات</label>
+                                    <input type="number" class="form-control" id="installmentCountInput" value="12" min="1">
+                                </div>
+                                <div class="col-md-4 d-none" id="installmentAmount">
+                                    <label class="form-label fw-700">قيمة الدفعة</label>
+                                    <input type="number" class="form-control" value="100" min="100">
+                                    <div class="form-text">الحد الأدنى الحالي 100 ر.ع</div>
+                                </div>
+                                <div class="col-md-4 d-none" id="firstPaymentBlock">
+                                    <label class="form-label fw-700">قيمة الدفعة الأولى</label>
+                                    <input type="number" class="form-control" value="500" min="100">
+                                </div>
+                                <div class="col-12 d-none" id="planNote">
+                                    <div class="form-text">القيمة أو المدة المعروضة تقديرية حتى احتساب العائد الفعلي. يمكنك طلب تعديل الخطة لاحقاً وفق الضوابط.</div>
                                 </div>
                             </div>
 
@@ -352,12 +374,12 @@
                                     </p>
                                     <div class="list-group">
                                         <div class="list-group-item d-flex justify-content-between align-items-center py-2">
-                                            <span class="small">حالتك في وزارة العمل <strong>ملغي</strong></span>
+                                            <span class="small">طلب إلغاء علاقة العمل لدى وزارة العمل</span>
                                             <i class="fas fa-check-circle text-success"></i>
                                         </div>
                                         <div class="list-group-item d-flex justify-content-between align-items-center py-2">
-                                            <span class="small">مضي أكثر من 3 أشهر على تاريخ الإلغاء</span>
-                                            <span class="small fw-700 text-warning">مضى شهران — يكتمل في 12/11/2026</span>
+                                            <span class="small">حالة الطلب</span>
+                                            <span class="small fw-700 text-success">نشط — يمكن بدء الصرف فوراً</span>
                                         </div>
                                         <div class="list-group-item d-flex justify-content-between align-items-center py-2">
                                             <span class="small">نوع التأشيرة الحالية (الجوازات والإقامة)</span>
@@ -379,6 +401,7 @@
                                             بنك مسقط - ****9876 (الحساب الأساسي)
                                         </label>
                                     </div>
+                                    <div class="form-text mt-2">تم جلب الحساب من ملاءة ولا يمكن إدخاله يدوياً.</div>
                                     <hr>
                                     <button type="button" class="btn btn-sm btn-spf-outline"><i class="fas fa-plus me-1"></i> إضافة حساب بنكي جديد</button>
                                 </div>
@@ -453,7 +476,7 @@
                         <tbody>
                             <tr>
                                 <td class="fw-700">DSB-2026-00411</td>
-                                <td>بلوغ 180 شهرًا من الاشتراكات والإيداعات</td>
+                                <td>مرور 180 شهراً من تاريخ أول اشتراك أو إيداع</td>
                                 <td>19/02/2026</td>
                                 <td>3,920.000 <img src="omr_icon.svg" class="currency-icon" alt="ر.ع"></td>
                                 <td><span class="badge-status pending">قيد المراجعة</span></td>
@@ -549,13 +572,13 @@
         const REASONS_BY_NATIONALITY = {
             omani: [
                 ['3', 'انتهاء الخدمة واستحقاق معاش (عدا معاش العجز المهني الجزئي الدائم) أو مكافأة فقد معاش'],
-                ['4', 'سداد اشتراكات أو إيداعات شهرية لمدة لا تقل عن 180 شهراً'],
+                ['4', 'مرور 180 شهراً تقويمياً من تاريخ أول اشتراك أو إيداع'],
                 ['6', 'العجز الدائم'],
                 ['7', `صرف فائض اشتراكات عام ${SURPLUS_YEAR} (متاح خلال يناير وفبراير فقط ودون عوائد)`]
             ],
             'non-omani': [
                 ['1', 'انتهاء علاقة العمل ومغادرة سلطنة عُمان'],
-                ['2', 'انتهاء علاقة العمل وانقضاء 3 أشهر مع البقاء في السلطنة دون عقد عمل آخر']
+                ['2', 'وجود طلب إلغاء علاقة عمل نشط لدى وزارة العمل']
             ]
         };
 
@@ -597,8 +620,15 @@
 
         function toggleInstallments() {
             const isInstalment = document.getElementById('paymentMethod').value !== 'full';
+            const isMixed = document.getElementById('paymentMethod').value === 'mixed';
+            const byAmount = document.getElementById('planBasis').value === 'amount';
             document.getElementById('installmentFreq').classList.toggle('d-none', !isInstalment);
-            document.getElementById('installmentCount').classList.toggle('d-none', !isInstalment);
+            document.getElementById('installmentStart').classList.toggle('d-none', !isInstalment);
+            document.getElementById('planBasisBlock').classList.toggle('d-none', !isInstalment);
+            document.getElementById('installmentCount').classList.toggle('d-none', !isInstalment || byAmount);
+            document.getElementById('installmentAmount').classList.toggle('d-none', !isInstalment || !byAmount);
+            document.getElementById('firstPaymentBlock').classList.toggle('d-none', !isMixed);
+            document.getElementById('planNote').classList.toggle('d-none', !isInstalment);
             if (!isInstalment) return;
             const unit = PAY_FREQ_UNITS[document.getElementById('payFrequency').value];
             document.getElementById('installmentCountLabel').textContent = unit.label;
@@ -696,7 +726,7 @@
                 return;
             }
 
-            spf.showSuccess('تم استلام طلب صرف مدخرات المتوفى. سيُراجع قسم الادخار إعلام الوراثة وبيانات الورثة وأنصبتهم، ويُصرف نصيب كل وريث على حسابه البنكي هو. ولا تكتمل المعالجة قبل وجود حساب بنكي نشط لكل وريث.');
+            spf.showSuccess('تم استلام الطلب. سيُصرف نصيب الوارث البالغ إلى حسابه المسترجع من ملاءة، ويُحوّل نصيب القاصر إلى المحكمة المختصة.');
             setTimeout(function () { window.location.href = '01-dashboard.html'; }, 4000);
         }
         function submitDisbursement() {
@@ -723,9 +753,9 @@
             if (reason === "7") {
                 msg = "تم استلام طلب صرف فائض اشتراكات عام " + SURPLUS_YEAR + " بقيمة " + SURPLUS_AMOUNT + " ر.ع دون عوائد. يبقى باقي رصيدك في حسابك، وبعد نهاية فبراير تطبق على الفائض المتبقي ضوابط الصرف الواردة في المادة (143).";
             } else if (reason === "2") {
-                msg = "تم استلام طلب صرف المدخرات. لن ينتقل الطلب إلى (بانتظار معالجة الطلب) إلا بعد استيفاء ضوابط المسار: الإلغاء لدى وزارة العمل، ومضي أكثر من 3 أشهر عليه، ونوع التأشيرة، وعدم الارتباط بعقد عمل آخر.";
+                msg = "تم استلام الطلب وبدأت معالجته فوراً لوجود طلب إلغاء علاقة عمل نشط لدى وزارة العمل. ستتم متابعة اكتمال الإلغاء بعد الدفع.";
             } else if (isIntl) {
-                msg = "تم حفظ طلب صرف المدخرات بحالة (مسودة) ولا يمكن تعديله. عند تأكد إلغاء علاقة عملك لدى وزارة العمل سيتحول تلقائياً إلى (بانتظار معالجة الطلب) وتبدأ الدورة المستندية، ويصلك إشعار بذلك.";
+                msg = "تم حفظ الطلب. عند وجود طلب إلغاء علاقة عمل نشط لدى وزارة العمل تبدأ المعالجة فوراً، وتتم متابعة نتيجة الإلغاء بعد الدفع.";
             }
             if (reason === '1' || reason === '2') {
                 msg += ' وعند بدء المعالجة سيصبح الطلب موقوفاً بانتظار التسوية الإلزامية للاستحقاقات والالتزامات القائمة قبل اعتماد صافي مبلغ الصرف.';
